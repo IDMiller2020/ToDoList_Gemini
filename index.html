@@ -269,7 +269,6 @@
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-    .gap-0-5 { gap: 0.125rem; }
     .gap-1 { gap: 0.25rem; }
     .gap-1-5 { gap: 0.375rem; }
     .gap-2 { gap: 0.5rem; }
@@ -277,11 +276,9 @@
     .gap-3 { gap: 0.75rem; }
 
     .space-y-1 > * + * { margin-top: 0.25rem; }
-    .space-y-1-5 > * + * { margin-top: 0.375rem; }
     .space-y-2 > * + * { margin-top: 0.5rem; }
     .space-y-2-5 > * + * { margin-top: 0.625rem; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
-    .space-y-3-5 > * + * { margin-top: 0.875rem; }
     .space-y-4 > * + * { margin-top: 1rem; }
 
     .relative { position: relative; }
@@ -300,7 +297,7 @@
     .text-left { text-align: left; }
     .text-xs { font-size: 0.75rem; line-height: 1rem; }
     .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-base { font-size: 1rem; line-height: 1.4rem; }
+    .text-base { font-size: 1rem; line-height: 1.45rem; }
     .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
     .text-2xl { font-size: 1.5rem; line-height: 2rem; }
     .text-10px { font-size: 0.625rem; line-height: 0.85rem; }
@@ -311,8 +308,7 @@
     .uppercase { text-transform: uppercase; }
     .tracking-tight { letter-spacing: -0.025em; }
     .tracking-wider { letter-spacing: 0.05em; }
-    .leading-tight { line-height: 1.25; }
-    .leading-snug { line-height: 1.35; }
+    .leading-snug { line-height: 1.38; }
     .leading-relaxed { line-height: 1.55; }
     .truncate {
       overflow: hidden;
@@ -554,7 +550,7 @@
     .header-inner {
       max-width: 48rem;
       margin: 0 auto;
-      padding: 0.5rem 0.875rem;
+      padding: 0.55rem 0.875rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -612,7 +608,7 @@
     .app-main {
       max-width: 48rem;
       margin: 0 auto;
-      padding: 0.75rem 0.875rem 3rem 0.875rem;
+      padding: 0.875rem 0.875rem 3rem 0.875rem;
     }
 
     .field-label {
@@ -654,17 +650,21 @@
       opacity: 0.8;
     }
 
-    /* Compact Task Card & Single Action Dropdown Menu */
+    /* Balanced Task Card & Single Action Dropdown Menu */
+    .task-list-stack > * + * {
+      margin-top: 0.625rem;
+    }
+
     .task-item {
-      padding: 0.475rem 0.5rem 0.475rem 0.625rem;
-      border-radius: 0.875rem;
-      gap: 0.5rem;
+      padding: 0.8rem 0.75rem 0.8rem 0.875rem;
+      border-radius: 1rem;
+      gap: 0.75rem;
     }
 
     .task-checkbox-btn {
-      width: 34px;
-      height: 34px;
-      margin: -0.2rem 0 -0.2rem -0.25rem;
+      width: 38px;
+      height: 38px;
+      margin: -0.2rem 0 -0.2rem -0.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -673,9 +673,9 @@
     }
 
     .task-checkbox-box {
-      width: 1.3rem;
-      height: 1.3rem;
-      border-radius: 0.425rem;
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 0.475rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -685,26 +685,46 @@
       border-color: var(--accent);
     }
 
-    .compact-pill {
-      padding: 0.0625rem 0.4rem;
-      border-radius: 0.375rem;
-      font-size: 0.65rem;
-      line-height: 0.9rem;
+    .task-badge-pill {
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.45rem;
+      font-size: 0.7rem;
+      line-height: 1rem;
+    }
+
+    .task-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.425rem;
+      margin-top: 0.45rem;
+    }
+
+    .task-note-panel {
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.8rem;
+    }
+
+    .task-actions-col {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
     }
 
     .task-reorder-stack {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 0.25rem;
     }
 
     .task-reorder-btn {
-      width: 24px;
-      height: 17px;
+      width: 28px;
+      height: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 0.3rem;
+      border-radius: 0.375rem;
       color: var(--text-secondary);
       transition: background-color 0.15s ease, color 0.15s ease;
     }
@@ -714,12 +734,12 @@
     }
 
     .task-more-btn {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 0.625rem;
+      border-radius: 0.65rem;
       color: var(--text-secondary);
       transition: background-color 0.15s ease, color 0.15s ease;
     }
@@ -732,25 +752,25 @@
     .task-action-dropdown {
       position: absolute;
       right: 0;
-      top: calc(100% + 0.25rem);
-      width: 15.25rem;
+      top: calc(100% + 0.3rem);
+      width: 15.5rem;
       max-width: calc(100vw - 2.25rem);
       border-radius: 0.875rem;
-      padding: 0.375rem;
+      padding: 0.4rem;
       z-index: 38;
     }
 
     .task-dropdown-item {
       width: 100%;
-      min-height: 38px;
-      padding: 0.375rem 0.625rem;
+      min-height: 40px;
+      padding: 0.425rem 0.675rem;
       border-radius: 0.625rem;
       text-align: left;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
     .task-dropdown-item:hover {
@@ -798,10 +818,10 @@
       .header-dropdown { width: 21.5rem; }
       .add-card-pad { padding: 1.125rem; }
       .drawer-pad { padding: 0.875rem; }
-      .task-item { padding: 0.55rem 0.625rem 0.55rem 0.75rem; }
+      .task-item { padding: 0.9rem 0.9rem 0.9rem 1rem; gap: 0.875rem; }
       .edit-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sm-text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-      .sm-text-base { font-size: 0.95rem; line-height: 1.35rem; }
+      .sm-text-base { font-size: 0.975rem; line-height: 1.4rem; }
       .sm-text-lg { font-size: 1.125rem; line-height: 1.75rem; }
       .sm-flex-initial { flex: 0 1 auto; }
     }
@@ -1094,18 +1114,18 @@
       <!-- =================================================================== -->
       <!-- 1. COLLAPSIBLE FULL-WIDTH '+' ADD TASK SECTION                      -->
       <!-- =================================================================== -->
-      <section style="margin-bottom: 0.625rem;">
+      <section style="margin-bottom: 0.75rem;">
         <div id="add-task-collapsed" class="w-full">
           <button type="button" id="expand-add-task-btn" aria-label="Add a new task" aria-expanded="false" aria-controls="add-task-card"
             class="w-full rounded-xl t-card-btn border t-text-accent font-bold flex items-center justify-center shadow-sm"
-            style="min-height: 40px; padding: 0.375rem 1rem;">
+            style="min-height: 42px; padding: 0.4rem 1rem;">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
           </button>
         </div>
 
-        <div id="add-task-card" class="hidden w-full t-bg-card border t-border rounded-2xl add-card-pad shadow-xl animate-expand-panel" style="padding: 0.875rem;">
+        <div id="add-task-card" class="hidden w-full t-bg-card border t-border rounded-2xl add-card-pad shadow-xl animate-expand-panel" style="padding: 0.95rem;">
           <form id="add-task-form" class="space-y-2-5">
             <div>
               <label for="new-task-input" class="sr-only">What needs to be done?</label>
@@ -1113,6 +1133,18 @@
                 class="w-full rounded-xl border t-input text-sm sm-text-base" style="min-height: 44px; padding: 0.5rem 0.875rem;" />
             </div>
 
+            <!-- Priority First -->
+            <div class="flex items-center gap-2-5">
+              <label for="task-priority" class="field-label">Priority:</label>
+              <select id="task-priority"
+                class="flex-1 rounded-xl border t-input text-xs sm-text-sm" style="min-height: 40px; padding: 0.35rem 0.75rem;">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <!-- Due Date Second -->
             <div class="flex items-center gap-2-5">
               <label for="task-due-date" class="field-label">Due:</label>
               <div class="flex-1 flex items-center gap-1-5 min-w-0">
@@ -1125,16 +1157,7 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-2-5">
-              <label for="task-priority" class="field-label">Priority:</label>
-              <select id="task-priority"
-                class="flex-1 rounded-xl border t-input text-xs sm-text-sm" style="min-height: 40px; padding: 0.35rem 0.75rem;">
-                <option value="low">Low</option>
-                <option value="medium" selected>Medium</option>
-                <option value="high">High</option>
-              </select>
-            </div>
-
+            <!-- Tag Third -->
             <div class="flex items-center gap-2-5">
               <label for="task-category" class="field-label">Tag:</label>
               <input type="text" id="task-category" placeholder="e.g. Personal, Work" maxlength="24"
@@ -1159,7 +1182,7 @@
               </div>
             </div>
 
-            <div class="border-t t-border-subtle flex items-center justify-end gap-2-5" style="padding-top: 0.5rem;">
+            <div class="border-t t-border-subtle flex items-center justify-end gap-2-5" style="padding-top: 0.6rem;">
               <button type="button" id="cancel-add-task-btn"
                 class="rounded-xl t-btn-secondary border font-semibold text-xs sm-text-sm" style="min-height: 42px; padding: 0.45rem 1rem;">
                 Cancel
@@ -1180,11 +1203,11 @@
       <!-- =================================================================== -->
       <!-- 2. COMPACT CONTROLS ROW (FILTERS BUTTON + LABEL-FREE SORT DROPDOWN) -->
       <!-- =================================================================== -->
-      <section class="space-y-2" style="margin-bottom: 0.625rem;">
+      <section class="space-y-2-5" style="margin-bottom: 0.75rem;">
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="toggle-filters-drawer-btn" aria-expanded="false" aria-controls="filters-drawer"
             class="t-card-btn border rounded-xl text-xs sm-text-sm font-semibold t-text-primary flex items-center justify-between gap-2"
-            style="min-height: 38px; padding: 0.375rem 0.75rem;">
+            style="min-height: 40px; padding: 0.375rem 0.75rem;">
             <span class="flex items-center gap-1-5 truncate">
               <svg width="15" height="15" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
@@ -1201,14 +1224,14 @@
 
           <select id="sort-mode-select" aria-label="Sort tasks"
             class="w-full rounded-xl t-bg-card border t-border text-xs sm-text-sm font-medium t-text-primary"
-            style="min-height: 38px; padding: 0.375rem 0.75rem;">
+            style="min-height: 40px; padding: 0.375rem 0.75rem;">
             <option value="manual" selected>Manual Sort</option>
             <option value="dueAsc">Due Date (Earliest First)</option>
             <option value="dueDesc">Due Date (Latest First)</option>
           </select>
         </div>
 
-        <div id="filters-drawer" class="hidden t-bg-card border t-border rounded-2xl drawer-pad space-y-3 shadow-lg animate-expand-panel" style="padding: 0.75rem;">
+        <div id="filters-drawer" class="hidden t-bg-card border t-border rounded-2xl drawer-pad space-y-3 shadow-lg animate-expand-panel" style="padding: 0.85rem;">
           <div>
             <span class="text-11px font-semibold uppercase tracking-wider t-text-secondary" style="display: block; margin-bottom: 0.35rem;">Status</span>
             <div class="grid grid-cols-3 t-bg-input border t-border rounded-xl gap-1" role="tablist" style="padding: 0.25rem;">
@@ -1253,21 +1276,21 @@
             </span>
           </div>
           <button type="button" id="clear-completed-btn"
-            class="rounded-lg text-xs font-semibold t-text-secondary t-menu-item" style="min-height: 30px; padding: 0.15rem 0.5rem;">
+            class="rounded-lg text-xs font-semibold t-text-secondary t-menu-item" style="min-height: 32px; padding: 0.2rem 0.55rem;">
             Clear Completed
           </button>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- 3. COMPACT TASK LIST CONTAINER                                      -->
+      <!-- 3. TASK LIST CONTAINER                                              -->
       <!-- =================================================================== -->
-      <ul id="task-list" class="space-y-1-5"></ul>
+      <ul id="task-list" class="task-list-stack"></ul>
 
       <!-- Empty State Card -->
-      <div id="empty-state" class="hidden t-bg-card border border-dashed t-border rounded-2xl text-center" style="padding: 1.75rem;">
-        <div class="t-bg-hover border t-border rounded-2xl flex items-center justify-center" style="width: 2.5rem; height: 2.5rem; margin: 0 auto 0.5rem auto;">
-          <svg width="18" height="18" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div id="empty-state" class="hidden t-bg-card border border-dashed t-border rounded-2xl text-center" style="padding: 2rem;">
+        <div class="t-bg-hover border t-border rounded-2xl flex items-center justify-center" style="width: 2.75rem; height: 2.75rem; margin: 0 auto 0.625rem auto;">
+          <svg width="20" height="20" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
           </svg>
         </div>
@@ -1438,9 +1461,9 @@
         cancelAddTaskBtn: document.getElementById('cancel-add-task-btn'),
         addTaskForm: document.getElementById('add-task-form'),
         newTaskInput: document.getElementById('new-task-input'),
+        taskPriority: document.getElementById('task-priority'),
         taskDueDate: document.getElementById('task-due-date'),
         clearNewDueDateBtn: document.getElementById('clear-new-due-date-btn'),
-        taskPriority: document.getElementById('task-priority'),
         taskCategory: document.getElementById('task-category'),
         toggleNewNoteBtn: document.getElementById('toggle-new-note-btn'),
         newNoteChevron: document.getElementById('new-note-chevron'),
@@ -2255,9 +2278,9 @@
 
       function resetAddTaskFields() {
         els.newTaskInput.value = '';
+        els.taskPriority.value = 'medium';
         els.taskDueDate.value = '';
         els.clearNewDueDateBtn.classList.add('hidden');
-        els.taskPriority.value = 'medium';
         els.taskCategory.value = '';
         els.taskNote.value = '';
         setNewNoteExpanded(false);
@@ -2300,8 +2323,8 @@
         const text = els.newTaskInput.value.trim();
         if (!text) return;
 
-        const dueDate = els.taskDueDate.value ? els.taskDueDate.value : null;
         const priority = els.taskPriority.value;
+        const dueDate = els.taskDueDate.value ? els.taskDueDate.value : null;
         const tag = els.taskCategory.value.trim();
         const note = els.taskNote.value.trim();
 
@@ -2646,8 +2669,8 @@
         const task = state.tasks.find((t) => t.id === id);
         if (task) {
           task.text = trimmed;
-          task.dueDate = updates.dueDate ? updates.dueDate : null;
           task.priority = ['high', 'medium', 'low'].includes(updates.priority) ? updates.priority : 'medium';
+          task.dueDate = updates.dueDate ? updates.dueDate : null;
           task.tag = updates.tag.trim().slice(0, 24);
           task.note = updates.note.trim().slice(0, 2000);
           if (!task.note) {
@@ -2661,12 +2684,12 @@
 
       function getPriorityBadge(priority) {
         if (priority === 'high') {
-          return `<span class="inline-flex items-center compact-pill font-semibold border badge-priority-high">High</span>`;
+          return `<span class="inline-flex items-center task-badge-pill font-semibold border badge-priority-high">High</span>`;
         }
         if (priority === 'low') {
-          return `<span class="inline-flex items-center compact-pill font-medium t-bg-hover t-text-secondary border t-border">Low</span>`;
+          return `<span class="inline-flex items-center task-badge-pill font-medium t-bg-hover t-text-secondary border t-border">Low</span>`;
         }
-        return `<span class="inline-flex items-center compact-pill font-medium border badge-priority-med">Medium</span>`;
+        return `<span class="inline-flex items-center task-badge-pill font-medium border badge-priority-med">Medium</span>`;
       }
 
       function updateFilterIndicatorsAndQuickTags() {
@@ -2817,13 +2840,13 @@
 
           li.appendChild(checkBtn);
 
-          // Center Content (Compact Title + Inline Metadata Pills)
+          // Center Content (Task Title + Priority-First Metadata Badges + Note)
           const contentDiv = document.createElement('div');
           contentDiv.className = 'flex-1 min-w-0';
 
           if (isEditing) {
             const editForm = document.createElement('form');
-            editForm.className = 'space-y-2';
+            editForm.className = 'space-y-2-5';
 
             const editInput = document.createElement('input');
             editInput.type = 'text';
@@ -2831,29 +2854,42 @@
             editInput.maxLength = 240;
             editInput.required = true;
             editInput.className = 'w-full rounded-xl border t-input text-sm';
-            editInput.style.minHeight = '40px';
-            editInput.style.padding = '0.35rem 0.75rem';
+            editInput.style.minHeight = '42px';
+            editInput.style.padding = '0.4rem 0.75rem';
 
             const metaEditRow = document.createElement('div');
             metaEditRow.className = 'edit-meta-grid';
 
+            // 1. Priority Select First
+            const editPrioritySelect = document.createElement('select');
+            editPrioritySelect.ariaLabel = 'Edit priority';
+            editPrioritySelect.className = 'w-full rounded-xl border t-input text-xs';
+            editPrioritySelect.style.minHeight = '38px';
+            editPrioritySelect.style.padding = '0.25rem 0.625rem';
+            editPrioritySelect.innerHTML = `
+              <option value="low" ${task.priority === 'low' ? 'selected' : ''}>Low</option>
+              <option value="medium" ${task.priority === 'medium' ? 'selected' : ''}>Medium</option>
+              <option value="high" ${task.priority === 'high' ? 'selected' : ''}>High</option>
+            `;
+
+            // 2. Due Date Second
             const dueEditWrapper = document.createElement('div');
-            dueEditWrapper.className = 'flex items-center gap-1';
+            dueEditWrapper.className = 'flex items-center gap-1-5';
 
             const editDueInput = document.createElement('input');
             editDueInput.type = 'date';
             editDueInput.value = task.dueDate || '';
             editDueInput.ariaLabel = 'Edit due date';
             editDueInput.className = 'w-full rounded-xl border t-input text-xs';
-            editDueInput.style.minHeight = '36px';
-            editDueInput.style.padding = '0.2rem 0.625rem';
+            editDueInput.style.minHeight = '38px';
+            editDueInput.style.padding = '0.25rem 0.625rem';
 
             const clearDueBtn = document.createElement('button');
             clearDueBtn.type = 'button';
             clearDueBtn.textContent = 'Clear';
             clearDueBtn.className = 'rounded-xl t-btn-secondary border text-xs shrink-0';
-            clearDueBtn.style.minHeight = '36px';
-            clearDueBtn.style.padding = '0.2rem 0.55rem';
+            clearDueBtn.style.minHeight = '38px';
+            clearDueBtn.style.padding = '0.25rem 0.6rem';
             clearDueBtn.addEventListener('click', () => {
               editDueInput.value = '';
             });
@@ -2861,28 +2897,18 @@
             dueEditWrapper.appendChild(editDueInput);
             dueEditWrapper.appendChild(clearDueBtn);
 
-            const editPrioritySelect = document.createElement('select');
-            editPrioritySelect.ariaLabel = 'Edit priority';
-            editPrioritySelect.className = 'w-full rounded-xl border t-input text-xs';
-            editPrioritySelect.style.minHeight = '36px';
-            editPrioritySelect.style.padding = '0.2rem 0.625rem';
-            editPrioritySelect.innerHTML = `
-              <option value="low" ${task.priority === 'low' ? 'selected' : ''}>Low</option>
-              <option value="medium" ${task.priority === 'medium' ? 'selected' : ''}>Medium</option>
-              <option value="high" ${task.priority === 'high' ? 'selected' : ''}>High</option>
-            `;
-
+            // 3. Tag Input Third
             const editTagInput = document.createElement('input');
             editTagInput.type = 'text';
             editTagInput.value = task.tag || '';
             editTagInput.placeholder = 'Tag (optional)';
             editTagInput.maxLength = 24;
             editTagInput.className = 'w-full rounded-xl border t-input text-xs';
-            editTagInput.style.minHeight = '36px';
-            editTagInput.style.padding = '0.2rem 0.625rem';
+            editTagInput.style.minHeight = '38px';
+            editTagInput.style.padding = '0.25rem 0.625rem';
 
-            metaEditRow.appendChild(dueEditWrapper);
             metaEditRow.appendChild(editPrioritySelect);
+            metaEditRow.appendChild(dueEditWrapper);
             metaEditRow.appendChild(editTagInput);
 
             const editNoteInput = document.createElement('textarea');
@@ -2892,8 +2918,8 @@
             editNoteInput.maxLength = 2000;
             editNoteInput.ariaLabel = 'Edit task note';
             editNoteInput.className = 'w-full rounded-xl border t-input text-xs';
-            editNoteInput.style.minHeight = '56px';
-            editNoteInput.style.padding = '0.35rem 0.75rem';
+            editNoteInput.style.minHeight = '58px';
+            editNoteInput.style.padding = '0.4rem 0.75rem';
             editNoteInput.style.resize = 'vertical';
 
             const btnGroup = document.createElement('div');
@@ -2903,8 +2929,8 @@
             cancelEditBtn.type = 'button';
             cancelEditBtn.textContent = 'Cancel';
             cancelEditBtn.className = 'rounded-xl t-btn-secondary border font-medium text-xs';
-            cancelEditBtn.style.minHeight = '36px';
-            cancelEditBtn.style.padding = '0.3rem 0.875rem';
+            cancelEditBtn.style.minHeight = '38px';
+            cancelEditBtn.style.padding = '0.35rem 0.875rem';
             cancelEditBtn.addEventListener('click', () => {
               state.editingTaskId = null;
               renderTasks();
@@ -2914,8 +2940,8 @@
             saveBtn.type = 'submit';
             saveBtn.textContent = 'Save Changes';
             saveBtn.className = 'rounded-xl t-btn-accent font-semibold text-xs';
-            saveBtn.style.minHeight = '36px';
-            saveBtn.style.padding = '0.3rem 1rem';
+            saveBtn.style.minHeight = '38px';
+            saveBtn.style.padding = '0.35rem 1rem';
 
             btnGroup.appendChild(cancelEditBtn);
             btnGroup.appendChild(saveBtn);
@@ -2929,8 +2955,8 @@
               e.preventDefault();
               saveTaskEdit(task.id, {
                 text: editInput.value,
-                dueDate: editDueInput.value,
                 priority: editPrioritySelect.value,
+                dueDate: editDueInput.value,
                 tag: editTagInput.value,
                 note: editNoteInput.value
               });
@@ -2940,7 +2966,7 @@
             setTimeout(() => editInput.focus(), 20);
           } else {
             const textEl = document.createElement('p');
-            textEl.className = `text-sm sm-text-base break-words leading-tight ${
+            textEl.className = `text-sm sm-text-base break-words leading-snug ${
               task.completed ? 'line-through t-text-secondary' : 't-text-primary font-medium'
             }`;
             if (task.completed) {
@@ -2950,12 +2976,15 @@
             contentDiv.appendChild(textEl);
 
             const metaRow = document.createElement('div');
-            metaRow.className = 'flex flex-wrap items-center gap-1';
-            metaRow.style.marginTop = '0.25rem';
+            metaRow.className = 'task-meta-row';
 
+            // 1. Priority Badge First
+            metaRow.insertAdjacentHTML('beforeend', getPriorityBadge(task.priority));
+
+            // 2. Due Date Badge Second
             if (dueInfo) {
               const dueSpan = document.createElement('span');
-              dueSpan.className = `inline-flex items-center gap-1 compact-pill font-semibold border ${dueInfo.badgeClass}`;
+              dueSpan.className = `inline-flex items-center gap-1 task-badge-pill font-semibold border ${dueInfo.badgeClass}`;
               dueSpan.innerHTML = `
                 <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -2965,13 +2994,12 @@
               metaRow.appendChild(dueSpan);
             }
 
-            metaRow.insertAdjacentHTML('beforeend', getPriorityBadge(task.priority));
-
+            // 3. Tag Pill Third
             if (task.tag) {
               const tagBtn = document.createElement('button');
               tagBtn.type = 'button';
               tagBtn.title = `Filter by #${task.tag}`;
-              tagBtn.className = 'inline-flex items-center compact-pill font-medium t-pill-soft border';
+              tagBtn.className = 'inline-flex items-center task-badge-pill font-medium t-pill-soft border';
               tagBtn.textContent = `#${task.tag}`;
               tagBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -2980,11 +3008,12 @@
               metaRow.appendChild(tagBtn);
             }
 
+            // 4. Collapsible Note Pill Fourth
             if (task.note) {
               const noteToggleBtn = document.createElement('button');
               noteToggleBtn.type = 'button';
               noteToggleBtn.setAttribute('aria-expanded', isNoteOpen ? 'true' : 'false');
-              noteToggleBtn.className = `inline-flex items-center gap-1 compact-pill font-semibold border ${
+              noteToggleBtn.className = `inline-flex items-center gap-1 task-badge-pill font-semibold border ${
                 isNoteOpen
                   ? 't-pill-soft'
                   : 't-bg-input t-menu-item t-text-secondary t-border'
@@ -3009,9 +3038,7 @@
 
             if (task.note && isNoteOpen) {
               const notePanel = document.createElement('div');
-              notePanel.className = 'rounded-xl t-bg-input border t-border text-xs sm-text-sm t-text-primary whitespace-pre-wrap break-words leading-relaxed animate-fade-slide';
-              notePanel.style.marginTop = '0.45rem';
-              notePanel.style.padding = '0.55rem 0.7rem';
+              notePanel.className = 'task-note-panel rounded-xl t-bg-input border t-border text-xs sm-text-sm t-text-primary whitespace-pre-wrap break-words leading-relaxed animate-fade-slide';
               notePanel.innerHTML = formatNoteWithClickableLinks(task.note);
               notePanel.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -3022,10 +3049,10 @@
 
           li.appendChild(contentDiv);
 
-          // Right Side: Compact Manual Reorder Stack + Single Combined Action Dropdown (Edit, Remind, Delete)
+          // Right Side: Manual Reorder Stack + Single Combined Action Dropdown (Edit, Remind, Delete)
           if (!isEditing) {
             const actionsDiv = document.createElement('div');
-            actionsDiv.className = 'flex items-center gap-0-5 shrink-0';
+            actionsDiv.className = 'task-actions-col';
 
             if (canReorderManually) {
               const reorderStack = document.createElement('div');
@@ -3036,7 +3063,7 @@
               upBtn.title = 'Move Up';
               upBtn.setAttribute('aria-label', 'Move task up');
               upBtn.className = 'task-reorder-btn';
-              upBtn.innerHTML = `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>`;
+              upBtn.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>`;
               upBtn.addEventListener('click', () => moveTask(task.id, -1));
 
               const downBtn = document.createElement('button');
@@ -3044,7 +3071,7 @@
               downBtn.title = 'Move Down';
               downBtn.setAttribute('aria-label', 'Move task down');
               downBtn.className = 'task-reorder-btn';
-              downBtn.innerHTML = `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
+              downBtn.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
               downBtn.addEventListener('click', () => moveTask(task.id, 1));
 
               reorderStack.appendChild(upBtn);
@@ -3111,7 +3138,7 @@
 
                 const alertHeader = document.createElement('div');
                 alertHeader.className = 'text-10px font-semibold uppercase tracking-wider t-text-secondary';
-                alertHeader.style.padding = '0.15rem 0.625rem';
+                alertHeader.style.padding = '0.15rem 0.675rem';
                 alertHeader.textContent = `Remind · ${formatTime12Hour(state.reminderTime)}`;
                 dropdown.appendChild(alertHeader);
 
