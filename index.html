@@ -64,7 +64,7 @@
     }
 
     /* ===================================================================== */
-    /* 2. MULTI-THEME CSS VARIABLES (6 THEMES: 3 DARK, 3 LIGHT/COLORFUL)     */
+    /* 2. MULTI-THEME CSS VARIABLES (8 THEMES: 3 DARK, 2 MID-TONE, 3 LIGHT)  */
     /* ===================================================================== */
     :root,
     [data-theme="forest"] {
@@ -128,6 +128,50 @@
       --badge-bg: rgba(245, 158, 11, 0.16);
       --badge-border: rgba(251, 191, 36, 0.42);
       --overlay-bg: rgba(16, 11, 8, 0.84);
+    }
+
+    /* NEW Mid-Tone Theme 1: Ocean Teal */
+    [data-theme="ocean"] {
+      color-scheme: dark;
+      --bg-page: #1b4d56;
+      --bg-header: rgba(27, 77, 86, 0.94);
+      --bg-card: #23616c;
+      --bg-hover: #2b7582;
+      --bg-input: #143b42;
+      --border-color: #368b99;
+      --border-subtle: rgba(54, 139, 153, 0.65);
+      --text-primary: #f0fdfa;
+      --text-secondary: #99f6e4;
+      --text-muted: rgba(153, 246, 228, 0.62);
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-contrast: #082f36;
+      --accent-text: #5eead4;
+      --badge-bg: rgba(251, 113, 133, 0.22);
+      --badge-border: rgba(251, 113, 133, 0.55);
+      --overlay-bg: rgba(12, 36, 41, 0.78);
+    }
+
+    /* NEW Mid-Tone Theme 2: Coral Sunset */
+    [data-theme="coral"] {
+      color-scheme: dark;
+      --bg-page: #5c2d42;
+      --bg-header: rgba(92, 45, 66, 0.94);
+      --bg-card: #733952;
+      --bg-hover: #874461;
+      --bg-input: #472132;
+      --border-color: #a35275;
+      --border-subtle: rgba(163, 82, 117, 0.65);
+      --text-primary: #fff7ed;
+      --text-secondary: #fed7aa;
+      --text-muted: rgba(254, 215, 170, 0.62);
+      --accent: #fb923c;
+      --accent-hover: #fdba74;
+      --accent-contrast: #331321;
+      --accent-text: #facc15;
+      --badge-bg: rgba(250, 204, 21, 0.2);
+      --badge-border: rgba(250, 204, 21, 0.52);
+      --overlay-bg: rgba(46, 21, 32, 0.78);
     }
 
     [data-theme="light"] {
@@ -234,6 +278,7 @@
     .gap-2-5 { gap: 0.625rem; }
     .gap-3 { gap: 0.75rem; }
 
+    .space-y-1 > * + * { margin-top: 0.25rem; }
     .space-y-2 > * + * { margin-top: 0.5rem; }
     .space-y-2-5 > * + * { margin-top: 0.625rem; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
@@ -389,47 +434,55 @@
 
     /* Status & Priority Badges */
     .badge-overdue {
-      background-color: rgba(244, 63, 94, 0.16);
+      background-color: rgba(244, 63, 94, 0.18);
       color: #e11d48;
       border-color: rgba(244, 63, 94, 0.45);
     }
     [data-theme="forest"] .badge-overdue,
     [data-theme="slate"] .badge-overdue,
-    [data-theme="amber"] .badge-overdue {
+    [data-theme="amber"] .badge-overdue,
+    [data-theme="ocean"] .badge-overdue,
+    [data-theme="coral"] .badge-overdue {
       color: #fda4af;
     }
 
     .badge-today {
-      background-color: rgba(245, 158, 11, 0.16);
+      background-color: rgba(245, 158, 11, 0.18);
       color: #b45309;
       border-color: rgba(245, 158, 11, 0.45);
     }
     [data-theme="forest"] .badge-today,
     [data-theme="slate"] .badge-today,
-    [data-theme="amber"] .badge-today {
-      color: #fcd34d;
+    [data-theme="amber"] .badge-today,
+    [data-theme="ocean"] .badge-today,
+    [data-theme="coral"] .badge-today {
+      color: #fde68a;
     }
 
     .badge-priority-high {
-      background-color: rgba(244, 63, 94, 0.16);
+      background-color: rgba(244, 63, 94, 0.18);
       color: #e11d48;
       border-color: rgba(244, 63, 94, 0.4);
     }
     [data-theme="forest"] .badge-priority-high,
     [data-theme="slate"] .badge-priority-high,
-    [data-theme="amber"] .badge-priority-high {
+    [data-theme="amber"] .badge-priority-high,
+    [data-theme="ocean"] .badge-priority-high,
+    [data-theme="coral"] .badge-priority-high {
       color: #fda4af;
     }
 
     .badge-priority-med {
-      background-color: rgba(245, 158, 11, 0.15);
+      background-color: rgba(245, 158, 11, 0.16);
       color: #b45309;
       border-color: rgba(245, 158, 11, 0.38);
     }
     [data-theme="forest"] .badge-priority-med,
     [data-theme="slate"] .badge-priority-med,
-    [data-theme="amber"] .badge-priority-med {
-      color: #fcd34d;
+    [data-theme="amber"] .badge-priority-med,
+    [data-theme="ocean"] .badge-priority-med,
+    [data-theme="coral"] .badge-priority-med {
+      color: #fde68a;
     }
 
     .border-overdue { border-color: rgba(244, 63, 94, 0.65); }
@@ -540,8 +593,10 @@
       position: absolute;
       right: 0;
       margin-top: 0.5rem;
-      width: 18.5rem;
+      width: 19.5rem;
       max-width: calc(100vw - 2rem);
+      max-height: calc(100vh - 4.75rem);
+      overflow-y: auto;
       border-radius: 1rem;
       padding: 0.625rem;
       z-index: 40;
@@ -638,7 +693,7 @@
       position: absolute;
       right: 0;
       top: calc(100% + 0.375rem);
-      width: 16rem;
+      width: 16.5rem;
       max-width: calc(100vw - 2.5rem);
       border-radius: 1rem;
       padding: 0.5rem;
@@ -677,7 +732,7 @@
       .lock-card { padding: 2rem; }
       .lock-title-lg { font-size: 1.875rem; line-height: 2.25rem; }
       .toast-stack { left: auto; width: 24rem; }
-      .header-dropdown { width: 20.5rem; }
+      .header-dropdown { width: 21.5rem; }
       .add-card-pad { padding: 1.25rem; }
       .drawer-pad { padding: 1rem; }
       .task-card-pad { padding: 0.875rem; }
@@ -849,7 +904,7 @@
           <div id="header-menu-dropdown" role="menu"
             class="hidden header-dropdown t-bg-card border t-border shadow-2xl animate-expand-panel">
 
-            <!-- Color Theme Picker Section (All 6 Themes) -->
+            <!-- Color Theme Picker Section (All 8 Themes: Dark, Mid-Tone & Light) -->
             <div style="padding: 0.25rem 0.375rem 0.5rem 0.375rem;">
               <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
                 <span class="text-11px font-bold uppercase tracking-wider t-text-secondary">Color Theme</span>
@@ -873,6 +928,18 @@
                   style="min-height: 36px; padding: 0.35rem 0.55rem;">
                   <span class="swatch-dot" style="background-color: #f59e0b; border: 1px solid #1c140d;"></span>
                   <span class="truncate">Warm Amber</span>
+                </button>
+                <button type="button" data-theme-choice="ocean"
+                  class="theme-choice-btn rounded-xl border t-border text-xs font-semibold flex items-center gap-2"
+                  style="min-height: 36px; padding: 0.35rem 0.55rem;">
+                  <span class="swatch-dot" style="background: linear-gradient(135deg, #2dd4bf, #fb7185); border: 1px solid #1b4d56;"></span>
+                  <span class="truncate">Ocean Teal</span>
+                </button>
+                <button type="button" data-theme-choice="coral"
+                  class="theme-choice-btn rounded-xl border t-border text-xs font-semibold flex items-center gap-2"
+                  style="min-height: 36px; padding: 0.35rem 0.55rem;">
+                  <span class="swatch-dot" style="background: linear-gradient(135deg, #fb923c, #facc15); border: 1px solid #5c2d42;"></span>
+                  <span class="truncate">Coral Sunset</span>
                 </button>
                 <button type="button" data-theme-choice="light"
                   class="theme-choice-btn rounded-xl border t-border text-xs font-semibold flex items-center gap-2"
@@ -1199,15 +1266,19 @@
       // 1. STORAGE KEYS, THEMES & APPLICATION STATE
       // =====================================================================
       const STORAGE_KEYS = {
-        // Preserved keys for seamless password, task, and theme compatibility
+        // Preserved keys for seamless password, task, theme, and alert time compatibility
         SALT: 'verdant_vault_salt',
         VERIFIER: 'verdant_vault_verifier',
         TASKS: 'verdant_vault_tasks',
         THEME: 'verdant_vault_theme',
         REMINDER_TIME: 'greenlist_reminder_time',
-        // Legacy fallbacks in case older schema keys exist
+        // Additional legacy/v1 fallbacks for backward compatibility
+        V1_SALT: 'verdant_vault_salt_v1',
+        V1_HASH: 'verdant_vault_hash_v1',
         V1_AUTH: 'verdant_vault_auth_v1',
         V1_TASKS: 'verdant_vault_tasks_v1',
+        V1_THEME: 'verdant_vault_theme_v1',
+        V1_ALERT_TIME: 'verdant_vault_alert_time_v1',
         LEGACY_HASH: 'verdant_vault_hash',
         LEGACY_DATA: 'verdant_vault_data',
         LEGACY_GREENLIST_THEME: 'greenlist_theme_v1'
@@ -1217,6 +1288,8 @@
         forest: 'Forest Green',
         slate: 'Midnight Slate',
         amber: 'Warm Amber',
+        ocean: 'Ocean Teal',
+        coral: 'Coral Sunset',
         light: 'Crisp Light',
         meadow: 'Sunny Meadow',
         berry: 'Berry Blossom'
@@ -1226,6 +1299,8 @@
         forest: '#0d261a',
         slate: '#0f172a',
         amber: '#1c140d',
+        ocean: '#1b4d56',
+        coral: '#5c2d42',
         light: '#f4f7f5',
         meadow: '#eefbf3',
         berry: '#fdf2f8'
@@ -1424,6 +1499,7 @@
         state.theme = chosen;
         document.documentElement.setAttribute('data-theme', chosen);
         localStorage.setItem(STORAGE_KEYS.THEME, chosen);
+        localStorage.setItem(STORAGE_KEYS.V1_THEME, chosen);
 
         if (els.metaThemeColor) {
           els.metaThemeColor.setAttribute('content', THEME_META_COLORS[chosen] || '#0d261a');
@@ -1447,15 +1523,19 @@
       function initSettings() {
         const savedTheme =
           localStorage.getItem(STORAGE_KEYS.THEME) ||
+          localStorage.getItem(STORAGE_KEYS.V1_THEME) ||
           localStorage.getItem(STORAGE_KEYS.LEGACY_GREENLIST_THEME);
         applyTheme(savedTheme || 'forest');
 
-        const savedReminderTime = localStorage.getItem(STORAGE_KEYS.REMINDER_TIME);
+        const savedReminderTime =
+          localStorage.getItem(STORAGE_KEYS.REMINDER_TIME) ||
+          localStorage.getItem(STORAGE_KEYS.V1_ALERT_TIME);
         if (savedReminderTime && /^\d{2}:\d{2}$/.test(savedReminderTime)) {
           state.reminderTime = savedReminderTime;
         } else {
           state.reminderTime = '09:00';
           localStorage.setItem(STORAGE_KEYS.REMINDER_TIME, '09:00');
+          localStorage.setItem(STORAGE_KEYS.V1_ALERT_TIME, '09:00');
         }
         if (els.defaultReminderTime) {
           els.defaultReminderTime.value = state.reminderTime;
@@ -1475,6 +1555,7 @@
         if (val && /^\d{2}:\d{2}$/.test(val)) {
           state.reminderTime = val;
           localStorage.setItem(STORAGE_KEYS.REMINDER_TIME, val);
+          localStorage.setItem(STORAGE_KEYS.V1_ALERT_TIME, val);
           showToast(`Default calendar alert time set to ${formatTime12Hour(val)}.`);
         }
       });
@@ -1673,6 +1754,17 @@
           };
         }
 
+        const v1Salt = localStorage.getItem(STORAGE_KEYS.V1_SALT);
+        const v1Hash = localStorage.getItem(STORAGE_KEYS.V1_HASH);
+        if (v1Salt && v1Hash) {
+          return {
+            authSalt: v1Salt,
+            encryptionSalt: v1Salt,
+            verifier: v1Hash,
+            mode: 'v1_split'
+          };
+        }
+
         try {
           const rawV1 = localStorage.getItem(STORAGE_KEYS.V1_AUTH);
           if (rawV1) {
@@ -1706,6 +1798,8 @@
       function saveAuthRecord({ salt, verifier }) {
         localStorage.setItem(STORAGE_KEYS.SALT, salt);
         localStorage.setItem(STORAGE_KEYS.VERIFIER, verifier);
+        localStorage.setItem(STORAGE_KEYS.V1_SALT, salt);
+        localStorage.setItem(STORAGE_KEYS.V1_HASH, verifier);
       }
 
       async function computePBKDF2Verifier(password, saltBase64) {
@@ -1820,6 +1914,7 @@
           });
 
           localStorage.setItem(STORAGE_KEYS.TASKS, serialized);
+          localStorage.setItem(STORAGE_KEYS.V1_TASKS, serialized);
         } catch (err) {
           console.error('Encryption error:', err);
           showToast('Failed to encrypt and save tasks.', 'error');
@@ -1963,7 +2058,7 @@
                 priority: 'low',
                 tag: 'Tips',
                 dueDate: todayDateStr,
-                note: 'Use the ... menu at the top right to switch among 6 color themes or adjust your default morning alert time.'
+                note: 'Use the ... menu at the top right to switch among 8 color themes or adjust your default morning alert time.'
               })
             ];
             await saveEncryptedTasks();
@@ -2029,6 +2124,8 @@
               STORAGE_KEYS.SALT,
               STORAGE_KEYS.VERIFIER,
               STORAGE_KEYS.TASKS,
+              STORAGE_KEYS.V1_SALT,
+              STORAGE_KEYS.V1_HASH,
               STORAGE_KEYS.V1_AUTH,
               STORAGE_KEYS.V1_TASKS,
               STORAGE_KEYS.LEGACY_HASH,
@@ -2218,7 +2315,8 @@
         const dtEnd = formatLocalICSDateTime(end);
         const dtStamp = formatUTCIcsTimestamp(new Date());
         const uid = `greenlist-${task.id}@greenlist.local`;
-        const summary = escapeICSText(task.text);
+        const eventTitle = `${task.text} (GreenList)`;
+        const summary = escapeICSText(eventTitle);
         const description = escapeICSText(buildTaskCalendarDetails(task));
 
         const icsLines = [
@@ -2270,11 +2368,12 @@
 
         const { start, end } = buildTaskEventStartEnd(task.dueDate, state.reminderTime);
         const datesParam = `${formatLocalICSDateTime(start)}/${formatLocalICSDateTime(end)}`;
+        const eventTitle = `${task.text} (GreenList)`;
         const details = buildTaskCalendarDetails(task);
 
         const params = new URLSearchParams({
           action: 'TEMPLATE',
-          text: task.text,
+          text: eventTitle,
           dates: datesParam,
           details
         });
