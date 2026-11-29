@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verdant Vault — Encrypted To-Do List</title>
+  <title>PineList — Encrypted To-Do List</title>
   <!-- Load Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Load Google Font: Inter -->
@@ -92,7 +92,7 @@
     @keyframes expandCard {
       from {
         opacity: 0;
-        transform: scale(0.97) translateY(-6px);
+        transform: scale(0.985) translateY(-6px);
       }
       to {
         opacity: 1;
@@ -122,7 +122,7 @@
       </div>
 
       <h1 id="lock-title" class="text-2xl sm:text-3xl font-bold text-center text-mint-100 tracking-tight">
-        Verdant Vault
+        PineList
       </h1>
       <p id="lock-subtitle" class="mt-2 text-sm text-center text-mint-300 leading-relaxed">
         Enter your password to decrypt and access your list.
@@ -138,7 +138,7 @@
             <input type="password" id="password-input" autocomplete="current-password" required placeholder="Enter password..."
               class="w-full min-h-[48px] pl-4 pr-12 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/25 transition-all" />
             <button type="button" id="toggle-password-visibility" aria-label="Show or hide password"
-              class="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-mint-300 hover:text-mint-100 hover:bg-forest-700 transition-colors">
+              class="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-mint-300 hover:text-mint-100 hover:bg-forest-700 transition-colors cursor-pointer">
               <svg id="eye-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -153,7 +153,7 @@
         <!-- Confirm Password Field (Only shown during initial setup) -->
         <div id="confirm-password-wrapper" class="hidden">
           <label for="confirm-password-input" class="block text-xs font-semibold uppercase tracking-wider text-mint-300 mb-1.5">
-            Confirm Vault Password
+            Confirm PineList Password
           </label>
           <input type="password" id="confirm-password-input" autocomplete="new-password" placeholder="Re-enter password..."
             class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/25 transition-all" />
@@ -181,7 +181,7 @@
       <!-- Reset Vault Trigger (Shown when vault already exists) -->
       <div id="reset-vault-container" class="mt-4 text-center">
         <button type="button" id="forgot-password-btn"
-          class="text-xs text-mint-300 hover:text-mint-400 underline underline-offset-4 py-1.5 px-2 transition-colors">
+          class="text-xs text-mint-300 hover:text-mint-400 underline underline-offset-4 py-1.5 px-2 transition-colors cursor-pointer">
           Forgot password? Reset vault &amp; clear local data
         </button>
       </div>
@@ -203,7 +203,7 @@
             </svg>
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-bold text-mint-100 leading-tight">Verdant Vault</h1>
+            <h1 class="text-base sm:text-lg font-bold text-mint-100 leading-tight">PineList</h1>
             <p class="text-[11px] text-mint-300 hidden sm:block">AES-GCM Encrypted Storage</p>
           </div>
         </div>
@@ -227,7 +227,7 @@
             <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
           </label>
 
-          <button type="button" id="change-password-btn" title="Change vault password"
+          <button type="button" id="change-password-btn" title="Change PineList password"
             class="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-xs font-semibold text-mint-100 flex items-center gap-1.5 transition-colors cursor-pointer">
             <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
@@ -235,7 +235,7 @@
             <span class="hidden sm:inline">Password</span>
           </button>
 
-          <button type="button" id="lock-app-btn" title="Lock vault immediately"
+          <button type="button" id="lock-app-btn" title="Lock PineList immediately"
             class="min-h-[40px] px-3 py-1.5 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -249,19 +249,21 @@
     <!-- Main Container -->
     <main class="max-w-3xl mx-auto px-4 pt-6">
       <!-- =================================================================== -->
-      <!-- COLLAPSIBLE ADD TASK SECTION (STARTS AS COMPACT '+' BUTTON)         -->
+      <!-- COLLAPSIBLE ADD TASK SECTION (FULL-WIDTH '+' TRIGGER BUTTON)        -->
       <!-- =================================================================== -->
       <section class="mb-5">
-        <!-- Collapsed State: Compact '+' Trigger Button -->
-        <div id="add-task-collapsed" class="flex justify-start">
+        <!-- Collapsed State: Full-Width '+' Button Matching Card Width -->
+        <div id="add-task-collapsed" class="w-full">
           <button type="button" id="expand-add-task-btn" aria-label="New Task" aria-expanded="false" aria-controls="add-task-card"
-            class="min-w-[52px] min-h-[52px] px-4 rounded-2xl bg-forest-800 hover:bg-forest-700 active:scale-[0.97] border border-forest-600 hover:border-mint-400 text-mint-400 hover:text-mint-100 text-2xl font-bold flex items-center justify-center shadow-lg transition-all cursor-pointer">
-            +
+            class="w-full min-h-[52px] px-4 py-3 rounded-2xl bg-forest-800 hover:bg-forest-700 active:scale-[0.99] border border-forest-600 hover:border-mint-400 text-mint-400 hover:text-mint-100 font-bold flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
           </button>
         </div>
 
         <!-- Expanded State: Full Add Task Card -->
-        <div id="add-task-card" class="hidden bg-forest-800 border border-forest-600 rounded-2xl p-4 sm:p-5 shadow-xl animate-expand-card">
+        <div id="add-task-card" class="hidden w-full bg-forest-800 border border-forest-600 rounded-2xl p-4 sm:p-5 shadow-xl animate-expand-card">
           <form id="add-task-form" class="space-y-3.5">
             <!-- 1) Task Title Input -->
             <div>
@@ -301,7 +303,14 @@
                 class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400" />
             </div>
 
-            <!-- 5) Bottom Action Row (Below Tag Field) -->
+            <!-- 5) Optional Note Textarea (Supports Clickable Links) -->
+            <div class="flex items-start gap-2.5">
+              <label for="task-note" class="w-16 pt-2.5 text-xs font-semibold text-mint-300 shrink-0">Note:</label>
+              <textarea id="task-note" rows="2" maxlength="2000" placeholder="Optional notes or Gemini share links (https://...)"
+                class="flex-1 min-h-[68px] px-3 py-2 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 resize-y"></textarea>
+            </div>
+
+            <!-- 6) Bottom Action Row (Beneath Tag & Note Fields) -->
             <div class="pt-2 border-t border-forest-600/60 flex items-center justify-end gap-2.5">
               <button type="button" id="cancel-add-task-btn"
                 class="min-h-[46px] px-4 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 font-semibold text-sm transition-colors cursor-pointer">
@@ -325,15 +334,15 @@
           <!-- Filter Buttons -->
           <div class="grid grid-cols-3 sm:flex bg-forest-800 border border-forest-600 p-1 rounded-xl gap-1" role="tablist">
             <button type="button" data-filter="all"
-              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm">
+              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm cursor-pointer">
               All
             </button>
             <button type="button" data-filter="active"
-              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100">
+              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100 cursor-pointer">
               Active
             </button>
             <button type="button" data-filter="completed"
-              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100">
+              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100 cursor-pointer">
               Completed
             </button>
           </div>
@@ -355,7 +364,7 @@
             0 tasks left
           </span>
           <button type="button" id="clear-completed-btn"
-            class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold text-mint-300 hover:text-mint-100 hover:bg-forest-800 border border-transparent hover:border-forest-600 transition-colors disabled:opacity-40 disabled:pointer-events-none">
+            class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold text-mint-300 hover:text-mint-100 hover:bg-forest-800 border border-transparent hover:border-forest-600 transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
             Clear Completed
           </button>
         </div>
@@ -372,7 +381,7 @@
           </svg>
         </div>
         <h2 id="empty-state-title" class="text-base font-semibold text-mint-100">No tasks here yet</h2>
-        <p id="empty-state-desc" class="mt-1 text-xs sm:text-sm text-mint-300">Tap the + button above to add a task.</p>
+        <p id="empty-state-desc" class="mt-1 text-xs sm:text-sm text-mint-300">Tap the + bar above to add a task.</p>
       </div>
     </main>
   </div>
@@ -427,13 +436,16 @@
       'use strict';
 
       // =====================================================================
-      // 1. STORAGE KEYS & APPLICATION STATE
+      // 1. STORAGE KEYS & APPLICATION STATE (PRESERVING EXISTING VAULT DATA)
       // =====================================================================
       const STORAGE_KEYS = {
-        AUTH: 'verdant_vault_auth_v1',
-        TASKS: 'verdant_vault_tasks_v1',
-        // Legacy keys checked automatically so prior data migrates seamlessly if present
-        LEGACY_SALT: 'verdant_vault_salt',
+        // Exact existing localStorage keys preserved so prior data & passwords carry over seamlessly
+        HASH: 'verdant_vault_hash',
+        SALT: 'verdant_vault_salt',
+        DATA: 'verdant_vault_data',
+        // Fallback compatibility keys if stored under v1 or legacy names
+        COMPAT_AUTH: 'verdant_vault_auth_v1',
+        COMPAT_TASKS: 'verdant_vault_tasks_v1',
         LEGACY_VERIFIER: 'verdant_vault_verifier',
         LEGACY_DATA: 'verdant_vault_encrypted_tasks'
       };
@@ -448,6 +460,7 @@
         sortBy: 'manual', // 'manual' | 'dueDate'
         cryptoKey: null, // Derived AES-GCM CryptoKey held only in memory while unlocked
         editingTaskId: null,
+        expandedNotes: {}, // Map of taskId -> boolean for collapsible note panels
         isAddCardExpanded: false
       };
 
@@ -491,6 +504,7 @@
         clearNewDueDateBtn: document.getElementById('clear-new-due-date-btn'),
         taskPriority: document.getElementById('task-priority'),
         taskCategory: document.getElementById('task-category'),
+        taskNote: document.getElementById('task-note'),
 
         // Filter, Sort & List
         filterBtns: document.querySelectorAll('.filter-btn'),
@@ -572,7 +586,7 @@
       }
 
       function openChangePasswordModal() {
-        els.modalTitle.textContent = 'Change Vault Password';
+        els.modalTitle.textContent = 'Change PineList Password';
         els.modalMessage.textContent = 'Re-encrypt your task list with a new password.';
         els.modalMessage.classList.remove('hidden');
         els.modalPassForm.classList.remove('hidden');
@@ -605,7 +619,7 @@
 
           const authRecord = getAuthRecord();
           if (!authRecord) {
-            els.modalPassError.textContent = 'Vault authentication data missing.';
+            els.modalPassError.textContent = 'Authentication data missing.';
             els.modalPassError.classList.remove('hidden');
             return;
           }
@@ -617,22 +631,21 @@
             return;
           }
 
-          // Generate fresh auth salt + encryption salt, update verifier, and re-encrypt tasks
-          const newAuthSalt = generateRandomBase64(16);
-          const newEncryptionSalt = generateRandomBase64(16);
-          const newPasswordHash = await computePasswordVerifier(newPass, newAuthSalt);
-          const newKey = await deriveEncryptionKey(newPass, newEncryptionSalt);
+          // Generate fresh salt, update verifier hash, and re-encrypt tasks
+          const newSalt = generateRandomBase64(16);
+          const newPasswordHash = await computePasswordVerifier(newPass, newSalt);
+          const newKey = await deriveEncryptionKey(newPass, newSalt);
 
           saveAuthRecord({
-            authSalt: newAuthSalt,
+            authSalt: newSalt,
             passwordHash: newPasswordHash,
-            encryptionSalt: newEncryptionSalt
+            encryptionSalt: newSalt
           });
           state.cryptoKey = newKey;
 
           await saveEncryptedTasks();
           closeModal();
-          showToast('Vault password updated and tasks re-encrypted!');
+          showToast('PineList password updated and tasks re-encrypted!');
         };
 
         els.modalBackdrop.classList.remove('hidden');
@@ -679,41 +692,62 @@
       }
 
       /**
-       * Reads auth metadata from localStorage (supports both v1 object and legacy split keys).
+       * Reads auth metadata from localStorage, prioritizing the primary keys
+       * ('verdant_vault_hash', 'verdant_vault_salt') while supporting any prior format.
        */
       function getAuthRecord() {
+        const directSalt = localStorage.getItem(STORAGE_KEYS.SALT);
+        const directHash = localStorage.getItem(STORAGE_KEYS.HASH);
+        if (directSalt && directHash) {
+          return {
+            authSalt: directSalt,
+            passwordHash: directHash,
+            encryptionSalt: directSalt,
+            source: 'primary'
+          };
+        }
+
+        // Check v1 JSON auth record if present
         try {
-          const rawV1 = localStorage.getItem(STORAGE_KEYS.AUTH);
+          const rawV1 = localStorage.getItem(STORAGE_KEYS.COMPAT_AUTH);
           if (rawV1) {
             const parsed = JSON.parse(rawV1);
             if (parsed && parsed.authSalt && parsed.passwordHash && parsed.encryptionSalt) {
-              return parsed;
+              return {
+                authSalt: parsed.authSalt,
+                passwordHash: parsed.passwordHash,
+                encryptionSalt: parsed.encryptionSalt,
+                source: 'compat_v1'
+              };
             }
           }
         } catch (err) {
-          console.error('Failed to parse auth record:', err);
+          console.error('Failed to parse compat auth record:', err);
         }
 
-        // Fallback check for legacy keys
-        const legacySalt = localStorage.getItem(STORAGE_KEYS.LEGACY_SALT);
+        // Check legacy verifier key if present
         const legacyVerifier = localStorage.getItem(STORAGE_KEYS.LEGACY_VERIFIER);
-        if (legacySalt && legacyVerifier) {
+        if (directSalt && legacyVerifier) {
           return {
-            authSalt: legacySalt,
+            authSalt: directSalt,
             passwordHash: legacyVerifier,
-            encryptionSalt: legacySalt,
-            isLegacy: true
+            encryptionSalt: directSalt,
+            source: 'legacy'
           };
         }
 
         return null;
       }
 
+      /**
+       * Stores password verifier hash and salt under the canonical localStorage keys.
+       */
       function saveAuthRecord({ authSalt, passwordHash, encryptionSalt }) {
-        localStorage.setItem(
-          STORAGE_KEYS.AUTH,
-          JSON.stringify({ authSalt, passwordHash, encryptionSalt })
-        );
+        localStorage.setItem(STORAGE_KEYS.SALT, encryptionSalt || authSalt);
+        localStorage.setItem(STORAGE_KEYS.HASH, passwordHash);
+        // Clean up any older split/v1 keys if migrating
+        localStorage.removeItem(STORAGE_KEYS.COMPAT_AUTH);
+        localStorage.removeItem(STORAGE_KEYS.LEGACY_VERIFIER);
       }
 
       /**
@@ -726,7 +760,7 @@
       }
 
       /**
-       * Derives a 256-bit AES-GCM CryptoKey from the password and encryption salt using PBKDF2.
+       * Derives a 256-bit AES-GCM CryptoKey from the password and salt using PBKDF2.
        */
       async function deriveEncryptionKey(password, encryptionSaltBase64) {
         const keyMaterial = await crypto.subtle.importKey(
@@ -753,7 +787,7 @@
 
       /**
        * Normalizes any task object into the canonical schema:
-       * { id, text, completed, priority ('low'|'medium'|'high'), tag, dueDate ('YYYY-MM-DD' or null), createdAt }
+       * { id, text, completed, priority ('low'|'medium'|'high'), tag, dueDate ('YYYY-MM-DD' or null), note, createdAt }
        */
       function normalizeTask(item) {
         let priority = 'medium';
@@ -773,6 +807,10 @@
           ? item.dueDate
           : null;
 
+        const rawNote = typeof item.note === 'string'
+          ? item.note.trim().slice(0, 2000)
+          : '';
+
         return {
           id: item.id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`),
           text: String(item.text || '').trim().slice(0, 240),
@@ -780,12 +818,13 @@
           priority,
           tag: rawTag.trim().slice(0, 24),
           dueDate: rawDue,
+          note: rawNote,
           createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now()
         };
       }
 
       /**
-       * Encrypts state.tasks with AES-GCM and a fresh random 12-byte IV, saving to localStorage.
+       * Encrypts state.tasks with AES-GCM and a fresh random 12-byte IV, saving to 'verdant_vault_data'.
        */
       async function saveEncryptedTasks() {
         if (!state.cryptoKey) return;
@@ -805,7 +844,7 @@
             ciphertext: arrayBufferToBase64(cipherBuffer)
           };
 
-          localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(payload));
+          localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(payload));
         } catch (err) {
           console.error('Encryption error:', err);
           showToast('Failed to encrypt and save tasks.', 'error');
@@ -813,11 +852,12 @@
       }
 
       /**
-       * Decrypts tasks from localStorage using the active AES-GCM CryptoKey.
+       * Decrypts tasks from 'verdant_vault_data' (with fallback to compatibility keys) using the active AES-GCM CryptoKey.
        */
       async function loadEncryptedTasks() {
         const rawPayload =
-          localStorage.getItem(STORAGE_KEYS.TASKS) ||
+          localStorage.getItem(STORAGE_KEYS.DATA) ||
+          localStorage.getItem(STORAGE_KEYS.COMPAT_TASKS) ||
           localStorage.getItem(STORAGE_KEYS.LEGACY_DATA);
 
         if (!rawPayload) {
@@ -875,7 +915,7 @@
 
         if (isVaultInitialized()) {
           // Existing vault -> Unlock mode
-          els.lockTitle.textContent = 'Verdant Vault';
+          els.lockTitle.textContent = 'PineList';
           els.lockSubtitle.textContent = 'Enter your password to decrypt and access your list.';
           els.confirmPassWrapper.classList.add('hidden');
           els.confirmPassInput.required = false;
@@ -883,11 +923,11 @@
           els.resetVaultContainer.classList.remove('hidden');
         } else {
           // First visit -> Setup mode
-          els.lockTitle.textContent = 'Create Vault Password';
+          els.lockTitle.textContent = 'Create PineList Password';
           els.lockSubtitle.textContent = 'Set a password to encrypt your to-do list locally in this browser.';
           els.confirmPassWrapper.classList.remove('hidden');
           els.confirmPassInput.required = true;
-          els.authSubmitBtn.textContent = 'Create & Unlock Vault';
+          els.authSubmitBtn.textContent = 'Create & Unlock PineList';
           els.resetVaultContainer.classList.add('hidden');
         }
 
@@ -921,7 +961,7 @@
           const existingAuth = getAuthRecord();
 
           if (!existingAuth) {
-            // First-Time Vault Creation
+            // First-Time PineList Creation
             const confirmPassword = els.confirmPassInput.value;
             if (password.length < 4) {
               showAuthError('Please choose a password with at least 4 characters.');
@@ -934,26 +974,26 @@
               return;
             }
 
-            const authSalt = generateRandomBase64(16);
-            const encryptionSalt = generateRandomBase64(16);
-            const passwordHash = await computePasswordVerifier(password, authSalt);
+            const salt = generateRandomBase64(16);
+            const passwordHash = await computePasswordVerifier(password, salt);
 
-            saveAuthRecord({ authSalt, passwordHash, encryptionSalt });
+            saveAuthRecord({ authSalt: salt, passwordHash, encryptionSalt: salt });
 
-            state.cryptoKey = await deriveEncryptionKey(password, encryptionSalt);
+            state.cryptoKey = await deriveEncryptionKey(password, salt);
             state.tasks = [
               normalizeTask({
-                text: 'Welcome to Verdant Vault! Tap the + button above to add tasks.',
+                text: 'Welcome to PineList! Tap the + bar above to add a task.',
                 completed: false,
                 priority: 'medium',
                 tag: 'Guide',
-                dueDate: null
+                dueDate: null,
+                note: 'Tip: You can attach notes and clickable links (like https://gemini.google.com) to any task!'
               })
             ];
             await saveEncryptedTasks();
-            showToast('Vault created and encrypted!');
+            showToast('PineList created and encrypted!');
           } else {
-            // Unlock Existing Vault
+            // Unlock Existing PineList
             const enteredVerifier = await computePasswordVerifier(password, existingAuth.authSalt);
 
             if (enteredVerifier !== existingAuth.passwordHash) {
@@ -965,14 +1005,16 @@
             state.cryptoKey = await deriveEncryptionKey(password, existingAuth.encryptionSalt);
             await loadEncryptedTasks();
 
-            // Seamless migration from legacy split keys to v1 keys if needed
-            if (existingAuth.isLegacy) {
+            // Consolidate into primary storage keys if loaded from compat/legacy keys
+            if (existingAuth.source !== 'primary' || !localStorage.getItem(STORAGE_KEYS.DATA)) {
               saveAuthRecord({
                 authSalt: existingAuth.authSalt,
                 passwordHash: existingAuth.passwordHash,
                 encryptionSalt: existingAuth.encryptionSalt
               });
               await saveEncryptedTasks();
+              localStorage.removeItem(STORAGE_KEYS.COMPAT_TASKS);
+              localStorage.removeItem(STORAGE_KEYS.LEGACY_DATA);
             }
           }
 
@@ -985,21 +1027,22 @@
           renderTasks();
         } catch (err) {
           console.error(err);
-          showAuthError('Unable to unlock vault. Data may be corrupted.');
+          showAuthError('Unable to unlock PineList. Data may be corrupted.');
         } finally {
           els.authSubmitBtn.disabled = false;
         }
       });
 
-      // Lock Vault Button
+      // Lock PineList Button
       els.lockAppBtn.addEventListener('click', () => {
         state.cryptoKey = null;
         state.tasks = [];
         state.editingTaskId = null;
+        state.expandedNotes = {};
         collapseAddTaskCard(true);
         els.taskList.innerHTML = '';
         initLockScreen();
-        showToast('Vault locked.');
+        showToast('PineList locked.');
       });
 
       // Change Password Button
@@ -1008,26 +1051,23 @@
       // Forgot Password / Reset Vault Button
       els.forgotPassBtn.addEventListener('click', () => {
         openConfirmModal({
-          title: 'Reset Vault & Clear Data?',
+          title: 'Reset PineList & Clear Data?',
           message: 'Because tasks are encrypted locally with your password, forgotten passwords cannot be recovered. Resetting will permanently delete your encrypted tasks from this browser so you can create a new password.',
           confirmLabel: 'Reset Vault',
           isDanger: true,
           onConfirm: () => {
-            localStorage.removeItem(STORAGE_KEYS.AUTH);
-            localStorage.removeItem(STORAGE_KEYS.TASKS);
-            localStorage.removeItem(STORAGE_KEYS.LEGACY_SALT);
-            localStorage.removeItem(STORAGE_KEYS.LEGACY_VERIFIER);
-            localStorage.removeItem(STORAGE_KEYS.LEGACY_DATA);
+            Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
             state.cryptoKey = null;
             state.tasks = [];
+            state.expandedNotes = {};
             initLockScreen();
-            showToast('Local vault cleared. You can now set a new password.');
+            showToast('Local data cleared. You can now set a new password.');
           }
         });
       });
 
       // =====================================================================
-      // 6. COLLAPSIBLE ADD TASK CARD & FORM HANDLING
+      // 6. COLLAPSIBLE FULL-WIDTH ADD TASK CARD & FORM HANDLING
       // =====================================================================
       function resetAddTaskFields() {
         els.newTaskInput.value = '';
@@ -1035,6 +1075,7 @@
         els.clearNewDueDateBtn.classList.add('hidden');
         els.taskPriority.value = 'medium';
         els.taskCategory.value = '';
+        els.taskNote.value = '';
       }
 
       function expandAddTaskCard() {
@@ -1086,6 +1127,7 @@
         const dueDate = els.taskDueDate.value ? els.taskDueDate.value : null;
         const priority = els.taskPriority.value;
         const tag = els.taskCategory.value.trim();
+        const note = els.taskNote.value.trim();
 
         const newTask = normalizeTask({
           text,
@@ -1093,6 +1135,7 @@
           priority,
           tag,
           dueDate,
+          note,
           createdAt: Date.now()
         });
 
@@ -1104,7 +1147,7 @@
       });
 
       // =====================================================================
-      // 7. TO-DO LIST CRUD, FILTERING, DUE DATES, SORTING & RENDERING
+      // 7. SAFE HTML ESCAPING & CLICKABLE URL LINKIFICATION FOR NOTES
       // =====================================================================
       function escapeHtml(str) {
         const div = document.createElement('div');
@@ -1112,6 +1155,35 @@
         return div.innerHTML;
       }
 
+      /**
+       * Escapes raw note text to prevent XSS and converts any http:// or https:// URLs
+       * (such as Gemini share links) into safe, clickable external anchor elements.
+       */
+      function formatNoteWithClickableLinks(rawNote) {
+        const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
+        const parts = rawNote.split(urlRegex);
+
+        return parts
+          .map((part, idx) => {
+            // Odd indices are captured URL matches from split()
+            if (idx % 2 === 1) {
+              // Trim trailing punctuation like periods or closing parens if attached to a sentence
+              const trailingPunctMatch = part.match(/([.,!?;:)\]]+)$/);
+              const cleanUrl = trailingPunctMatch ? part.slice(0, -trailingPunctMatch[1].length) : part;
+              const trailingText = trailingPunctMatch ? trailingPunctMatch[1] : '';
+
+              const safeHref = escapeHtml(cleanUrl);
+              const safeLabel = escapeHtml(cleanUrl);
+              return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="text-mint-400 hover:text-mint-200 underline underline-offset-2 break-all font-medium transition-colors">${safeLabel}</a>${escapeHtml(trailingText)}`;
+            }
+            return escapeHtml(part);
+          })
+          .join('');
+      }
+
+      // =====================================================================
+      // 8. TO-DO LIST CRUD, FILTERING, DUE DATES, SORTING & RENDERING
+      // =====================================================================
       /**
        * Parses a YYYY-MM-DD date string in local time (midnight) to avoid UTC off-by-one shifts.
        */
@@ -1185,9 +1257,16 @@
         renderTasks();
       }
 
+      // Toggle Task Note Visibility
+      function toggleTaskNote(id) {
+        state.expandedNotes[id] = !state.expandedNotes[id];
+        renderTasks();
+      }
+
       // Delete Task
       async function deleteTask(id) {
         state.tasks = state.tasks.filter((t) => t.id !== id);
+        delete state.expandedNotes[id];
         if (state.editingTaskId === id) {
           state.editingTaskId = null;
         }
@@ -1210,7 +1289,7 @@
         renderTasks();
       }
 
-      // Save Inline Edit (Title, Due Date, Priority & Tag)
+      // Save Inline Edit (Title, Due Date, Priority, Tag & Note)
       async function saveTaskEdit(id, updates) {
         const trimmed = updates.text.trim();
         if (!trimmed) {
@@ -1223,6 +1302,10 @@
           task.dueDate = updates.dueDate ? updates.dueDate : null;
           task.priority = ['high', 'medium', 'low'].includes(updates.priority) ? updates.priority : 'medium';
           task.tag = updates.tag.trim().slice(0, 24);
+          task.note = updates.note.trim().slice(0, 2000);
+          if (!task.note) {
+            delete state.expandedNotes[id];
+          }
           await saveEncryptedTasks();
         }
         state.editingTaskId = null;
@@ -1235,9 +1318,9 @@
           state.filter = btn.dataset.filter;
           els.filterBtns.forEach((b) => {
             if (b.dataset.filter === state.filter) {
-              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm';
+              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm cursor-pointer';
             } else {
-              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100';
+              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100 cursor-pointer';
             }
           });
           renderTasks();
@@ -1255,6 +1338,9 @@
         const completedCount = state.tasks.filter((t) => t.completed).length;
         if (completedCount === 0) return;
 
+        state.tasks.forEach((t) => {
+          if (t.completed) delete state.expandedNotes[t.id];
+        });
         state.tasks = state.tasks.filter((t) => !t.completed);
         await saveEncryptedTasks();
         renderTasks();
@@ -1309,7 +1395,7 @@
             els.emptyStateDesc.textContent = 'Check off a task to see it here.';
           } else {
             els.emptyStateTitle.textContent = 'No tasks here yet';
-            els.emptyStateDesc.textContent = 'Tap the + button above to add a task.';
+            els.emptyStateDesc.textContent = 'Tap the + bar above to add a task.';
           }
           return;
         }
@@ -1319,6 +1405,7 @@
         visibleTasks.forEach((task) => {
           const li = document.createElement('li');
           const isEditing = state.editingTaskId === task.id;
+          const isNoteOpen = Boolean(state.expandedNotes[task.id]);
           const dueInfo = getDueDateInfo(task.dueDate, task.completed);
 
           let cardBorderClass = 'border-forest-600';
@@ -1330,7 +1417,7 @@
             cardBorderClass = 'border-amber-400/55';
           }
 
-          li.className = `group bg-forest-800 hover:bg-forest-800/95 border ${cardBorderClass} rounded-2xl p-3 sm:p-3.5 shadow-sm transition-all flex items-start sm:items-center gap-3`;
+          li.className = `group bg-forest-800 hover:bg-forest-800/95 border ${cardBorderClass} rounded-2xl p-3 sm:p-3.5 shadow-sm transition-all flex items-start gap-3`;
 
           // Checkbox Button (Large 44px touch target)
           const checkBtn = document.createElement('button');
@@ -1346,7 +1433,7 @@
 
           li.appendChild(checkBtn);
 
-          // Center Content (Text or Inline Edit Form)
+          // Center Content (Text + Meta + Collapsible Note, or Inline Edit Form)
           const contentDiv = document.createElement('div');
           contentDiv.className = 'flex-1 min-w-0';
 
@@ -1406,6 +1493,15 @@
             metaEditRow.appendChild(editPrioritySelect);
             metaEditRow.appendChild(editTagInput);
 
+            // Inline Edit Note Textarea
+            const editNoteInput = document.createElement('textarea');
+            editNoteInput.rows = 2;
+            editNoteInput.value = task.note || '';
+            editNoteInput.placeholder = 'Optional notes or Gemini share links (https://...)';
+            editNoteInput.maxLength = 2000;
+            editNoteInput.ariaLabel = 'Edit task note';
+            editNoteInput.className = 'w-full min-h-[60px] px-3 py-1.5 rounded-xl bg-forest-900 border border-forest-600 text-xs text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 resize-y';
+
             const btnGroup = document.createElement('div');
             btnGroup.className = 'flex items-center justify-end gap-2';
 
@@ -1428,6 +1524,7 @@
 
             editForm.appendChild(editInput);
             editForm.appendChild(metaEditRow);
+            editForm.appendChild(editNoteInput);
             editForm.appendChild(btnGroup);
 
             editForm.addEventListener('submit', (e) => {
@@ -1436,7 +1533,8 @@
                 text: editInput.value,
                 dueDate: editDueInput.value,
                 priority: editPrioritySelect.value,
-                tag: editTagInput.value
+                tag: editTagInput.value,
+                note: editNoteInput.value
               });
             });
 
@@ -1450,7 +1548,7 @@
             textEl.textContent = task.text;
             contentDiv.appendChild(textEl);
 
-            // Meta tags (Due Date + Priority + Tag)
+            // Meta tags (Due Date + Priority + Tag + Collapsible Note Toggle)
             const metaRow = document.createElement('div');
             metaRow.className = 'flex flex-wrap items-center gap-1.5 mt-1.5';
 
@@ -1475,7 +1573,45 @@
               metaRow.appendChild(tagSpan);
             }
 
+            // Collapsible Note Toggle Pill (shown whenever task has a note)
+            if (task.note) {
+              const noteToggleBtn = document.createElement('button');
+              noteToggleBtn.type = 'button';
+              noteToggleBtn.setAttribute('aria-expanded', isNoteOpen ? 'true' : 'false');
+              noteToggleBtn.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
+                isNoteOpen
+                  ? 'bg-mint-500/20 text-mint-100 border-mint-400/60'
+                  : 'bg-forest-900/90 hover:bg-forest-700 text-mint-300 hover:text-mint-100 border-forest-600'
+              }`;
+              noteToggleBtn.innerHTML = `
+                <svg class="w-3 h-3 text-mint-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Note</span>
+                <svg class="w-3 h-3 transition-transform duration-150 ${isNoteOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              `;
+              noteToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleTaskNote(task.id);
+              });
+              metaRow.appendChild(noteToggleBtn);
+            }
+
             contentDiv.appendChild(metaRow);
+
+            // Expanded Note Panel (with safe HTML escaping & clickable http/https links)
+            if (task.note && isNoteOpen) {
+              const notePanel = document.createElement('div');
+              notePanel.className = 'mt-2.5 p-3 rounded-xl bg-forest-900/90 border border-forest-600/80 text-xs sm:text-sm text-mint-200 whitespace-pre-wrap break-words leading-relaxed animate-fade-slide';
+              notePanel.innerHTML = formatNoteWithClickableLinks(task.note);
+              // Prevent any clicks inside the note panel (such as tapping a link) from bubbling up
+              notePanel.addEventListener('click', (e) => {
+                e.stopPropagation();
+              });
+              contentDiv.appendChild(notePanel);
+            }
           }
 
           li.appendChild(contentDiv);
@@ -1537,17 +1673,17 @@
       }
 
       // =====================================================================
-      // 8. JSON BACKUP EXPORT & IMPORT (BACKWARD-COMPATIBLE)
+      // 9. JSON BACKUP EXPORT & IMPORT (BACKWARD-COMPATIBLE)
       // =====================================================================
       els.exportJsonBtn.addEventListener('click', () => {
         const now = new Date();
         const yyyy = now.getFullYear();
         const mm = String(now.getMonth() + 1).padStart(2, '0');
         const dd = String(now.getDate()).padStart(2, '0');
-        const filename = `verdant-vault-backup-${yyyy}-${mm}-${dd}.json`;
+        const filename = `pinelist-backup-${yyyy}-${mm}-${dd}.json`;
 
         const exportPayload = {
-          app: 'Verdant Vault',
+          app: 'PineList',
           exportedAt: now.toISOString(),
           tasks: state.tasks
         };
@@ -1588,6 +1724,7 @@
               .map(normalizeTask);
 
             state.tasks = validTasks;
+            state.expandedNotes = {};
             await saveEncryptedTasks();
             renderTasks();
             showToast(`Imported ${validTasks.length} task${validTasks.length === 1 ? '' : 's'}!`);
@@ -1602,7 +1739,7 @@
       });
 
       // =====================================================================
-      // 9. INITIALIZE APPLICATION ON PAGE LOAD
+      // 10. INITIALIZE APPLICATION ON PAGE LOAD
       // =====================================================================
       window.addEventListener('DOMContentLoaded', () => {
         initLockScreen();
