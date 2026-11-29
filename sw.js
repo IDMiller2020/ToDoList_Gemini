@@ -1,4 +1,4 @@
-const CACHE_NAME = 'greenlist-offline-v3';
+const CACHE_NAME = 'greenlist-offline-v4';
 const ASSETS_TO_CACHE = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
