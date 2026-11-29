@@ -1,0 +1,1136 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant Vault — Encrypted To-Do List</title>
+  <!-- Load Tailwind CSS for responsive utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind with custom green-on-green palette tokens
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              950: '#081911',
+              900: '#0d261a',
+              850: '#112e20',
+              800: '#163a28',
+              700: '#1d4d35',
+              600: '#265c40',
+              500: '#317552',
+            },
+            mint: {
+              50: '#f0fdf4',
+              100: '#e8f5e9',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-forest-900 text-mint-100 font-sans antialiased min-h-screen flex flex-col selection:bg-mint-500 selection:text-forest-950">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST / NOTIFICATION BANNER (Replaces native alert/confirm dialogs)   -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM CONFIRMATION / SETTINGS MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-forest-950/80 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+    <div id="modal-box" class="bg-forest-800 border border-forest-600 rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all">
+      <h3 id="modal-title" class="text-lg font-bold text-mint-100 mb-2">Confirm Action</h3>
+      <p id="modal-message" class="text-sm text-mint-200 mb-5 leading-relaxed">Are you sure?</p>
+
+      <!-- Dynamic Form Container for Change Password -->
+      <div id="modal-password-form" class="hidden space-y-3 mb-5">
+        <div>
+          <label for="current-pass-input" class="block text-xs font-medium text-mint-200 mb-1">Current Password</label>
+          <input type="password" id="current-pass-input" placeholder="Enter current password"
+            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-200/40 focus:outline-none focus:border-mint-400 focus:ring-1 focus:ring-mint-400" />
+        </div>
+        <div>
+          <label for="new-pass-input" class="block text-xs font-medium text-mint-200 mb-1">New Password</label>
+          <input type="password" id="new-pass-input" placeholder="Create new password (min 4 chars)"
+            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-200/40 focus:outline-none focus:border-mint-400 focus:ring-1 focus:ring-mint-400" />
+        </div>
+        <div>
+          <label for="confirm-new-pass-input" class="block text-xs font-medium text-mint-200 mb-1">Confirm New Password</label>
+          <input type="password" id="confirm-new-pass-input" placeholder="Repeat new password"
+            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-200/40 focus:outline-none focus:border-mint-400 focus:ring-1 focus:ring-mint-400" />
+        </div>
+      </div>
+
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
+        <button id="modal-cancel-btn" type="button"
+          class="min-h-[44px] px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 font-medium text-sm transition-colors">
+          Cancel
+        </button>
+        <button id="modal-confirm-btn" type="button"
+          class="min-h-[44px] px-5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 font-semibold text-sm transition-colors shadow-md">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PASSWORD LOCK / SETUP SCREEN                                  -->
+  <!-- ===================================================================== -->
+  <main id="lock-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md bg-forest-800 border border-forest-600 rounded-3xl shadow-2xl p-6 sm:p-8">
+      <!-- Emblem / Icon -->
+      <div class="w-14 h-14 rounded-2xl bg-forest-900 border border-forest-600 flex items-center justify-center mx-auto mb-5 shadow-inner">
+        <svg class="w-7 h-7 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <h1 id="lock-title" class="text-2xl font-bold text-center text-mint-100 tracking-tight">Verdant Vault</h1>
+      <p id="lock-subtitle" class="text-sm text-center text-mint-200 mt-1.5 mb-6">
+        Enter your password to decrypt and access your tasks.
+      </p>
+
+      <!-- Password Form -->
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label for="password-input" class="block text-xs font-semibold uppercase tracking-wider text-mint-200 mb-1.5">
+            Password
+          </label>
+          <div class="relative">
+            <input type="password" id="password-input" required autocomplete="current-password"
+              placeholder="Enter password..."
+              class="w-full min-h-[48px] pl-4 pr-12 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-200/40 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/30 transition-all" />
+            <button type="button" id="toggle-password-visibility" aria-label="Toggle password visibility"
+              class="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center text-mint-200 hover:text-mint-400 rounded-lg">
+              <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password Field (Only visible on First-Time Setup) -->
+        <div id="confirm-password-wrapper" class="hidden">
+          <label for="confirm-password-input" class="block text-xs font-semibold uppercase tracking-wider text-mint-200 mb-1.5">
+            Confirm Password
+          </label>
+          <input type="password" id="confirm-password-input" autocomplete="new-password"
+            placeholder="Re-enter password to confirm..."
+            class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-200/40 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/30 transition-all" />
+        </div>
+
+        <!-- Error Message Display -->
+        <p id="auth-error" class="hidden text-xs font-medium text-amber-300 bg-forest-900/90 border border-amber-500/40 rounded-xl px-3.5 py-2.5"></p>
+
+        <button type="submit" id="auth-submit-btn"
+          class="w-full min-h-[48px] px-5 py-3 rounded-xl bg-mint-500 hover:bg-mint-400 active:scale-[0.99] text-forest-950 font-bold text-base shadow-lg shadow-forest-950/50 transition-all cursor-pointer">
+          Unlock List
+        </button>
+      </form>
+
+      <!-- Subtle GitHub Pages Local Encryption Notice -->
+      <div class="mt-6 pt-5 border-t border-forest-700/80 text-xs text-mint-200/80 space-y-2 leading-relaxed">
+        <p class="flex items-start gap-2">
+          <svg class="w-4 h-4 text-mint-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>
+            <strong>Client-Side Privacy:</strong> Designed for static GitHub Pages. Your tasks are encrypted with AES-GCM using your password and stored locally in this browser.
+          </span>
+        </p>
+        <div id="reset-vault-container" class="pt-1 text-center hidden">
+          <button type="button" id="forgot-password-btn" class="text-mint-300 hover:text-mint-400 underline underline-offset-2 text-xs py-1">
+            Forgot password? Reset vault & clear local data
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MAIN TO-DO LIST APPLICATION                                    -->
+  <!-- ===================================================================== -->
+  <div id="app-screen" class="hidden flex-1 flex flex-col max-w-3xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
+
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-forest-700">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-forest-800 border border-forest-600 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-mint-100 tracking-tight">Verdant Vault</h1>
+          <p class="text-xs text-mint-200/80">Encrypted Local Task Manager</p>
+        </div>
+      </div>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="change-password-btn" title="Change Password"
+          class="min-h-[44px] px-3 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-mint-200 hover:text-mint-100 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          <span class="hidden sm:inline">Password</span>
+        </button>
+
+        <button type="button" id="lock-app-btn" title="Lock Vault"
+          class="min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-mint-100 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Lock</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- New Task Input Card -->
+    <section class="bg-forest-800 border border-forest-600 rounded-2xl p-4 sm:p-5 shadow-lg mb-6">
+      <form id="add-task-form" class="space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="new-task-input" placeholder="What needs to be done?" maxlength="240" required
+            class="flex-1 min-h-[48px] px-4 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-200/45 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/25 transition-all" />
+          <button type="submit"
+            class="min-h-[48px] px-6 py-2.5 rounded-xl bg-mint-500 hover:bg-mint-400 active:scale-[0.99] text-forest-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add Task</span>
+          </button>
+        </div>
+
+        <!-- Optional Priority & Category Row -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <div class="flex items-center gap-2 flex-1 min-w-[140px]">
+            <label for="task-priority" class="text-xs font-medium text-mint-200 shrink-0">Priority:</label>
+            <select id="task-priority"
+              class="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 focus:outline-none focus:border-mint-400">
+              <option value="normal" selected>Normal</option>
+              <option value="high">High Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2 flex-1 min-w-[150px]">
+            <label for="task-category" class="text-xs font-medium text-mint-200 shrink-0">Tag:</label>
+            <input type="text" id="task-category" placeholder="e.g. Personal, Work" maxlength="24"
+              class="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 placeholder-mint-200/40 focus:outline-none focus:border-mint-400" />
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter Tabs & Active Counter Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <!-- Filter Buttons -->
+      <div class="grid grid-cols-3 sm:flex bg-forest-800 border border-forest-600 p-1 rounded-xl gap-1" role="tablist">
+        <button type="button" data-filter="all"
+          class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm">
+          All
+        </button>
+        <button type="button" data-filter="active"
+          class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-200 hover:text-mint-100">
+          Active
+        </button>
+        <button type="button" data-filter="completed"
+          class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-200 hover:text-mint-100">
+          Completed
+        </button>
+      </div>
+
+      <!-- Counter & Clear Completed -->
+      <div class="flex items-center justify-between sm:justify-end gap-3 px-1">
+        <span id="active-counter" class="text-xs sm:text-sm font-medium text-mint-200">
+          0 tasks left
+        </span>
+        <button type="button" id="clear-completed-btn"
+          class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold text-mint-300 hover:text-mint-100 hover:bg-forest-800 border border-transparent hover:border-forest-600 transition-colors disabled:opacity-40 disabled:pointer-events-none">
+          Clear Completed
+        </button>
+      </div>
+    </section>
+
+    <!-- Task List Container -->
+    <section class="flex-1">
+      <ul id="task-list" class="space-y-2.5" aria-label="To-Do List">
+        <!-- Tasks are dynamically rendered here -->
+      </ul>
+
+      <!-- Empty State Message -->
+      <div id="empty-state" class="hidden text-center py-12 px-4 bg-forest-800/50 border border-dashed border-forest-600 rounded-2xl">
+        <div class="w-12 h-12 rounded-2xl bg-forest-800 border border-forest-600 flex items-center justify-center mx-auto mb-3 text-mint-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </div>
+        <p id="empty-state-title" class="text-base font-semibold text-mint-100">No tasks here yet</p>
+        <p id="empty-state-desc" class="text-xs sm:text-sm text-mint-200/80 mt-1">Add a task above to get started.</p>
+      </div>
+    </section>
+
+    <!-- Footer: Portability (Export / Import Backup) -->
+    <footer class="mt-8 pt-5 border-t border-forest-700 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mint-200/80">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-mint-400"></span>
+        <span>AES-GCM Encrypted Storage</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 w-full sm:w-auto">
+        <button type="button" id="export-json-btn"
+          class="flex-1 sm:flex-initial min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-mint-100 font-medium flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Export Backup</span>
+        </button>
+
+        <label for="import-json-input"
+          class="flex-1 sm:flex-initial min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-mint-100 font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Import Backup</span>
+          <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (Web Crypto API + State + UI Rendering)        -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. STORAGE KEYS & APPLICATION STATE
+      // =====================================================================
+      const STORAGE_KEYS = {
+        PASSWORD_HASH: 'verdant_vault_pass_hash_v1',
+        SALT: 'verdant_vault_salt_v1',
+        ENCRYPTED_TASKS: 'verdant_vault_tasks_enc_v1'
+      };
+
+      const state = {
+        tasks: [],
+        filter: 'all', // 'all' | 'active' | 'completed'
+        cryptoKey: null, // Derived AES-GCM CryptoKey held only in memory while unlocked
+        editingTaskId: null
+      };
+
+      // =====================================================================
+      // 2. DOM ELEMENT REFERENCES
+      // =====================================================================
+      const els = {
+        // Screens
+        lockScreen: document.getElementById('lock-screen'),
+        appScreen: document.getElementById('app-screen'),
+
+        // Auth / Lock Screen
+        lockTitle: document.getElementById('lock-title'),
+        lockSubtitle: document.getElementById('lock-subtitle'),
+        authForm: document.getElementById('auth-form'),
+        passwordInput: document.getElementById('password-input'),
+        togglePassBtn: document.getElementById('toggle-password-visibility'),
+        confirmPassWrapper: document.getElementById('confirm-password-wrapper'),
+        confirmPassInput: document.getElementById('confirm-password-input'),
+        authError: document.getElementById('auth-error'),
+        authSubmitBtn: document.getElementById('auth-submit-btn'),
+        resetVaultContainer: document.getElementById('reset-vault-container'),
+        forgotPassBtn: document.getElementById('forgot-password-btn'),
+
+        // Main App Controls
+        lockAppBtn: document.getElementById('lock-app-btn'),
+        changePassBtn: document.getElementById('change-password-btn'),
+        addTaskForm: document.getElementById('add-task-form'),
+        newTaskInput: document.getElementById('new-task-input'),
+        taskPriority: document.getElementById('task-priority'),
+        taskCategory: document.getElementById('task-category'),
+        filterBtns: document.querySelectorAll('.filter-btn'),
+        activeCounter: document.getElementById('active-counter'),
+        clearCompletedBtn: document.getElementById('clear-completed-btn'),
+        taskList: document.getElementById('task-list'),
+        emptyState: document.getElementById('empty-state'),
+        emptyStateTitle: document.getElementById('empty-state-title'),
+        emptyStateDesc: document.getElementById('empty-state-desc'),
+        exportJsonBtn: document.getElementById('export-json-btn'),
+        importJsonInput: document.getElementById('import-json-input'),
+
+        // Modal & Toast
+        toastContainer: document.getElementById('toast-container'),
+        modalBackdrop: document.getElementById('modal-backdrop'),
+        modalTitle: document.getElementById('modal-title'),
+        modalMessage: document.getElementById('modal-message'),
+        modalPassForm: document.getElementById('modal-password-form'),
+        currentPassInput: document.getElementById('current-pass-input'),
+        newPassInput: document.getElementById('new-pass-input'),
+        confirmNewPassInput: document.getElementById('confirm-new-pass-input'),
+        modalCancelBtn: document.getElementById('modal-cancel-btn'),
+        modalConfirmBtn: document.getElementById('modal-confirm-btn')
+      };
+
+      // =====================================================================
+      // 3. CRYPTOGRAPHY UTILITIES (Web Crypto API: SHA-256 + PBKDF2 + AES-GCM)
+      // =====================================================================
+      const textEncoder = new TextEncoder();
+      const textDecoder = new TextDecoder();
+
+      function bufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let binary = '';
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToBuffer(base64) {
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes.buffer;
+      }
+
+      /**
+       * Computes a salted SHA-256 hash of the password to verify unlock attempts.
+       */
+      async function hashPassword(password, saltBase64) {
+        const data = textEncoder.encode(saltBase64 + ':' + password);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        return bufferToBase64(hashBuffer);
+      }
+
+      /**
+       * Derives a 256-bit AES-GCM key from the user's password and salt via PBKDF2.
+       */
+      async function deriveEncryptionKey(password, saltBase64) {
+        const keyMaterial = await crypto.subtle.importKey(
+          'raw',
+          textEncoder.encode(password),
+          { name: 'PBKDF2' },
+          false,
+          ['deriveKey']
+        );
+
+        return crypto.subtle.deriveKey(
+          {
+            name: 'PBKDF2',
+            salt: base64ToBuffer(saltBase64),
+            iterations: 100000,
+            hash: 'SHA-256'
+          },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      /**
+       * Encrypts the tasks array and saves the ciphertext + IV to localStorage.
+       */
+      async function saveEncryptedTasks() {
+        if (!state.cryptoKey) return;
+        try {
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const encodedData = textEncoder.encode(JSON.stringify(state.tasks));
+          const cipherBuffer = await crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv: iv },
+            state.cryptoKey,
+            encodedData
+          );
+
+          const payload = {
+            iv: bufferToBase64(iv),
+            data: bufferToBase64(cipherBuffer)
+          };
+          localStorage.setItem(STORAGE_KEYS.ENCRYPTED_TASKS, JSON.stringify(payload));
+        } catch (err) {
+          console.error('Encryption error:', err);
+          showToast('Failed to encrypt and save tasks locally.', 'error');
+        }
+      }
+
+      /**
+       * Decrypts tasks from localStorage using the active in-memory CryptoKey.
+       */
+      async function loadDecryptedTasks() {
+        const raw = localStorage.getItem(STORAGE_KEYS.ENCRYPTED_TASKS);
+        if (!raw) {
+          state.tasks = [];
+          return;
+        }
+        try {
+          const payload = JSON.parse(raw);
+          const iv = new Uint8Array(base64ToBuffer(payload.iv));
+          const cipherBuffer = base64ToBuffer(payload.data);
+
+          const decryptedBuffer = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: iv },
+            state.cryptoKey,
+            cipherBuffer
+          );
+          const jsonStr = textDecoder.decode(decryptedBuffer);
+          const parsed = JSON.parse(jsonStr);
+          state.tasks = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error('Decryption error:', err);
+          throw new Error('Could not decrypt tasks.');
+        }
+      }
+
+      // =====================================================================
+      // 4. UI FEEDBACK: TOAST NOTIFICATIONS & CUSTOM MODAL
+      // =====================================================================
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        const borderClass = type === 'error' ? 'border-amber-400/70' : 'border-mint-400/60';
+        const iconColor = type === 'error' ? 'text-amber-300' : 'text-mint-400';
+
+        toast.className = `pointer-events-auto bg-forest-800 border ${borderClass} text-mint-100 px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm transition-all duration-300 transform translate-y-0 opacity-100`;
+        toast.innerHTML = `
+          <svg class="w-5 h-5 ${iconColor} shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            ${type === 'error'
+              ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />'
+              : '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />'}
+          </svg>
+          <span class="flex-1">${escapeHtml(message)}</span>
+        `;
+
+        els.toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function openModal({ title, message, confirmText = 'Confirm', showPasswordFields = false, onConfirm }) {
+        els.modalTitle.textContent = title;
+        els.modalMessage.textContent = message;
+        els.modalConfirmBtn.textContent = confirmText;
+
+        if (showPasswordFields) {
+          els.modalPassForm.classList.remove('hidden');
+          els.currentPassInput.value = '';
+          els.newPassInput.value = '';
+          els.confirmNewPassInput.value = '';
+        } else {
+          els.modalPassForm.classList.add('hidden');
+        }
+
+        els.modalBackdrop.classList.remove('hidden');
+        els.modalBackdrop.classList.add('flex');
+
+        const cleanup = () => {
+          els.modalBackdrop.classList.add('hidden');
+          els.modalBackdrop.classList.remove('flex');
+          els.modalConfirmBtn.onclick = null;
+          els.modalCancelBtn.onclick = null;
+        };
+
+        els.modalCancelBtn.onclick = cleanup;
+        els.modalConfirmBtn.onclick = async () => {
+          const shouldClose = await onConfirm();
+          if (shouldClose !== false) {
+            cleanup();
+          }
+        };
+      }
+
+      // =====================================================================
+      // 5. AUTHENTICATION & LOCK SCREEN LOGIC
+      // =====================================================================
+      function isVaultInitialized() {
+        return Boolean(
+          localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH) &&
+          localStorage.getItem(STORAGE_KEYS.SALT)
+        );
+      }
+
+      function initLockScreen() {
+        state.cryptoKey = null;
+        state.tasks = [];
+        state.editingTaskId = null;
+        els.passwordInput.value = '';
+        els.confirmPassInput.value = '';
+        els.authError.classList.add('hidden');
+
+        if (isVaultInitialized()) {
+          // Existing vault: Unlock mode
+          els.lockTitle.textContent = 'Verdant Vault';
+          els.lockSubtitle.textContent = 'Enter your password to decrypt and access your list.';
+          els.confirmPassWrapper.classList.add('hidden');
+          els.confirmPassInput.required = false;
+          els.authSubmitBtn.textContent = 'Unlock List';
+          els.resetVaultContainer.classList.remove('hidden');
+        } else {
+          // First-time visit: Create password mode
+          els.lockTitle.textContent = 'Create Your Vault';
+          els.lockSubtitle.textContent = 'Set a password to encrypt your to-do list on this device.';
+          els.confirmPassWrapper.classList.remove('hidden');
+          els.confirmPassInput.required = true;
+          els.authSubmitBtn.textContent = 'Set Password & Start';
+          els.resetVaultContainer.classList.add('hidden');
+        }
+
+        els.appScreen.classList.add('hidden');
+        els.lockScreen.classList.remove('hidden');
+        setTimeout(() => els.passwordInput.focus(), 50);
+      }
+
+      function showAuthError(msg) {
+        els.authError.textContent = msg;
+        els.authError.classList.remove('hidden');
+      }
+
+      els.togglePassBtn.addEventListener('click', () => {
+        const isPassword = els.passwordInput.type === 'password';
+        els.passwordInput.type = isPassword ? 'text' : 'password';
+        if (!els.confirmPassWrapper.classList.contains('hidden')) {
+          els.confirmPassInput.type = isPassword ? 'text' : 'password';
+        }
+      });
+
+      els.authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        els.authError.classList.add('hidden');
+
+        const password = els.passwordInput.value;
+        if (!password || password.length < 4) {
+          showAuthError('Please enter a password with at least 4 characters.');
+          return;
+        }
+
+        els.authSubmitBtn.disabled = true;
+        const originalBtnText = els.authSubmitBtn.textContent;
+        els.authSubmitBtn.textContent = 'Decrypting...';
+
+        try {
+          if (!isVaultInitialized()) {
+            // Setup new password
+            const confirmPass = els.confirmPassInput.value;
+            if (password !== confirmPass) {
+              showAuthError('Passwords do not match. Please try again.');
+              return;
+            }
+
+            const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+            const saltBase64 = bufferToBase64(saltBytes);
+            const passHash = await hashPassword(password, saltBase64);
+
+            localStorage.setItem(STORAGE_KEYS.SALT, saltBase64);
+            localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, passHash);
+
+            state.cryptoKey = await deriveEncryptionKey(password, saltBase64);
+            state.tasks = [
+              {
+                id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+                text: 'Welcome to Verdant Vault! Tap to check off or edit tasks.',
+                completed: false,
+                priority: 'normal',
+                category: 'Guide',
+                createdAt: Date.now()
+              }
+            ];
+            await saveEncryptedTasks();
+            unlockApp();
+            showToast('Vault created and encrypted locally.');
+          } else {
+            // Verify existing password
+            const storedSalt = localStorage.getItem(STORAGE_KEYS.SALT);
+            const storedHash = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH);
+            const candidateHash = await hashPassword(password, storedSalt);
+
+            if (candidateHash !== storedHash) {
+              showAuthError('Incorrect password. Please try again.');
+              els.passwordInput.select();
+              return;
+            }
+
+            state.cryptoKey = await deriveEncryptionKey(password, storedSalt);
+            await loadDecryptedTasks();
+            unlockApp();
+          }
+        } catch (err) {
+          console.error(err);
+          showAuthError('An error occurred while unlocking your vault.');
+        } finally {
+          els.authSubmitBtn.disabled = false;
+          els.authSubmitBtn.textContent = originalBtnText;
+        }
+      });
+
+      function unlockApp() {
+        els.lockScreen.classList.add('hidden');
+        els.appScreen.classList.remove('hidden');
+        renderTasks();
+      }
+
+      // Lock button in header
+      els.lockAppBtn.addEventListener('click', () => {
+        initLockScreen();
+        showToast('Vault locked.');
+      });
+
+      // Reset / Forgot Password flow
+      els.forgotPassBtn.addEventListener('click', () => {
+        openModal({
+          title: 'Reset Local Vault?',
+          message: 'Because tasks are encrypted with your password, resetting will permanently delete existing encrypted tasks on this browser so you can set a new password.',
+          confirmText: 'Reset & Clear Data',
+          onConfirm: () => {
+            localStorage.removeItem(STORAGE_KEYS.PASSWORD_HASH);
+            localStorage.removeItem(STORAGE_KEYS.SALT);
+            localStorage.removeItem(STORAGE_KEYS.ENCRYPTED_TASKS);
+            initLockScreen();
+            showToast('Vault reset. You can now create a new password.');
+          }
+        });
+      });
+
+      // Change Password flow
+      els.changePassBtn.addEventListener('click', () => {
+        openModal({
+          title: 'Change Vault Password',
+          message: 'Your tasks will be re-encrypted with your new password.',
+          confirmText: 'Update Password',
+          showPasswordFields: true,
+          onConfirm: async () => {
+            const currentPass = els.currentPassInput.value;
+            const newPass = els.newPassInput.value;
+            const confirmNewPass = els.confirmNewPassInput.value;
+
+            if (!currentPass || !newPass) {
+              showToast('Please fill out all password fields.', 'error');
+              return false;
+            }
+            if (newPass.length < 4) {
+              showToast('New password must be at least 4 characters.', 'error');
+              return false;
+            }
+            if (newPass !== confirmNewPass) {
+              showToast('New passwords do not match.', 'error');
+              return false;
+            }
+
+            const storedSalt = localStorage.getItem(STORAGE_KEYS.SALT);
+            const storedHash = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH);
+            const checkHash = await hashPassword(currentPass, storedSalt);
+
+            if (checkHash !== storedHash) {
+              showToast('Current password is incorrect.', 'error');
+              return false;
+            }
+
+            // Generate new salt & key, then re-encrypt tasks
+            const newSalt = bufferToBase64(crypto.getRandomValues(new Uint8Array(16)));
+            const newHash = await hashPassword(newPass, newSalt);
+            const newKey = await deriveEncryptionKey(newPass, newSalt);
+
+            localStorage.setItem(STORAGE_KEYS.SALT, newSalt);
+            localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, newHash);
+            state.cryptoKey = newKey;
+            await saveEncryptedTasks();
+
+            showToast('Password updated & tasks re-encrypted!');
+            return true;
+          }
+        });
+      });
+
+      // =====================================================================
+      // 6. TO-DO LIST CRUD, FILTERING, REORDERING & RENDERING
+      // =====================================================================
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Add Task
+      els.addTaskForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = els.newTaskInput.value.trim();
+        if (!text) return;
+
+        const priority = els.taskPriority.value;
+        const category = els.taskCategory.value.trim();
+
+        const newTask = {
+          id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          text,
+          completed: false,
+          priority,
+          category,
+          createdAt: Date.now()
+        };
+
+        state.tasks.unshift(newTask);
+        els.newTaskInput.value = '';
+        els.taskCategory.value = '';
+        els.taskPriority.value = 'normal';
+
+        await saveEncryptedTasks();
+        renderTasks();
+      });
+
+      // Toggle Task Completion
+      async function toggleTask(id) {
+        const task = state.tasks.find((t) => t.id === id);
+        if (!task) return;
+        task.completed = !task.completed;
+        await saveEncryptedTasks();
+        renderTasks();
+      }
+
+      // Delete Task
+      async function deleteTask(id) {
+        state.tasks = state.tasks.filter((t) => t.id !== id);
+        if (state.editingTaskId === id) {
+          state.editingTaskId = null;
+        }
+        await saveEncryptedTasks();
+        renderTasks();
+      }
+
+      // Move Task Up/Down
+      async function moveTask(id, direction) {
+        const index = state.tasks.findIndex((t) => t.id === id);
+        if (index === -1) return;
+        const targetIndex = index + direction;
+        if (targetIndex < 0 || targetIndex >= state.tasks.length) return;
+
+        const temp = state.tasks[index];
+        state.tasks[index] = state.tasks[targetIndex];
+        state.tasks[targetIndex] = temp;
+
+        await saveEncryptedTasks();
+        renderTasks();
+      }
+
+      // Save Inline Edit
+      async function saveTaskEdit(id, newText) {
+        const trimmed = newText.trim();
+        if (!trimmed) {
+          showToast('Task description cannot be empty.', 'error');
+          return;
+        }
+        const task = state.tasks.find((t) => t.id === id);
+        if (task) {
+          task.text = trimmed;
+          await saveEncryptedTasks();
+        }
+        state.editingTaskId = null;
+        renderTasks();
+      }
+
+      // Filter Switching
+      els.filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          els.filterBtns.forEach((b) => {
+            if (b.dataset.filter === state.filter) {
+              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm';
+            } else {
+              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-200 hover:text-mint-100';
+            }
+          });
+          renderTasks();
+        });
+      });
+
+      // Clear Completed Tasks
+      els.clearCompletedBtn.addEventListener('click', async () => {
+        const completedCount = state.tasks.filter((t) => t.completed).length;
+        if (completedCount === 0) return;
+
+        state.tasks = state.tasks.filter((t) => !t.completed);
+        await saveEncryptedTasks();
+        renderTasks();
+        showToast(`Cleared ${completedCount} completed task${completedCount > 1 ? 's' : ''}.`);
+      });
+
+      // Priority Badge Helper
+      function getPriorityBadge(priority) {
+        if (priority === 'high') {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">High</span>`;
+        }
+        if (priority === 'low') {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-forest-700/80 text-mint-200 border border-forest-600">Low</span>`;
+        }
+        return '';
+      }
+
+      // Main Render Loop
+      function renderTasks() {
+        const activeCount = state.tasks.filter((t) => !t.completed).length;
+        const completedCount = state.tasks.length - activeCount;
+
+        els.activeCounter.textContent = `${activeCount} task${activeCount === 1 ? '' : 's'} left`;
+        els.clearCompletedBtn.disabled = completedCount === 0;
+
+        const filteredTasks = state.tasks.filter((task) => {
+          if (state.filter === 'active') return !task.completed;
+          if (state.filter === 'completed') return task.completed;
+          return true;
+        });
+
+        els.taskList.innerHTML = '';
+
+        if (filteredTasks.length === 0) {
+          els.emptyState.classList.remove('hidden');
+          if (state.filter === 'active' && state.tasks.length > 0) {
+            els.emptyStateTitle.textContent = 'All caught up!';
+            els.emptyStateDesc.textContent = 'You have no active tasks remaining.';
+          } else if (state.filter === 'completed') {
+            els.emptyStateTitle.textContent = 'No completed tasks';
+            els.emptyStateDesc.textContent = 'Check off a task to see it here.';
+          } else {
+            els.emptyStateTitle.textContent = 'No tasks here yet';
+            els.emptyStateDesc.textContent = 'Add a task above to get started.';
+          }
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+
+        filteredTasks.forEach((task) => {
+          const li = document.createElement('li');
+          const isEditing = state.editingTaskId === task.id;
+
+          li.className = `group bg-forest-800 hover:bg-forest-800/95 border ${
+            task.completed ? 'border-forest-700/70 opacity-75' : 'border-forest-600'
+          } rounded-2xl p-3 sm:p-3.5 shadow-sm transition-all flex items-start sm:items-center gap-3`;
+
+          // Checkbox Button (Large 44px touch target)
+          const checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.setAttribute('aria-label', task.completed ? 'Mark task active' : 'Mark task complete');
+          checkBtn.className = 'min-w-[44px] min-h-[44px] -m-1.5 flex items-center justify-center rounded-xl shrink-0 focus:outline-none focus:ring-2 focus:ring-mint-400/50';
+          checkBtn.innerHTML = task.completed
+            ? `<span class="w-6 h-6 rounded-lg bg-mint-500 text-forest-950 flex items-center justify-center shadow-sm transition-transform scale-100">
+                 <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+               </span>`
+            : `<span class="w-6 h-6 rounded-lg bg-forest-900 border-2 border-forest-500 group-hover:border-mint-400 transition-colors"></span>`;
+          checkBtn.addEventListener('click', () => toggleTask(task.id));
+
+          li.appendChild(checkBtn);
+
+          // Center Content (Text or Inline Edit Input)
+          const contentDiv = document.createElement('div');
+          contentDiv.className = 'flex-1 min-w-0';
+
+          if (isEditing) {
+            const editForm = document.createElement('form');
+            editForm.className = 'flex flex-col sm:flex-row gap-2';
+
+            const editInput = document.createElement('input');
+            editInput.type = 'text';
+            editInput.value = task.text;
+            editInput.maxLength = 240;
+            editInput.className = 'w-full min-h-[42px] px-3 py-1.5 rounded-xl bg-forest-900 border border-mint-400 text-mint-100 text-sm focus:outline-none';
+
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'flex items-center gap-1.5 shrink-0';
+
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'submit';
+            saveBtn.textContent = 'Save';
+            saveBtn.className = 'min-h-[40px] px-3 py-1.5 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 font-semibold text-xs';
+
+            const cancelEditBtn = document.createElement('button');
+            cancelEditBtn.type = 'button';
+            cancelEditBtn.textContent = 'Cancel';
+            cancelEditBtn.className = 'min-h-[40px] px-3 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 font-medium text-xs';
+            cancelEditBtn.addEventListener('click', () => {
+              state.editingTaskId = null;
+              renderTasks();
+            });
+
+            btnGroup.appendChild(saveBtn);
+            btnGroup.appendChild(cancelEditBtn);
+            editForm.appendChild(editInput);
+            editForm.appendChild(btnGroup);
+
+            editForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              saveTaskEdit(task.id, editInput.value);
+            });
+
+            contentDiv.appendChild(editForm);
+            setTimeout(() => editInput.focus(), 20);
+          } else {
+            const textEl = document.createElement('p');
+            textEl.className = `text-sm sm:text-base break-words leading-snug transition-all ${
+              task.completed ? 'line-through text-mint-200/50' : 'text-mint-100 font-medium'
+            }`;
+            textEl.textContent = task.text;
+            contentDiv.appendChild(textEl);
+
+            // Meta tags (Priority + Category)
+            if (task.priority !== 'normal' || task.category) {
+              const metaRow = document.createElement('div');
+              metaRow.className = 'flex flex-wrap items-center gap-1.5 mt-1.5';
+              metaRow.innerHTML = getPriorityBadge(task.priority);
+
+              if (task.category) {
+                const catSpan = document.createElement('span');
+                catSpan.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-mint-500/15 text-mint-300 border border-mint-500/30';
+                catSpan.textContent = `#${task.category}`;
+                metaRow.appendChild(catSpan);
+              }
+              contentDiv.appendChild(metaRow);
+            }
+          }
+
+          li.appendChild(contentDiv);
+
+          // Action Buttons (Move, Edit, Delete) - 44px touch targets
+          if (!isEditing) {
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'flex items-center gap-0.5 sm:gap-1 shrink-0';
+
+            // Move Up Button (only shown when viewing 'all' so order matches)
+            if (state.filter === 'all') {
+              const upBtn = document.createElement('button');
+              upBtn.type = 'button';
+              upBtn.title = 'Move Up';
+              upBtn.setAttribute('aria-label', 'Move task up');
+              upBtn.className = 'min-w-[40px] min-h-[44px] flex items-center justify-center rounded-xl text-mint-200/70 hover:text-mint-100 hover:bg-forest-700 transition-colors';
+              upBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>`;
+              upBtn.addEventListener('click', () => moveTask(task.id, -1));
+              actionsDiv.appendChild(upBtn);
+            }
+
+            // Edit Button
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.title = 'Edit Task';
+            editBtn.setAttribute('aria-label', 'Edit task');
+            editBtn.className = 'min-w-[40px] min-h-[44px] flex items-center justify-center rounded-xl text-mint-200/80 hover:text-mint-300 hover:bg-forest-700 transition-colors';
+            editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`;
+            editBtn.addEventListener('click', () => {
+              state.editingTaskId = task.id;
+              renderTasks();
+            });
+            actionsDiv.appendChild(editBtn);
+
+            // Delete Button
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.title = 'Delete Task';
+            delBtn.setAttribute('aria-label', 'Delete task');
+            delBtn.className = 'min-w-[40px] min-h-[44px] flex items-center justify-center rounded-xl text-mint-200/70 hover:text-amber-300 hover:bg-forest-700 transition-colors';
+            delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
+            delBtn.addEventListener('click', () => deleteTask(task.id));
+            actionsDiv.appendChild(delBtn);
+
+            li.appendChild(actionsDiv);
+          }
+
+          els.taskList.appendChild(li);
+        });
+      }
+
+      // =====================================================================
+      // 7. JSON EXPORT / IMPORT FOR CROSS-DEVICE BACKUP
+      // =====================================================================
+      els.exportJsonBtn.addEventListener('click', () => {
+        try {
+          const exportPayload = {
+            app: 'VerdantVault',
+            exportedAt: new Date().toISOString(),
+            tasks: state.tasks
+          };
+          const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `verdant-vault-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON downloaded.');
+        } catch (err) {
+          console.error(err);
+          showToast('Failed to export backup.', 'error');
+        }
+      });
+
+      els.importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = async (event) => {
+          try {
+            const parsed = JSON.parse(event.target.result);
+            const importedTasks = Array.isArray(parsed) ? parsed : parsed.tasks;
+
+            if (!Array.isArray(importedTasks)) {
+              throw new Error('Invalid backup format.');
+            }
+
+            // Sanitize imported items
+            const validTasks = importedTasks
+              .filter((item) => item && typeof item.text === 'string' && item.text.trim())
+              .map((item) => ({
+                id: item.id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`),
+                text: item.text.trim().slice(0, 240),
+                completed: Boolean(item.completed),
+                priority: ['high', 'normal', 'low'].includes(item.priority) ? item.priority : 'normal',
+                category: typeof item.category === 'string' ? item.category.trim().slice(0, 24) : '',
+                createdAt: item.createdAt || Date.now()
+              }));
+
+            state.tasks = validTasks;
+            await saveEncryptedTasks();
+            renderTasks();
+            showToast(`Imported ${validTasks.length} task${validTasks.length === 1 ? '' : 's'}!`);
+          } catch (err) {
+            console.error(err);
+            showToast('Invalid JSON backup file.', 'error');
+          } finally {
+            els.importJsonInput.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // =====================================================================
+      // 8. INITIALIZE APPLICATION ON PAGE LOAD
+      // =====================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        initLockScreen();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
