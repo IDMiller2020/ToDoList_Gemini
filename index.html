@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PineList — Encrypted To-Do List</title>
+  <title>GreenList — Encrypted To-Do List</title>
   <!-- Load Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Load Google Font: Inter -->
@@ -13,7 +13,7 @@
 
   <style>
     /* ===================================================================== */
-    /* 1. MULTI-THEME CSS VARIABLES (FOREST, SLATE, AMBER, LIGHT)            */
+    /* 1. MULTI-THEME CSS VARIABLES (6 THEMES: 3 DARK, 3 LIGHT/COLORFUL)     */
     /* ===================================================================== */
     :root,
     [data-theme="forest"] {
@@ -21,7 +21,7 @@
       --bg-page: #0d261a;
       --bg-header: rgba(13, 38, 26, 0.94);
       --bg-card: #163a28;
-      --bg-elevated: #1e4b35;
+      --bg-hover: #1e4b35;
       --bg-input: #091d13;
       --border-color: #265c40;
       --border-subtle: rgba(38, 92, 64, 0.65);
@@ -31,73 +31,115 @@
       --accent: #22c55e;
       --accent-hover: #4ade80;
       --accent-contrast: #062112;
-      --accent-soft: rgba(34, 197, 94, 0.16);
-      --accent-soft-border: rgba(74, 222, 128, 0.4);
       --accent-text: #4ade80;
+      --badge-bg: rgba(34, 197, 94, 0.16);
+      --badge-border: rgba(74, 222, 128, 0.4);
       --overlay-bg: rgba(6, 21, 13, 0.82);
     }
 
     [data-theme="slate"] {
       color-scheme: dark;
-      --bg-page: #0b1322;
-      --bg-header: rgba(11, 19, 34, 0.94);
-      --bg-card: #132038;
-      --bg-elevated: #1b2d4d;
-      --bg-input: #080e1a;
-      --border-color: #283f69;
-      --border-subtle: rgba(40, 63, 105, 0.65);
-      --text-primary: #eef4ff;
-      --text-secondary: #a5bce3;
-      --text-muted: rgba(165, 188, 227, 0.55);
+      --bg-page: #0f172a;
+      --bg-header: rgba(15, 23, 42, 0.94);
+      --bg-card: #1e293b;
+      --bg-hover: #28364d;
+      --bg-input: #090f1d;
+      --border-color: #334155;
+      --border-subtle: rgba(51, 65, 85, 0.65);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: rgba(148, 163, 184, 0.55);
       --accent: #38bdf8;
       --accent-hover: #7dd3fc;
       --accent-contrast: #07172b;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --accent-soft-border: rgba(125, 211, 252, 0.4);
       --accent-text: #7dd3fc;
-      --overlay-bg: rgba(5, 10, 20, 0.84);
+      --badge-bg: rgba(56, 189, 248, 0.16);
+      --badge-border: rgba(125, 211, 252, 0.4);
+      --overlay-bg: rgba(7, 11, 22, 0.84);
     }
 
     [data-theme="amber"] {
       color-scheme: dark;
-      --bg-page: #1c130d;
-      --bg-header: rgba(28, 19, 13, 0.94);
-      --bg-card: #2b1d14;
-      --bg-elevated: #3b281c;
-      --bg-input: #140d09;
-      --border-color: #543a29;
-      --border-subtle: rgba(84, 58, 41, 0.65);
+      --bg-page: #1c1510;
+      --bg-header: rgba(28, 21, 16, 0.94);
+      --bg-card: #2c2119;
+      --bg-hover: #3b2d22;
+      --bg-input: #140e0a;
+      --border-color: #543e2e;
+      --border-subtle: rgba(84, 62, 46, 0.65);
       --text-primary: #fdf6ee;
       --text-secondary: #dec2a8;
       --text-muted: rgba(222, 194, 168, 0.55);
       --accent: #f59e0b;
       --accent-hover: #fbbf24;
       --accent-contrast: #241304;
-      --accent-soft: rgba(245, 158, 11, 0.16);
-      --accent-soft-border: rgba(251, 191, 36, 0.42);
       --accent-text: #fbbf24;
-      --overlay-bg: rgba(16, 10, 6, 0.84);
+      --badge-bg: rgba(245, 158, 11, 0.16);
+      --badge-border: rgba(251, 191, 36, 0.42);
+      --overlay-bg: rgba(16, 11, 8, 0.84);
     }
 
     [data-theme="light"] {
       color-scheme: light;
-      --bg-page: #f3f6f4;
-      --bg-header: rgba(243, 246, 244, 0.94);
+      --bg-page: #f8fafc;
+      --bg-header: rgba(248, 250, 252, 0.94);
       --bg-card: #ffffff;
-      --bg-elevated: #e6ede9;
-      --bg-input: #f8faf9;
-      --border-color: #c7d6cd;
-      --border-subtle: rgba(199, 214, 205, 0.75);
-      --text-primary: #112419;
-      --text-secondary: #435e4e;
-      --text-muted: rgba(67, 94, 78, 0.6);
+      --bg-hover: #eef2f6;
+      --bg-input: #f1f5f9;
+      --border-color: #cbd5e1;
+      --border-subtle: rgba(203, 213, 225, 0.75);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: rgba(71, 85, 105, 0.6);
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-contrast: #ffffff;
+      --accent-text: #047857;
+      --badge-bg: rgba(16, 185, 129, 0.12);
+      --badge-border: rgba(16, 185, 129, 0.35);
+      --overlay-bg: rgba(15, 23, 42, 0.5);
+    }
+
+    [data-theme="meadow"] {
+      color-scheme: light;
+      --bg-page: #f0fdf4;
+      --bg-header: rgba(240, 253, 244, 0.94);
+      --bg-card: #ffffff;
+      --bg-hover: #dcfce7;
+      --bg-input: #f7fee7;
+      --border-color: #86efac;
+      --border-subtle: rgba(134, 239, 172, 0.75);
+      --text-primary: #14532d;
+      --text-secondary: #166534;
+      --text-muted: rgba(22, 101, 52, 0.58);
       --accent: #16a34a;
       --accent-hover: #15803d;
-      --accent-contrast: #ffffff;
-      --accent-soft: rgba(22, 163, 74, 0.12);
-      --accent-soft-border: rgba(22, 163, 74, 0.35);
+      --accent-contrast: #fef08a;
       --accent-text: #15803d;
-      --overlay-bg: rgba(15, 29, 21, 0.55);
+      --badge-bg: #fef9c3;
+      --badge-border: #facc15;
+      --overlay-bg: rgba(20, 83, 45, 0.45);
+    }
+
+    [data-theme="berry"] {
+      color-scheme: light;
+      --bg-page: #fdf4ff;
+      --bg-header: rgba(253, 244, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-hover: #fae8ff;
+      --bg-input: #faf5ff;
+      --border-color: #f0abfc;
+      --border-subtle: rgba(240, 171, 252, 0.75);
+      --text-primary: #4a044e;
+      --text-secondary: #86198f;
+      --text-muted: rgba(134, 25, 143, 0.58);
+      --accent: #d946ef;
+      --accent-hover: #c026d3;
+      --accent-contrast: #ffffff;
+      --accent-text: #a21caf;
+      --badge-bg: #ccfbf1;
+      --badge-border: #2dd4bf;
+      --overlay-bg: rgba(74, 4, 78, 0.45);
     }
 
     /* ===================================================================== */
@@ -113,7 +155,7 @@
     .t-bg-page { background-color: var(--bg-page); }
     .t-bg-header { background-color: var(--bg-header); }
     .t-bg-card { background-color: var(--bg-card); }
-    .t-bg-elevated { background-color: var(--bg-elevated); }
+    .t-bg-hover { background-color: var(--bg-hover); }
     .t-bg-input { background-color: var(--bg-input); }
     .t-bg-overlay { background-color: var(--overlay-bg); }
 
@@ -135,7 +177,7 @@
     .t-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      box-shadow: 0 0 0 3px var(--badge-bg);
     }
 
     .t-btn-accent {
@@ -147,7 +189,7 @@
     }
 
     .t-btn-secondary {
-      background-color: var(--bg-elevated);
+      background-color: var(--bg-hover);
       border-color: var(--border-color);
       color: var(--text-primary);
     }
@@ -156,9 +198,54 @@
     }
 
     .t-pill-soft {
-      background-color: var(--accent-soft);
-      border-color: var(--accent-soft-border);
+      background-color: var(--badge-bg);
+      border-color: var(--badge-border);
       color: var(--accent-text);
+    }
+
+    /* High-contrast status pills across both dark and light themes */
+    .badge-overdue {
+      background-color: rgba(244, 63, 94, 0.16);
+      color: #e11d48;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    [data-theme="forest"] .badge-overdue,
+    [data-theme="slate"] .badge-overdue,
+    [data-theme="amber"] .badge-overdue {
+      color: #fda4af;
+    }
+
+    .badge-today {
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    [data-theme="forest"] .badge-today,
+    [data-theme="slate"] .badge-today,
+    [data-theme="amber"] .badge-today {
+      color: #fcd34d;
+    }
+
+    .badge-priority-high {
+      background-color: rgba(244, 63, 94, 0.16);
+      color: #e11d48;
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    [data-theme="forest"] .badge-priority-high,
+    [data-theme="slate"] .badge-priority-high,
+    [data-theme="amber"] .badge-priority-high {
+      color: #fda4af;
+    }
+
+    .badge-priority-med {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+    [data-theme="forest"] .badge-priority-med,
+    [data-theme="slate"] .badge-priority-med,
+    [data-theme="amber"] .badge-priority-med {
+      color: #fcd34d;
     }
 
     /* Native date picker calendar icon alignment */
@@ -224,14 +311,14 @@
   <main id="lock-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md t-bg-card border t-border rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-slide">
       <!-- Lock Emblem -->
-      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl t-bg-elevated border t-border flex items-center justify-center shadow-inner">
+      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl t-bg-hover border t-border flex items-center justify-center shadow-inner">
         <svg class="w-7 h-7 t-text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       </div>
 
       <h1 id="lock-title" class="text-2xl sm:text-3xl font-bold text-center t-text-primary tracking-tight">
-        PineList
+        GreenList
       </h1>
       <p id="lock-subtitle" class="mt-2 text-sm text-center t-text-secondary leading-relaxed">
         Enter your password to decrypt and access your list.
@@ -262,14 +349,14 @@
         <!-- Confirm Password Field (Only shown during initial setup) -->
         <div id="confirm-password-wrapper" class="hidden">
           <label for="confirm-password-input" class="block text-xs font-semibold uppercase tracking-wider t-text-secondary mb-1.5">
-            Confirm PineList Password
+            Confirm GreenList Password
           </label>
           <input type="password" id="confirm-password-input" autocomplete="new-password" placeholder="Re-enter password..."
             class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border t-input transition-all" />
         </div>
 
         <!-- Inline Auth Error Message -->
-        <p id="auth-error" class="hidden text-xs font-medium text-rose-400 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3.5 py-2.5"></p>
+        <p id="auth-error" class="hidden text-xs font-medium text-rose-500 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3.5 py-2.5"></p>
 
         <button type="submit" id="auth-submit-btn"
           class="w-full min-h-[48px] px-5 py-3 rounded-xl t-btn-accent active:scale-[0.99] font-bold text-base shadow-lg transition-all cursor-pointer">
@@ -304,61 +391,114 @@
     <!-- Compact Sticky Header -->
     <header class="sticky top-0 z-30 t-bg-header backdrop-blur-md border-b t-border">
       <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-        <!-- PineList Branding -->
+        <!-- GreenList Branding -->
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl t-bg-card border t-border flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 t-text-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <h1 class="text-base sm:text-lg font-bold t-text-primary tracking-tight">PineList</h1>
+          <h1 class="text-base sm:text-lg font-bold t-text-primary tracking-tight">GreenList</h1>
         </div>
 
-        <!-- Compact Header Menu Dropdown -->
+        <!-- Compact Header Menu Dropdown (Themes + Backup + Password + Lock) -->
         <div class="relative" id="header-menu-wrapper">
-          <button type="button" id="header-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="PineList menu"
-            class="min-h-[40px] min-w-[40px] px-3 py-1.5 rounded-xl t-bg-card hover:t-bg-elevated border t-border text-xs sm:text-sm font-semibold t-text-primary flex items-center gap-1.5 transition-colors cursor-pointer">
+          <button type="button" id="header-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="GreenList menu"
+            class="min-h-[40px] min-w-[40px] px-3 py-1.5 rounded-xl t-bg-card hover:t-bg-hover border t-border text-xs sm:text-sm font-semibold t-text-primary flex items-center justify-center transition-colors cursor-pointer">
             <svg class="w-5 h-5 t-text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
             </svg>
           </button>
 
-          <!-- Dropdown Menu Items -->
+          <!-- Dropdown Menu Panel -->
           <div id="header-menu-dropdown" role="menu"
-            class="hidden absolute right-0 mt-2 w-52 t-bg-card border t-border rounded-2xl shadow-2xl p-1.5 z-40 animate-expand-panel">
+            class="hidden absolute right-0 mt-2 w-72 sm:w-80 t-bg-card border t-border rounded-2xl shadow-2xl p-2 z-40 animate-expand-panel">
+
+            <!-- Color Theme Picker Section (All 6 Themes) -->
+            <div class="px-2 pt-1.5 pb-2">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider t-text-secondary">Color Theme</span>
+                <span id="current-theme-label" class="text-[11px] font-semibold t-text-accent">Forest Green</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Color theme">
+                <!-- 1. Forest Green -->
+                <button type="button" data-theme-choice="forest"
+                  class="theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#22c55e] border border-[#0d261a] shrink-0"></span>
+                  <span class="truncate">Forest Green</span>
+                </button>
+                <!-- 2. Midnight Slate -->
+                <button type="button" data-theme-choice="slate"
+                  class="theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#38bdf8] border border-[#0f172a] shrink-0"></span>
+                  <span class="truncate">Midnight Slate</span>
+                </button>
+                <!-- 3. Warm Amber -->
+                <button type="button" data-theme-choice="amber"
+                  class="theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#f59e0b] border border-[#1c1510] shrink-0"></span>
+                  <span class="truncate">Warm Amber</span>
+                </button>
+                <!-- 4. Crisp Light -->
+                <button type="button" data-theme-choice="light"
+                  class="theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#10b981] border border-[#cbd5e1] shrink-0"></span>
+                  <span class="truncate">Crisp Light</span>
+                </button>
+                <!-- 5. Sunny Meadow (Light & Colorful) -->
+                <button type="button" data-theme-choice="meadow"
+                  class="theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#16a34a] to-[#facc15] border border-[#86efac] shrink-0"></span>
+                  <span class="truncate">Sunny Meadow</span>
+                </button>
+                <!-- 6. Berry Blossom (Light & Colorful) -->
+                <button type="button" data-theme-choice="berry"
+                  class="theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#d946ef] to-[#2dd4bf] border border-[#f0abfc] shrink-0"></span>
+                  <span class="truncate">Berry Blossom</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="my-1.5 border-t t-border-subtle"></div>
+
+            <!-- Export Backup -->
             <button type="button" id="export-json-btn" role="menuitem"
-              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-elevated text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-hover text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
               <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              <span>Export JSON</span>
+              <span>Export Backup</span>
             </button>
 
+            <!-- Import Backup -->
             <label for="import-json-input" role="menuitem"
-              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-elevated text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-hover text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
               <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
-              <span>Import JSON</span>
+              <span>Import Backup</span>
               <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
             </label>
 
+            <!-- Change Password -->
             <button type="button" id="change-password-btn" role="menuitem"
-              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-elevated text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-hover text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
               <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
               </svg>
               <span>Change Password</span>
             </button>
 
-            <div class="my-1 border-t t-border-subtle"></div>
+            <div class="my-1.5 border-t t-border-subtle"></div>
 
+            <!-- Lock Vault -->
             <button type="button" id="lock-app-btn" role="menuitem"
               class="w-full min-h-[42px] px-3 py-2 rounded-xl t-btn-accent text-left text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-colors cursor-pointer">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              <span>Lock PineList</span>
+              <span>Lock Vault</span>
             </button>
           </div>
         </div>
@@ -374,7 +514,7 @@
         <!-- Collapsed Slim Full-Width '+' Trigger -->
         <div id="add-task-collapsed" class="w-full">
           <button type="button" id="expand-add-task-btn" aria-label="Add a new task" aria-expanded="false" aria-controls="add-task-card"
-            class="w-full min-h-[46px] px-4 py-2 rounded-2xl t-bg-card hover:t-bg-elevated active:scale-[0.99] border t-border hover:border-[var(--accent)] t-text-accent font-bold flex items-center justify-center shadow-sm transition-all cursor-pointer">
+            class="w-full min-h-[46px] px-4 py-2 rounded-2xl t-bg-card hover:t-bg-hover active:scale-[0.99] border t-border hover:border-[var(--accent)] t-text-accent font-bold flex items-center justify-center shadow-sm transition-all cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
@@ -422,7 +562,7 @@
                 class="flex-1 min-h-[42px] px-3 py-1.5 rounded-xl border t-input text-xs sm:text-sm" />
             </div>
 
-            <!-- Optional Note Toggle & Collapsible Textarea -->
+            <!-- Collapsible '+ Add Note' Toggle & Textarea -->
             <div>
               <div class="flex items-center justify-between">
                 <button type="button" id="toggle-new-note-btn" aria-expanded="false" aria-controls="new-note-wrapper"
@@ -430,7 +570,7 @@
                   <svg id="new-note-chevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
-                  <span>Add Note / Gemini Link</span>
+                  <span>+ Add Note</span>
                 </button>
               </div>
               <div id="new-note-wrapper" class="hidden mt-1.5 animate-expand-panel">
@@ -440,7 +580,7 @@
               </div>
             </div>
 
-            <!-- Bottom Submit & Cancel Buttons (Beneath Tag & Note) -->
+            <!-- Bottom Submit & Cancel Buttons (Beneath Note / Tag) -->
             <div class="pt-2.5 border-t t-border-subtle flex items-center justify-end gap-2.5">
               <button type="button" id="cancel-add-task-btn"
                 class="min-h-[44px] px-4 py-2 rounded-xl t-btn-secondary border font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
@@ -459,18 +599,18 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- 2. COMPACT CONTROLS ROW (FILTERS & THEME TOGGLE + LABEL-FREE SORT)  -->
+      <!-- 2. COMPACT CONTROLS ROW (FILTERS BUTTON + LABEL-FREE SORT DROPDOWN) -->
       <!-- =================================================================== -->
       <section class="mb-3 space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
-          <!-- Collapsible Filters & Theme Toggle Button -->
-          <button type="button" id="toggle-filters-drawer-btn" aria-expanded="false" aria-controls="filters-theme-drawer"
-            class="min-h-[42px] px-3 py-2 rounded-xl t-bg-card hover:t-bg-elevated border t-border text-xs sm:text-sm font-semibold t-text-primary flex items-center justify-between gap-2 transition-colors cursor-pointer">
+          <!-- Collapsible Filters Toggle Button -->
+          <button type="button" id="toggle-filters-drawer-btn" aria-expanded="false" aria-controls="filters-drawer"
+            class="min-h-[42px] px-3 py-2 rounded-xl t-bg-card hover:t-bg-hover border t-border text-xs sm:text-sm font-semibold t-text-primary flex items-center justify-between gap-2 transition-colors cursor-pointer">
             <span class="flex items-center gap-1.5 truncate">
               <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
               </svg>
-              <span class="truncate">Filters &amp; Theme</span>
+              <span class="truncate">Filters</span>
             </span>
             <span class="flex items-center gap-1.5 shrink-0">
               <span id="active-filter-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold t-btn-accent">0</span>
@@ -489,8 +629,8 @@
           </select>
         </div>
 
-        <!-- Collapsible Filters & Theme Drawer -->
-        <div id="filters-theme-drawer" class="hidden t-bg-card border t-border rounded-2xl p-3.5 sm:p-4 space-y-3.5 shadow-lg animate-expand-panel">
+        <!-- Collapsible Filters Drawer (Status + Live Tag Filter Only) -->
+        <div id="filters-drawer" class="hidden t-bg-card border t-border rounded-2xl p-3.5 sm:p-4 space-y-3.5 shadow-lg animate-expand-panel">
           <!-- Status Filter Tabs -->
           <div>
             <span class="block text-[11px] font-semibold uppercase tracking-wider t-text-secondary mb-1.5">Status</span>
@@ -519,39 +659,12 @@
               <input type="text" id="tag-filter-input" placeholder="Filter by tag..." maxlength="24"
                 class="w-full min-h-[40px] pl-3.5 pr-10 py-1.5 rounded-xl border t-input text-xs sm:text-sm transition-all" />
               <button type="button" id="clear-tag-filter-btn" aria-label="Clear tag filter" title="Clear tag filter"
-                class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] rounded-lg t-text-secondary hover:t-text-primary hover:t-bg-elevated flex items-center justify-center text-sm font-bold cursor-pointer">
+                class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] rounded-lg t-text-secondary hover:t-text-primary hover:t-bg-hover flex items-center justify-center text-sm font-bold cursor-pointer">
                 &times;
               </button>
             </div>
             <!-- Quick-Tap Existing Tag Pills -->
             <div id="quick-tag-pills" class="hidden flex flex-wrap items-center gap-1.5 mt-2"></div>
-          </div>
-
-          <!-- 4-Option Color Theme Selector -->
-          <div>
-            <span class="block text-[11px] font-semibold uppercase tracking-wider t-text-secondary mb-1.5">Color Theme</span>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Color theme">
-              <button type="button" data-theme-choice="forest"
-                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#22c55e] border border-[#0d261a] shrink-0"></span>
-                <span class="truncate">Forest Green</span>
-              </button>
-              <button type="button" data-theme-choice="slate"
-                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#38bdf8] border border-[#0b1322] shrink-0"></span>
-                <span class="truncate">Midnight Slate</span>
-              </button>
-              <button type="button" data-theme-choice="amber"
-                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#f59e0b] border border-[#1c130d] shrink-0"></span>
-                <span class="truncate">Warm Amber</span>
-              </button>
-              <button type="button" data-theme-choice="light"
-                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
-                <span class="w-3.5 h-3.5 rounded-full bg-[#f3f6f4] border border-[#16a34a] shrink-0"></span>
-                <span class="truncate">Crisp Light</span>
-              </button>
-            </div>
           </div>
         </div>
 
@@ -580,7 +693,7 @@
 
       <!-- Empty State Card -->
       <div id="empty-state" class="hidden t-bg-card border border-dashed t-border rounded-2xl p-8 text-center">
-        <div class="w-11 h-11 mx-auto mb-2.5 rounded-2xl t-bg-elevated border t-border flex items-center justify-center">
+        <div class="w-11 h-11 mx-auto mb-2.5 rounded-2xl t-bg-hover border t-border flex items-center justify-center">
           <svg class="w-5 h-5 t-text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
           </svg>
@@ -617,7 +730,7 @@
           <input type="password" id="confirm-new-pass-input" autocomplete="new-password"
             class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border t-input text-sm" />
         </div>
-        <p id="modal-pass-error" class="hidden text-xs font-medium text-rose-400 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3 py-2"></p>
+        <p id="modal-pass-error" class="hidden text-xs font-medium text-rose-500 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3 py-2"></p>
       </form>
 
       <div class="mt-6 flex items-center justify-end gap-2.5">
@@ -641,11 +754,12 @@
       'use strict';
 
       // =====================================================================
-      // 1. STORAGE KEYS & APPLICATION STATE
+      // 1. STORAGE KEYS, THEMES & APPLICATION STATE
       // =====================================================================
       const STORAGE_KEYS = {
-        THEME: 'pinelist_theme_v1',
-        // Canonical v1 keys requested + full backward compatibility with prior keys
+        THEME: 'greenlist_theme_v1',
+        LEGACY_THEME: 'pinelist_theme_v1',
+        // Preserved v1 keys for seamless password & encrypted task compatibility
         V1_AUTH: 'verdant_vault_auth_v1',
         V1_TASKS: 'verdant_vault_tasks_v1',
         LEGACY_HASH: 'verdant_vault_hash',
@@ -653,7 +767,16 @@
         LEGACY_DATA: 'verdant_vault_data'
       };
 
-      const VALID_THEMES = ['forest', 'slate', 'amber', 'light'];
+      const THEME_NAMES = {
+        forest: 'Forest Green',
+        slate: 'Midnight Slate',
+        amber: 'Warm Amber',
+        light: 'Crisp Light',
+        meadow: 'Sunny Meadow',
+        berry: 'Berry Blossom'
+      };
+
+      const VALID_THEMES = Object.keys(THEME_NAMES);
       const PBKDF2_ITERATIONS = 100000;
       const textEncoder = new TextEncoder();
       const textDecoder = new TextDecoder();
@@ -696,10 +819,12 @@
         resetVaultContainer: document.getElementById('reset-vault-container'),
         forgotPassBtn: document.getElementById('forgot-password-btn'),
 
-        // Header Menu
+        // Header Menu & Theme Picker
         headerMenuWrapper: document.getElementById('header-menu-wrapper'),
         headerMenuBtn: document.getElementById('header-menu-btn'),
         headerMenuDropdown: document.getElementById('header-menu-dropdown'),
+        currentThemeLabel: document.getElementById('current-theme-label'),
+        themeChoiceBtns: document.querySelectorAll('.theme-choice-btn'),
         lockAppBtn: document.getElementById('lock-app-btn'),
         changePassBtn: document.getElementById('change-password-btn'),
         exportJsonBtn: document.getElementById('export-json-btn'),
@@ -721,16 +846,15 @@
         newNoteWrapper: document.getElementById('new-note-wrapper'),
         taskNote: document.getElementById('task-note'),
 
-        // Controls Bar, Filters & Theme Drawer
+        // Controls Bar & Filters Drawer
         toggleFiltersDrawerBtn: document.getElementById('toggle-filters-drawer-btn'),
         filtersDrawerChevron: document.getElementById('filters-drawer-chevron'),
         activeFilterBadge: document.getElementById('active-filter-badge'),
-        filtersThemeDrawer: document.getElementById('filters-theme-drawer'),
+        filtersDrawer: document.getElementById('filters-drawer'),
         filterBtns: document.querySelectorAll('.filter-btn'),
         tagFilterInput: document.getElementById('tag-filter-input'),
         clearTagFilterBtn: document.getElementById('clear-tag-filter-btn'),
         quickTagPills: document.getElementById('quick-tag-pills'),
-        themeChoiceBtns: document.querySelectorAll('.theme-choice-btn'),
         sortModeSelect: document.getElementById('sort-mode-select'),
 
         // Counter & List
@@ -759,7 +883,7 @@
       };
 
       // =====================================================================
-      // 3. COLOR THEME MANAGEMENT
+      // 3. COLOR THEME MANAGEMENT (6 THEMES)
       // =====================================================================
       function applyTheme(themeName) {
         const chosen = VALID_THEMES.includes(themeName) ? themeName : 'forest';
@@ -767,23 +891,31 @@
         document.documentElement.setAttribute('data-theme', chosen);
         localStorage.setItem(STORAGE_KEYS.THEME, chosen);
 
+        if (els.currentThemeLabel) {
+          els.currentThemeLabel.textContent = THEME_NAMES[chosen];
+        }
+
         els.themeChoiceBtns.forEach((btn) => {
           const isSelected = btn.dataset.themeChoice === chosen;
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
           if (isSelected) {
-            btn.className = 'theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border-2 border-[var(--accent)] t-bg-elevated t-text-primary text-xs font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer';
+            btn.className = 'theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border-2 border-[var(--accent)] t-bg-hover t-text-primary text-xs font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer';
           } else {
-            btn.className = 'theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border t-bg-input hover:t-bg-elevated t-text-secondary text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer';
+            btn.className = 'theme-choice-btn min-h-[38px] px-2.5 py-1.5 rounded-xl border t-border t-bg-input hover:t-bg-hover t-text-secondary text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer';
           }
         });
       }
 
       function initTheme() {
-        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        const savedTheme =
+          localStorage.getItem(STORAGE_KEYS.THEME) ||
+          localStorage.getItem(STORAGE_KEYS.LEGACY_THEME);
         applyTheme(savedTheme || 'forest');
       }
 
       els.themeChoiceBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           applyTheme(btn.dataset.themeChoice);
         });
       });
@@ -796,12 +928,12 @@
         const isError = type === 'error';
         toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 animate-fade-slide t-bg-card ${
           isError
-            ? 'border-rose-500/70 text-rose-400'
+            ? 'border-rose-500/70 text-rose-500'
             : 'border-[var(--accent)] t-text-primary'
         }`;
 
         toast.innerHTML = isError
-          ? `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${escapeHtml(message)}</span>`
+          ? `<svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${escapeHtml(message)}</span>`
           : `<svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${escapeHtml(message)}</span>`;
 
         els.toastContainer.appendChild(toast);
@@ -844,7 +976,7 @@
       }
 
       function openChangePasswordModal() {
-        els.modalTitle.textContent = 'Change PineList Password';
+        els.modalTitle.textContent = 'Change GreenList Password';
         els.modalMessage.textContent = 'Re-encrypt your task list with a new password.';
         els.modalMessage.classList.remove('hidden');
         els.modalPassForm.classList.remove('hidden');
@@ -902,7 +1034,7 @@
 
           await saveEncryptedTasks();
           closeModal();
-          showToast('PineList password updated and tasks re-encrypted!');
+          showToast('GreenList password updated and tasks re-encrypted!');
         };
 
         els.modalBackdrop.classList.remove('hidden');
@@ -949,8 +1081,8 @@
       }
 
       /**
-       * Reads auth metadata from 'verdant_vault_auth_v1' with fallback to prior keys
-       * ('verdant_vault_hash' & 'verdant_vault_salt') so existing passwords keep working.
+       * Reads auth metadata from 'verdant_vault_auth_v1' with fallback to legacy keys
+       * so existing passwords continue working seamlessly.
        */
       function getAuthRecord() {
         try {
@@ -984,9 +1116,6 @@
         return null;
       }
 
-      /**
-       * Saves auth record under 'verdant_vault_auth_v1' (and syncs legacy keys for safety).
-       */
       function saveAuthRecord({ authSalt, passwordHash, encryptionSalt }) {
         const effectiveEncSalt = encryptionSalt || authSalt;
         const record = {
@@ -1147,18 +1276,18 @@
         els.eyeClosedIcon.classList.add('hidden');
 
         if (isVaultInitialized()) {
-          els.lockTitle.textContent = 'PineList';
+          els.lockTitle.textContent = 'GreenList';
           els.lockSubtitle.textContent = 'Enter your password to decrypt and access your list.';
           els.confirmPassWrapper.classList.add('hidden');
           els.confirmPassInput.required = false;
           els.authSubmitBtn.textContent = 'Unlock List';
           els.resetVaultContainer.classList.remove('hidden');
         } else {
-          els.lockTitle.textContent = 'Create PineList Password';
+          els.lockTitle.textContent = 'Create GreenList Password';
           els.lockSubtitle.textContent = 'Set a password to encrypt your to-do list locally in this browser.';
           els.confirmPassWrapper.classList.remove('hidden');
           els.confirmPassInput.required = true;
-          els.authSubmitBtn.textContent = 'Create & Unlock PineList';
+          els.authSubmitBtn.textContent = 'Create & Unlock GreenList';
           els.resetVaultContainer.classList.add('hidden');
         }
 
@@ -1210,7 +1339,7 @@
             state.cryptoKey = await deriveEncryptionKey(password, salt);
             state.tasks = [
               normalizeTask({
-                text: 'Welcome to PineList! Tap the + bar above to add a task.',
+                text: 'Welcome to GreenList! Tap the + bar above to add a task.',
                 completed: false,
                 priority: 'medium',
                 tag: 'Guide',
@@ -1219,7 +1348,7 @@
               })
             ];
             await saveEncryptedTasks();
-            showToast('PineList created and encrypted!');
+            showToast('GreenList created and encrypted!');
           } else {
             const enteredVerifier = await computePasswordVerifier(password, existingAuth.authSalt);
 
@@ -1251,7 +1380,7 @@
           renderTasks();
         } catch (err) {
           console.error(err);
-          showAuthError('Unable to unlock PineList. Data may be corrupted.');
+          showAuthError('Unable to unlock GreenList. Data may be corrupted.');
         } finally {
           els.authSubmitBtn.disabled = false;
         }
@@ -1266,7 +1395,7 @@
         collapseAddTaskCard(true);
         els.taskList.innerHTML = '';
         initLockScreen();
-        showToast('PineList locked.');
+        showToast('Vault locked.');
       });
 
       els.changePassBtn.addEventListener('click', () => {
@@ -1276,7 +1405,7 @@
 
       els.forgotPassBtn.addEventListener('click', () => {
         openConfirmModal({
-          title: 'Reset PineList & Clear Data?',
+          title: 'Reset GreenList & Clear Data?',
           message: 'Because tasks are encrypted locally with your password, forgotten passwords cannot be recovered. Resetting will permanently delete your encrypted tasks from this browser so you can create a new password.',
           confirmLabel: 'Reset Vault',
           isDanger: true,
@@ -1319,15 +1448,15 @@
         }
       });
 
-      // Filters & Theme Drawer Toggle
+      // Filters Drawer Toggle
       els.toggleFiltersDrawerBtn.addEventListener('click', () => {
         state.isFiltersDrawerOpen = !state.isFiltersDrawerOpen;
-        els.filtersThemeDrawer.classList.toggle('hidden', !state.isFiltersDrawerOpen);
+        els.filtersDrawer.classList.toggle('hidden', !state.isFiltersDrawerOpen);
         els.toggleFiltersDrawerBtn.setAttribute('aria-expanded', state.isFiltersDrawerOpen ? 'true' : 'false');
         els.filtersDrawerChevron.classList.toggle('rotate-180', state.isFiltersDrawerOpen);
       });
 
-      // Collapsible Add Task Card & Optional Note inside Add Task Card
+      // Collapsible Add Task Card & '+ Add Note' Toggle
       function setNewNoteExpanded(expanded) {
         state.isNewNoteExpanded = expanded;
         els.newNoteWrapper.classList.toggle('hidden', !expanded);
@@ -1469,7 +1598,7 @@
           return {
             status: 'completed',
             label: `Due ${shortDate}`,
-            badgeClass: 't-bg-elevated t-text-secondary t-border'
+            badgeClass: 't-bg-hover t-text-secondary t-border'
           };
         }
 
@@ -1477,14 +1606,14 @@
           return {
             status: 'overdue',
             label: `Overdue · ${shortDate}`,
-            badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/50'
+            badgeClass: 'badge-overdue'
           };
         }
         if (diffDays === 0) {
           return {
             status: 'today',
             label: 'Due Today',
-            badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/50'
+            badgeClass: 'badge-today'
           };
         }
         if (diffDays === 1) {
@@ -1616,12 +1745,12 @@
 
       function getPriorityBadge(priority) {
         if (priority === 'high') {
-          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40">High</span>`;
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border badge-priority-high">High</span>`;
         }
         if (priority === 'low') {
-          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium t-bg-elevated t-text-secondary border t-border">Low</span>`;
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium t-bg-hover t-text-secondary border t-border">Low</span>`;
         }
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/35">Medium</span>`;
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border badge-priority-med">Medium</span>`;
       }
 
       function updateFilterIndicatorsAndQuickTags() {
@@ -1642,7 +1771,7 @@
           els.activeTagChip.classList.add('hidden');
         }
 
-        // Build unique list of existing tags for quick-tap pills inside the drawer
+        // Build unique list of existing tags for quick-tap pills inside the Filters drawer
         const uniqueTagsMap = new Map();
         state.tasks.forEach((t) => {
           if (t.tag && t.tag.trim()) {
@@ -1666,7 +1795,7 @@
             pill.type = 'button';
             pill.className = isSelected
               ? 'min-h-[30px] px-2.5 py-0.5 rounded-full text-xs font-bold t-btn-accent transition-all cursor-pointer'
-              : 'min-h-[30px] px-2.5 py-0.5 rounded-full text-xs font-medium t-bg-input hover:t-bg-elevated t-text-secondary border t-border transition-all cursor-pointer';
+              : 'min-h-[30px] px-2.5 py-0.5 rounded-full text-xs font-medium t-bg-input hover:t-bg-hover t-text-secondary border t-border transition-all cursor-pointer';
             pill.textContent = `#${tagName}`;
             pill.addEventListener('click', () => {
               setTagFilter(isSelected ? '' : tagName);
@@ -1913,7 +2042,7 @@
               noteToggleBtn.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
                 isNoteOpen
                   ? 't-pill-soft'
-                  : 't-bg-input hover:t-bg-elevated t-text-secondary hover:t-text-primary t-border'
+                  : 't-bg-input hover:t-bg-hover t-text-secondary hover:t-text-primary t-border'
               }`;
               noteToggleBtn.innerHTML = `
                 <svg class="w-3 h-3 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1956,7 +2085,7 @@
               upBtn.type = 'button';
               upBtn.title = 'Move Up';
               upBtn.setAttribute('aria-label', 'Move task up');
-              upBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-primary hover:t-bg-elevated transition-colors cursor-pointer';
+              upBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-primary hover:t-bg-hover transition-colors cursor-pointer';
               upBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>`;
               upBtn.addEventListener('click', () => moveTask(task.id, -1));
               actionsDiv.appendChild(upBtn);
@@ -1965,7 +2094,7 @@
               downBtn.type = 'button';
               downBtn.title = 'Move Down';
               downBtn.setAttribute('aria-label', 'Move task down');
-              downBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-primary hover:t-bg-elevated transition-colors cursor-pointer';
+              downBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-primary hover:t-bg-hover transition-colors cursor-pointer';
               downBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
               downBtn.addEventListener('click', () => moveTask(task.id, 1));
               actionsDiv.appendChild(downBtn);
@@ -1975,7 +2104,7 @@
             editBtn.type = 'button';
             editBtn.title = 'Edit Task';
             editBtn.setAttribute('aria-label', 'Edit task');
-            editBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-accent hover:t-bg-elevated transition-colors cursor-pointer';
+            editBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-accent hover:t-bg-hover transition-colors cursor-pointer';
             editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`;
             editBtn.addEventListener('click', () => {
               state.editingTaskId = task.id;
@@ -1987,7 +2116,7 @@
             delBtn.type = 'button';
             delBtn.title = 'Delete Task';
             delBtn.setAttribute('aria-label', 'Delete task');
-            delBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer';
+            delBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:text-rose-500 hover:bg-rose-500/15 transition-colors cursor-pointer';
             delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
             delBtn.addEventListener('click', () => deleteTask(task.id));
             actionsDiv.appendChild(delBtn);
@@ -2008,10 +2137,10 @@
         const yyyy = now.getFullYear();
         const mm = String(now.getMonth() + 1).padStart(2, '0');
         const dd = String(now.getDate()).padStart(2, '0');
-        const filename = `pinelist-backup-${yyyy}-${mm}-${dd}.json`;
+        const filename = `greenlist-backup-${yyyy}-${mm}-${dd}.json`;
 
         const exportPayload = {
-          app: 'PineList',
+          app: 'GreenList',
           exportedAt: now.toISOString(),
           tasks: state.tasks
         };
