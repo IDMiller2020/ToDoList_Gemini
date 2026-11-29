@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,74 +11,183 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <script>
-    // Configure Tailwind with custom green-on-green palette tokens
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              950: '#081911',
-              900: '#0d261a',
-              850: '#112e20',
-              800: '#163a28',
-              700: '#1e4d36',
-              600: '#265c40',
-              500: '#317552',
-            },
-            mint: {
-              50: '#f0fdf4',
-              100: '#e8f5e9',
-              200: '#a7f3d0',
-              300: '#a7d7b8',
-              400: '#4ade80',
-              500: '#22c55e',
-              600: '#16a34a',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    /* Ensure native date picker calendar popup matches the dark green theme */
-    input[type="date"] {
+    /* ===================================================================== */
+    /* 1. MULTI-THEME CSS VARIABLES (FOREST, SLATE, AMBER, LIGHT)            */
+    /* ===================================================================== */
+    :root,
+    [data-theme="forest"] {
       color-scheme: dark;
+      --bg-page: #0d261a;
+      --bg-header: rgba(13, 38, 26, 0.94);
+      --bg-card: #163a28;
+      --bg-elevated: #1e4b35;
+      --bg-input: #091d13;
+      --border-color: #265c40;
+      --border-subtle: rgba(38, 92, 64, 0.65);
+      --text-primary: #e8f5e9;
+      --text-secondary: #a7d7b8;
+      --text-muted: rgba(167, 215, 184, 0.55);
+      --accent: #22c55e;
+      --accent-hover: #4ade80;
+      --accent-contrast: #062112;
+      --accent-soft: rgba(34, 197, 94, 0.16);
+      --accent-soft-border: rgba(74, 222, 128, 0.4);
+      --accent-text: #4ade80;
+      --overlay-bg: rgba(6, 21, 13, 0.82);
     }
+
+    [data-theme="slate"] {
+      color-scheme: dark;
+      --bg-page: #0b1322;
+      --bg-header: rgba(11, 19, 34, 0.94);
+      --bg-card: #132038;
+      --bg-elevated: #1b2d4d;
+      --bg-input: #080e1a;
+      --border-color: #283f69;
+      --border-subtle: rgba(40, 63, 105, 0.65);
+      --text-primary: #eef4ff;
+      --text-secondary: #a5bce3;
+      --text-muted: rgba(165, 188, 227, 0.55);
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-contrast: #07172b;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-soft-border: rgba(125, 211, 252, 0.4);
+      --accent-text: #7dd3fc;
+      --overlay-bg: rgba(5, 10, 20, 0.84);
+    }
+
+    [data-theme="amber"] {
+      color-scheme: dark;
+      --bg-page: #1c130d;
+      --bg-header: rgba(28, 19, 13, 0.94);
+      --bg-card: #2b1d14;
+      --bg-elevated: #3b281c;
+      --bg-input: #140d09;
+      --border-color: #543a29;
+      --border-subtle: rgba(84, 58, 41, 0.65);
+      --text-primary: #fdf6ee;
+      --text-secondary: #dec2a8;
+      --text-muted: rgba(222, 194, 168, 0.55);
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-contrast: #241304;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-soft-border: rgba(251, 191, 36, 0.42);
+      --accent-text: #fbbf24;
+      --overlay-bg: rgba(16, 10, 6, 0.84);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #f3f6f4;
+      --bg-header: rgba(243, 246, 244, 0.94);
+      --bg-card: #ffffff;
+      --bg-elevated: #e6ede9;
+      --bg-input: #f8faf9;
+      --border-color: #c7d6cd;
+      --border-subtle: rgba(199, 214, 205, 0.75);
+      --text-primary: #112419;
+      --text-secondary: #435e4e;
+      --text-muted: rgba(67, 94, 78, 0.6);
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(22, 163, 74, 0.12);
+      --accent-soft-border: rgba(22, 163, 74, 0.35);
+      --accent-text: #15803d;
+      --overlay-bg: rgba(15, 29, 21, 0.55);
+    }
+
+    /* ===================================================================== */
+    /* 2. SEMANTIC THEME UTILITY CLASSES                                     */
+    /* ===================================================================== */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .t-bg-page { background-color: var(--bg-page); }
+    .t-bg-header { background-color: var(--bg-header); }
+    .t-bg-card { background-color: var(--bg-card); }
+    .t-bg-elevated { background-color: var(--bg-elevated); }
+    .t-bg-input { background-color: var(--bg-input); }
+    .t-bg-overlay { background-color: var(--overlay-bg); }
+
+    .t-border { border-color: var(--border-color); }
+    .t-border-subtle { border-color: var(--border-subtle); }
+
+    .t-text-primary { color: var(--text-primary); }
+    .t-text-secondary { color: var(--text-secondary); }
+    .t-text-accent { color: var(--accent-text); }
+
+    .t-input {
+      background-color: var(--bg-input);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+    .t-input::placeholder {
+      color: var(--text-muted);
+    }
+    .t-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .t-btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .t-btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .t-btn-secondary {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+    .t-btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .t-pill-soft {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-text);
+    }
+
+    /* Native date picker calendar icon alignment */
     input[type="date"]::-webkit-calendar-picker-indicator {
       cursor: pointer;
       opacity: 0.85;
-      filter: hue-rotate(85deg) brightness(1.15);
     }
     input[type="date"]::-webkit-calendar-picker-indicator:hover {
       opacity: 1;
     }
 
-    /* Custom subtle forest green scrollbars */
+    /* Custom scrollbars */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #0d261a;
+      background: var(--bg-page);
     }
     ::-webkit-scrollbar-thumb {
-      background: #265c40;
+      background: var(--border-color);
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #317552;
-    }
 
-    /* Smooth fade-in and expand animations */
+    /* Animations */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
       }
       to {
         opacity: 1;
@@ -86,25 +195,25 @@
       }
     }
     .animate-fade-slide {
-      animation: fadeSlideUp 0.22s ease-out forwards;
+      animation: fadeSlideUp 0.2s ease-out forwards;
     }
 
-    @keyframes expandCard {
+    @keyframes expandPanel {
       from {
         opacity: 0;
-        transform: scale(0.985) translateY(-6px);
+        transform: translateY(-4px) scale(0.99);
       }
       to {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
-    .animate-expand-card {
-      animation: expandCard 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .animate-expand-panel {
+      animation: expandPanel 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
-<body class="bg-forest-900 text-mint-100 min-h-screen font-sans antialiased selection:bg-mint-500 selection:text-forest-950">
+<body class="min-h-screen antialiased">
 
   <!-- Toast Notification Banner -->
   <div id="toast-container" aria-live="polite" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -113,32 +222,32 @@
   <!-- SCREEN 1: PASSWORD SETUP / LOCK SCREEN                                -->
   <!-- ===================================================================== -->
   <main id="lock-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-md bg-forest-800 border border-forest-600 rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-slide">
+    <div class="w-full max-w-md t-bg-card border t-border rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-slide">
       <!-- Lock Emblem -->
-      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-forest-700 border border-forest-600 flex items-center justify-center shadow-inner">
-        <svg class="w-7 h-7 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <div class="w-14 h-14 mx-auto mb-5 rounded-2xl t-bg-elevated border t-border flex items-center justify-center shadow-inner">
+        <svg class="w-7 h-7 t-text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       </div>
 
-      <h1 id="lock-title" class="text-2xl sm:text-3xl font-bold text-center text-mint-100 tracking-tight">
+      <h1 id="lock-title" class="text-2xl sm:text-3xl font-bold text-center t-text-primary tracking-tight">
         PineList
       </h1>
-      <p id="lock-subtitle" class="mt-2 text-sm text-center text-mint-300 leading-relaxed">
+      <p id="lock-subtitle" class="mt-2 text-sm text-center t-text-secondary leading-relaxed">
         Enter your password to decrypt and access your list.
       </p>
 
       <!-- Auth Form -->
       <form id="auth-form" class="mt-6 space-y-4">
         <div>
-          <label for="password-input" class="block text-xs font-semibold uppercase tracking-wider text-mint-300 mb-1.5">
+          <label for="password-input" class="block text-xs font-semibold uppercase tracking-wider t-text-secondary mb-1.5">
             Password
           </label>
           <div class="relative">
             <input type="password" id="password-input" autocomplete="current-password" required placeholder="Enter password..."
-              class="w-full min-h-[48px] pl-4 pr-12 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/25 transition-all" />
+              class="w-full min-h-[48px] pl-4 pr-12 py-2.5 rounded-xl border t-input transition-all" />
             <button type="button" id="toggle-password-visibility" aria-label="Show or hide password"
-              class="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-mint-300 hover:text-mint-100 hover:bg-forest-700 transition-colors cursor-pointer">
+              class="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg t-text-secondary hover:t-text-primary transition-colors cursor-pointer">
               <svg id="eye-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -152,36 +261,36 @@
 
         <!-- Confirm Password Field (Only shown during initial setup) -->
         <div id="confirm-password-wrapper" class="hidden">
-          <label for="confirm-password-input" class="block text-xs font-semibold uppercase tracking-wider text-mint-300 mb-1.5">
+          <label for="confirm-password-input" class="block text-xs font-semibold uppercase tracking-wider t-text-secondary mb-1.5">
             Confirm PineList Password
           </label>
           <input type="password" id="confirm-password-input" autocomplete="new-password" placeholder="Re-enter password..."
-            class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/25 transition-all" />
+            class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border t-input transition-all" />
         </div>
 
         <!-- Inline Auth Error Message -->
-        <p id="auth-error" class="hidden text-xs font-medium text-rose-300 bg-rose-500/15 border border-rose-400/35 rounded-xl px-3.5 py-2.5"></p>
+        <p id="auth-error" class="hidden text-xs font-medium text-rose-400 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3.5 py-2.5"></p>
 
         <button type="submit" id="auth-submit-btn"
-          class="w-full min-h-[48px] px-5 py-3 rounded-xl bg-mint-500 hover:bg-mint-400 active:scale-[0.99] text-forest-950 font-bold text-base shadow-lg transition-all cursor-pointer">
+          class="w-full min-h-[48px] px-5 py-3 rounded-xl t-btn-accent active:scale-[0.99] font-bold text-base shadow-lg transition-all cursor-pointer">
           Unlock List
         </button>
       </form>
 
       <!-- Security Note -->
-      <div class="mt-6 pt-5 border-t border-forest-600/70 flex items-start gap-2.5 text-xs text-mint-300 leading-relaxed">
-        <svg class="w-4 h-4 text-mint-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="mt-6 pt-5 border-t t-border-subtle flex items-start gap-2.5 text-xs t-text-secondary leading-relaxed">
+        <svg class="w-4 h-4 t-text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
         </svg>
         <p>
-          <strong class="text-mint-100 font-semibold">Client-Side Privacy:</strong> Designed for static GitHub Pages. Everything stays locally encrypted in your browser using AES-GCM.
+          <strong class="t-text-primary font-semibold">Client-Side Privacy:</strong> Designed for static GitHub Pages. Everything stays locally encrypted in your browser using AES-GCM.
         </p>
       </div>
 
-      <!-- Reset Vault Trigger (Shown when vault already exists) -->
+      <!-- Reset Vault Trigger -->
       <div id="reset-vault-container" class="mt-4 text-center">
         <button type="button" id="forgot-password-btn"
-          class="text-xs text-mint-300 hover:text-mint-400 underline underline-offset-4 py-1.5 px-2 transition-colors cursor-pointer">
+          class="text-xs t-text-secondary hover:t-text-accent underline underline-offset-4 py-1.5 px-2 transition-colors cursor-pointer">
           Forgot password? Reset vault &amp; clear local data
         </button>
       </div>
@@ -192,133 +301,154 @@
   <!-- SCREEN 2: MAIN UNLOCKED TO-DO LIST APPLICATION                        -->
   <!-- ===================================================================== -->
   <div id="app-screen" class="hidden min-h-screen pb-14">
-    <!-- Top Sticky Header -->
-    <header class="sticky top-0 z-30 bg-forest-900/95 backdrop-blur-md border-b border-forest-600">
-      <div class="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-        <!-- Brand Logo & Title -->
+    <!-- Compact Sticky Header -->
+    <header class="sticky top-0 z-30 t-bg-header backdrop-blur-md border-b t-border">
+      <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+        <!-- PineList Branding -->
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-forest-800 border border-forest-600 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <div class="w-8 h-8 rounded-xl t-bg-card border t-border flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 t-text-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-bold text-mint-100 leading-tight">PineList</h1>
-            <p class="text-[11px] text-mint-300 hidden sm:block">AES-GCM Encrypted Storage</p>
-          </div>
+          <h1 class="text-base sm:text-lg font-bold t-text-primary tracking-tight">PineList</h1>
         </div>
 
-        <!-- Header Action Toolbar: Export, Import, Change Password, Lock -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button type="button" id="export-json-btn" title="Export tasks as JSON backup"
-            class="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-xs font-semibold text-mint-100 flex items-center gap-1.5 transition-colors cursor-pointer">
-            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        <!-- Compact Header Menu Dropdown -->
+        <div class="relative" id="header-menu-wrapper">
+          <button type="button" id="header-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="PineList menu"
+            class="min-h-[40px] min-w-[40px] px-3 py-1.5 rounded-xl t-bg-card hover:t-bg-elevated border t-border text-xs sm:text-sm font-semibold t-text-primary flex items-center gap-1.5 transition-colors cursor-pointer">
+            <svg class="w-5 h-5 t-text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
             </svg>
-            <span>Export</span>
           </button>
 
-          <label for="import-json-input" title="Import tasks from JSON backup"
-            class="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-xs font-semibold text-mint-100 flex items-center gap-1.5 transition-colors cursor-pointer">
-            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            <span>Import</span>
-            <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
-          </label>
+          <!-- Dropdown Menu Items -->
+          <div id="header-menu-dropdown" role="menu"
+            class="hidden absolute right-0 mt-2 w-52 t-bg-card border t-border rounded-2xl shadow-2xl p-1.5 z-40 animate-expand-panel">
+            <button type="button" id="export-json-btn" role="menuitem"
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-elevated text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
+              <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Export JSON</span>
+            </button>
 
-          <button type="button" id="change-password-btn" title="Change PineList password"
-            class="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-600 text-xs font-semibold text-mint-100 flex items-center gap-1.5 transition-colors cursor-pointer">
-            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-            </svg>
-            <span class="hidden sm:inline">Password</span>
-          </button>
+            <label for="import-json-input" role="menuitem"
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-elevated text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
+              <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Import JSON</span>
+              <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+            </label>
 
-          <button type="button" id="lock-app-btn" title="Lock PineList immediately"
-            class="min-h-[40px] px-3 py-1.5 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-            <span>Lock</span>
-          </button>
+            <button type="button" id="change-password-btn" role="menuitem"
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl hover:t-bg-elevated text-left text-xs sm:text-sm font-medium t-text-primary flex items-center gap-2.5 transition-colors cursor-pointer">
+              <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+              <span>Change Password</span>
+            </button>
+
+            <div class="my-1 border-t t-border-subtle"></div>
+
+            <button type="button" id="lock-app-btn" role="menuitem"
+              class="w-full min-h-[42px] px-3 py-2 rounded-xl t-btn-accent text-left text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-colors cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>Lock PineList</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-3xl mx-auto px-4 pt-6">
+    <main class="max-w-3xl mx-auto px-4 pt-4">
       <!-- =================================================================== -->
-      <!-- COLLAPSIBLE ADD TASK SECTION (FULL-WIDTH '+' TRIGGER BUTTON)        -->
+      <!-- 1. COLLAPSIBLE FULL-WIDTH '+' ADD TASK SECTION                      -->
       <!-- =================================================================== -->
-      <section class="mb-5">
-        <!-- Collapsed State: Full-Width '+' Button Matching Card Width -->
+      <section class="mb-3">
+        <!-- Collapsed Slim Full-Width '+' Trigger -->
         <div id="add-task-collapsed" class="w-full">
-          <button type="button" id="expand-add-task-btn" aria-label="New Task" aria-expanded="false" aria-controls="add-task-card"
-            class="w-full min-h-[52px] px-4 py-3 rounded-2xl bg-forest-800 hover:bg-forest-700 active:scale-[0.99] border border-forest-600 hover:border-mint-400 text-mint-400 hover:text-mint-100 font-bold flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <button type="button" id="expand-add-task-btn" aria-label="Add a new task" aria-expanded="false" aria-controls="add-task-card"
+            class="w-full min-h-[46px] px-4 py-2 rounded-2xl t-bg-card hover:t-bg-elevated active:scale-[0.99] border t-border hover:border-[var(--accent)] t-text-accent font-bold flex items-center justify-center shadow-sm transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
           </button>
         </div>
 
-        <!-- Expanded State: Full Add Task Card -->
-        <div id="add-task-card" class="hidden w-full bg-forest-800 border border-forest-600 rounded-2xl p-4 sm:p-5 shadow-xl animate-expand-card">
-          <form id="add-task-form" class="space-y-3.5">
-            <!-- 1) Task Title Input -->
+        <!-- Expanded Task Entry Card -->
+        <div id="add-task-card" class="hidden w-full t-bg-card border t-border rounded-2xl p-4 sm:p-5 shadow-xl animate-expand-panel">
+          <form id="add-task-form" class="space-y-3">
+            <!-- Task Title -->
             <div>
-              <label for="new-task-input" class="sr-only">Task description</label>
+              <label for="new-task-input" class="sr-only">What needs to be done?</label>
               <input type="text" id="new-task-input" placeholder="What needs to be done?" maxlength="240" required
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-forest-900 border border-forest-600 text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 focus:ring-2 focus:ring-mint-400/25 transition-all" />
+                class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border t-input text-sm sm:text-base transition-all" />
             </div>
 
-            <!-- 2) Optional Due Date Field -->
+            <!-- Due Date -->
             <div class="flex items-center gap-2.5">
-              <label for="task-due-date" class="w-16 text-xs font-semibold text-mint-300 shrink-0">Due:</label>
+              <label for="task-due-date" class="w-16 text-xs font-semibold t-text-secondary shrink-0">Due:</label>
               <div class="flex-1 flex items-center gap-1.5 min-w-0">
                 <input type="date" id="task-due-date" aria-label="Optional due date"
-                  class="flex-1 min-w-0 min-h-[44px] px-3 py-2 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 focus:outline-none focus:border-mint-400" />
-                <button type="button" id="clear-new-due-date-btn" title="Clear due date" aria-label="Clear due date"
-                  class="hidden min-w-[40px] min-h-[44px] px-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 text-xs font-semibold shrink-0 transition-colors cursor-pointer">
+                  class="flex-1 min-w-0 min-h-[42px] px-3 py-1.5 rounded-xl border t-input text-xs sm:text-sm" />
+                <button type="button" id="clear-new-due-date-btn" title="Clear due date"
+                  class="hidden min-h-[42px] px-2.5 rounded-xl t-btn-secondary border text-xs font-semibold shrink-0 cursor-pointer">
                   Clear
                 </button>
               </div>
             </div>
 
-            <!-- 3) Priority Selector -->
+            <!-- Priority -->
             <div class="flex items-center gap-2.5">
-              <label for="task-priority" class="w-16 text-xs font-semibold text-mint-300 shrink-0">Priority:</label>
+              <label for="task-priority" class="w-16 text-xs font-semibold t-text-secondary shrink-0">Priority:</label>
               <select id="task-priority"
-                class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 focus:outline-none focus:border-mint-400">
+                class="flex-1 min-h-[42px] px-3 py-1.5 rounded-xl border t-input text-xs sm:text-sm">
                 <option value="low">Low</option>
                 <option value="medium" selected>Medium</option>
                 <option value="high">High</option>
               </select>
             </div>
 
-            <!-- 4) Tag Input -->
+            <!-- Tag -->
             <div class="flex items-center gap-2.5">
-              <label for="task-category" class="w-16 text-xs font-semibold text-mint-300 shrink-0">Tag:</label>
+              <label for="task-category" class="w-16 text-xs font-semibold t-text-secondary shrink-0">Tag:</label>
               <input type="text" id="task-category" placeholder="e.g. Personal, Work" maxlength="24"
-                class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400" />
+                class="flex-1 min-h-[42px] px-3 py-1.5 rounded-xl border t-input text-xs sm:text-sm" />
             </div>
 
-            <!-- 5) Optional Note Textarea (Supports Clickable Links) -->
-            <div class="flex items-start gap-2.5">
-              <label for="task-note" class="w-16 pt-2.5 text-xs font-semibold text-mint-300 shrink-0">Note:</label>
-              <textarea id="task-note" rows="2" maxlength="2000" placeholder="Optional notes or Gemini share links (https://...)"
-                class="flex-1 min-h-[68px] px-3 py-2 rounded-xl bg-forest-900 border border-forest-600 text-xs sm:text-sm text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 resize-y"></textarea>
+            <!-- Optional Note Toggle & Collapsible Textarea -->
+            <div>
+              <div class="flex items-center justify-between">
+                <button type="button" id="toggle-new-note-btn" aria-expanded="false" aria-controls="new-note-wrapper"
+                  class="min-h-[36px] px-2.5 py-1 rounded-lg t-text-secondary hover:t-text-accent text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                  <svg id="new-note-chevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                  <span>Add Note / Gemini Link</span>
+                </button>
+              </div>
+              <div id="new-note-wrapper" class="hidden mt-1.5 animate-expand-panel">
+                <label for="task-note" class="sr-only">Note</label>
+                <textarea id="task-note" rows="2" maxlength="2000" placeholder="Optional note or link (https://g.co/gemini/share/...)"
+                  class="w-full min-h-[64px] px-3 py-2 rounded-xl border t-input text-xs sm:text-sm resize-y"></textarea>
+              </div>
             </div>
 
-            <!-- 6) Bottom Action Row (Beneath Tag & Note Fields) -->
-            <div class="pt-2 border-t border-forest-600/60 flex items-center justify-end gap-2.5">
+            <!-- Bottom Submit & Cancel Buttons (Beneath Tag & Note) -->
+            <div class="pt-2.5 border-t t-border-subtle flex items-center justify-end gap-2.5">
               <button type="button" id="cancel-add-task-btn"
-                class="min-h-[46px] px-4 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 font-semibold text-sm transition-colors cursor-pointer">
+                class="min-h-[44px] px-4 py-2 rounded-xl t-btn-secondary border font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
                 Cancel
               </button>
               <button type="submit"
-                class="flex-1 sm:flex-initial min-h-[46px] px-6 py-2.5 rounded-xl bg-mint-500 hover:bg-mint-400 active:scale-[0.99] text-forest-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                class="flex-1 sm:flex-initial min-h-[44px] px-5 py-2 rounded-xl t-btn-accent active:scale-[0.99] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
                 <span>Add Task</span>
@@ -328,60 +458,135 @@
         </div>
       </section>
 
-      <!-- Filter Tabs, Sort Control & Active Counter Bar -->
-      <section class="flex flex-col gap-3 mb-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <!-- Filter Buttons -->
-          <div class="grid grid-cols-3 sm:flex bg-forest-800 border border-forest-600 p-1 rounded-xl gap-1" role="tablist">
-            <button type="button" data-filter="all"
-              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm cursor-pointer">
-              All
-            </button>
-            <button type="button" data-filter="active"
-              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100 cursor-pointer">
-              Active
-            </button>
-            <button type="button" data-filter="completed"
-              class="filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100 cursor-pointer">
-              Completed
-            </button>
+      <!-- =================================================================== -->
+      <!-- 2. COMPACT CONTROLS ROW (FILTERS & THEME TOGGLE + LABEL-FREE SORT)  -->
+      <!-- =================================================================== -->
+      <section class="mb-3 space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <!-- Collapsible Filters & Theme Toggle Button -->
+          <button type="button" id="toggle-filters-drawer-btn" aria-expanded="false" aria-controls="filters-theme-drawer"
+            class="min-h-[42px] px-3 py-2 rounded-xl t-bg-card hover:t-bg-elevated border t-border text-xs sm:text-sm font-semibold t-text-primary flex items-center justify-between gap-2 transition-colors cursor-pointer">
+            <span class="flex items-center gap-1.5 truncate">
+              <svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+              <span class="truncate">Filters &amp; Theme</span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span id="active-filter-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold t-btn-accent">0</span>
+              <svg id="filters-drawer-chevron" class="w-4 h-4 t-text-secondary transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Sort Dropdown (No 'Sort:' Label) -->
+          <select id="sort-mode-select" aria-label="Sort tasks"
+            class="w-full min-h-[42px] px-3 py-2 rounded-xl t-bg-card border t-border text-xs sm:text-sm font-medium t-text-primary focus:outline-none focus:border-[var(--accent)] cursor-pointer">
+            <option value="manual" selected>Manual Sort</option>
+            <option value="dueAsc">Due Date (Earliest First)</option>
+            <option value="dueDesc">Due Date (Latest First)</option>
+          </select>
+        </div>
+
+        <!-- Collapsible Filters & Theme Drawer -->
+        <div id="filters-theme-drawer" class="hidden t-bg-card border t-border rounded-2xl p-3.5 sm:p-4 space-y-3.5 shadow-lg animate-expand-panel">
+          <!-- Status Filter Tabs -->
+          <div>
+            <span class="block text-[11px] font-semibold uppercase tracking-wider t-text-secondary mb-1.5">Status</span>
+            <div class="grid grid-cols-3 t-bg-input border t-border p-1 rounded-xl gap-1" role="tablist">
+              <button type="button" data-filter="all"
+                class="filter-btn min-h-[38px] px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all t-btn-accent shadow-sm cursor-pointer">
+                All
+              </button>
+              <button type="button" data-filter="active"
+                class="filter-btn min-h-[38px] px-3 py-1 rounded-lg text-xs sm:text-sm font-medium transition-all t-text-secondary hover:t-text-primary cursor-pointer">
+                Active
+              </button>
+              <button type="button" data-filter="completed"
+                class="filter-btn min-h-[38px] px-3 py-1 rounded-lg text-xs sm:text-sm font-medium transition-all t-text-secondary hover:t-text-primary cursor-pointer">
+                Completed
+              </button>
+            </div>
           </div>
 
-          <!-- Sort Mode Selector -->
-          <div class="flex items-center gap-2">
-            <label for="sort-mode-select" class="text-xs font-medium text-mint-300 shrink-0">Sort:</label>
-            <select id="sort-mode-select" aria-label="Sort tasks"
-              class="flex-1 sm:flex-initial min-h-[42px] px-3 py-1.5 rounded-xl bg-forest-800 border border-forest-600 text-xs sm:text-sm text-mint-100 focus:outline-none focus:border-mint-400">
-              <option value="manual" selected>Manual Order</option>
-              <option value="dueDate">Due Date (Earliest First)</option>
-            </select>
+          <!-- Live Tag Filter Input & Quick-Tap Tag Pills -->
+          <div>
+            <label for="tag-filter-input" class="block text-[11px] font-semibold uppercase tracking-wider t-text-secondary mb-1.5">
+              Filter by Tag
+            </label>
+            <div class="relative">
+              <input type="text" id="tag-filter-input" placeholder="Filter by tag..." maxlength="24"
+                class="w-full min-h-[40px] pl-3.5 pr-10 py-1.5 rounded-xl border t-input text-xs sm:text-sm transition-all" />
+              <button type="button" id="clear-tag-filter-btn" aria-label="Clear tag filter" title="Clear tag filter"
+                class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] rounded-lg t-text-secondary hover:t-text-primary hover:t-bg-elevated flex items-center justify-center text-sm font-bold cursor-pointer">
+                &times;
+              </button>
+            </div>
+            <!-- Quick-Tap Existing Tag Pills -->
+            <div id="quick-tag-pills" class="hidden flex flex-wrap items-center gap-1.5 mt-2"></div>
+          </div>
+
+          <!-- 4-Option Color Theme Selector -->
+          <div>
+            <span class="block text-[11px] font-semibold uppercase tracking-wider t-text-secondary mb-1.5">Color Theme</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Color theme">
+              <button type="button" data-theme-choice="forest"
+                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#22c55e] border border-[#0d261a] shrink-0"></span>
+                <span class="truncate">Forest Green</span>
+              </button>
+              <button type="button" data-theme-choice="slate"
+                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#38bdf8] border border-[#0b1322] shrink-0"></span>
+                <span class="truncate">Midnight Slate</span>
+              </button>
+              <button type="button" data-theme-choice="amber"
+                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#f59e0b] border border-[#1c130d] shrink-0"></span>
+                <span class="truncate">Warm Amber</span>
+              </button>
+              <button type="button" data-theme-choice="light"
+                class="theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#f3f6f4] border border-[#16a34a] shrink-0"></span>
+                <span class="truncate">Crisp Light</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Counter & Clear Completed -->
-        <div class="flex items-center justify-between gap-3 px-1">
-          <span id="active-counter" class="text-xs sm:text-sm font-medium text-mint-300">
-            0 tasks left
-          </span>
+        <!-- Slim Counter & Clear Completed Row -->
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="active-counter" class="text-xs font-medium t-text-secondary">
+              0 tasks left
+            </span>
+            <span id="active-tag-chip" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold t-pill-soft border">
+              <span id="active-tag-chip-label"></span>
+              <button type="button" id="active-tag-chip-clear" aria-label="Remove tag filter" class="hover:opacity-75 font-bold ml-0.5 cursor-pointer">&times;</button>
+            </span>
+          </div>
           <button type="button" id="clear-completed-btn"
-            class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold text-mint-300 hover:text-mint-100 hover:bg-forest-800 border border-transparent hover:border-forest-600 transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold t-text-secondary hover:t-text-primary hover:t-bg-card transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
             Clear Completed
           </button>
         </div>
       </section>
 
-      <!-- Task List Container -->
-      <ul id="task-list" class="space-y-2.5"></ul>
+      <!-- =================================================================== -->
+      <!-- 3. TASK LIST CONTAINER                                              -->
+      <!-- =================================================================== -->
+      <ul id="task-list" class="space-y-2"></ul>
 
       <!-- Empty State Card -->
-      <div id="empty-state" class="hidden bg-forest-800/70 border border-dashed border-forest-600 rounded-2xl p-8 sm:p-10 text-center">
-        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-forest-700 border border-forest-600 flex items-center justify-center">
-          <svg class="w-6 h-6 text-mint-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div id="empty-state" class="hidden t-bg-card border border-dashed t-border rounded-2xl p-8 text-center">
+        <div class="w-11 h-11 mx-auto mb-2.5 rounded-2xl t-bg-elevated border t-border flex items-center justify-center">
+          <svg class="w-5 h-5 t-text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
           </svg>
         </div>
-        <h2 id="empty-state-title" class="text-base font-semibold text-mint-100">No tasks here yet</h2>
-        <p id="empty-state-desc" class="mt-1 text-xs sm:text-sm text-mint-300">Tap the + bar above to add a task.</p>
+        <h2 id="empty-state-title" class="text-sm sm:text-base font-semibold t-text-primary">No tasks here yet</h2>
+        <p id="empty-state-desc" class="mt-1 text-xs sm:text-sm t-text-secondary">Tap the + bar above to add a task.</p>
       </div>
     </main>
   </div>
@@ -389,39 +594,39 @@
   <!-- ===================================================================== -->
   <!-- CUSTOM MODAL DIALOG (CONFIRMATIONS & CHANGE PASSWORD)                 -->
   <!-- ===================================================================== -->
-  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-forest-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 t-bg-overlay backdrop-blur-sm flex items-center justify-center p-4">
     <div role="dialog" aria-modal="true" aria-labelledby="modal-title"
-      class="w-full max-w-md bg-forest-800 border border-forest-600 rounded-3xl p-6 shadow-2xl animate-fade-slide">
-      <h2 id="modal-title" class="text-lg font-bold text-mint-100">Confirm Action</h2>
-      <p id="modal-message" class="mt-2 text-sm text-mint-300 leading-relaxed"></p>
+      class="w-full max-w-md t-bg-card border t-border rounded-3xl p-6 shadow-2xl animate-fade-slide">
+      <h2 id="modal-title" class="text-lg font-bold t-text-primary">Confirm Action</h2>
+      <p id="modal-message" class="mt-2 text-sm t-text-secondary leading-relaxed"></p>
 
-      <!-- Change Password Form (Shown only when changing password) -->
+      <!-- Change Password Form -->
       <form id="modal-password-form" class="hidden mt-4 space-y-3">
         <div>
-          <label for="current-pass-input" class="block text-xs font-semibold text-mint-300 mb-1">Current Password</label>
+          <label for="current-pass-input" class="block text-xs font-semibold t-text-secondary mb-1">Current Password</label>
           <input type="password" id="current-pass-input" autocomplete="current-password"
-            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-900 border border-forest-600 text-sm text-mint-100 focus:outline-none focus:border-mint-400" />
+            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border t-input text-sm" />
         </div>
         <div>
-          <label for="new-pass-input" class="block text-xs font-semibold text-mint-300 mb-1">New Password</label>
+          <label for="new-pass-input" class="block text-xs font-semibold t-text-secondary mb-1">New Password</label>
           <input type="password" id="new-pass-input" autocomplete="new-password"
-            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-900 border border-forest-600 text-sm text-mint-100 focus:outline-none focus:border-mint-400" />
+            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border t-input text-sm" />
         </div>
         <div>
-          <label for="confirm-new-pass-input" class="block text-xs font-semibold text-mint-300 mb-1">Confirm New Password</label>
+          <label for="confirm-new-pass-input" class="block text-xs font-semibold t-text-secondary mb-1">Confirm New Password</label>
           <input type="password" id="confirm-new-pass-input" autocomplete="new-password"
-            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-forest-900 border border-forest-600 text-sm text-mint-100 focus:outline-none focus:border-mint-400" />
+            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border t-input text-sm" />
         </div>
-        <p id="modal-pass-error" class="hidden text-xs font-medium text-rose-300 bg-rose-500/15 border border-rose-400/35 rounded-xl px-3 py-2"></p>
+        <p id="modal-pass-error" class="hidden text-xs font-medium text-rose-400 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3 py-2"></p>
       </form>
 
       <div class="mt-6 flex items-center justify-end gap-2.5">
         <button type="button" id="modal-cancel-btn"
-          class="min-h-[44px] px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 text-sm font-semibold transition-colors cursor-pointer">
+          class="min-h-[44px] px-4 py-2 rounded-xl t-btn-secondary border text-sm font-semibold transition-colors cursor-pointer">
           Cancel
         </button>
         <button type="button" id="modal-confirm-btn"
-          class="min-h-[44px] px-5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 text-sm font-bold transition-colors cursor-pointer">
+          class="min-h-[44px] px-5 py-2 rounded-xl t-btn-accent text-sm font-bold transition-colors cursor-pointer">
           Confirm
         </button>
       </div>
@@ -429,39 +634,43 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION SCRIPT (WEB CRYPTO + STORAGE + TASK MANAGEMENT)           -->
+  <!-- APPLICATION SCRIPT                                                    -->
   <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
       // =====================================================================
-      // 1. STORAGE KEYS & APPLICATION STATE (PRESERVING EXISTING VAULT DATA)
+      // 1. STORAGE KEYS & APPLICATION STATE
       // =====================================================================
       const STORAGE_KEYS = {
-        // Exact existing localStorage keys preserved so prior data & passwords carry over seamlessly
-        HASH: 'verdant_vault_hash',
-        SALT: 'verdant_vault_salt',
-        DATA: 'verdant_vault_data',
-        // Fallback compatibility keys if stored under v1 or legacy names
-        COMPAT_AUTH: 'verdant_vault_auth_v1',
-        COMPAT_TASKS: 'verdant_vault_tasks_v1',
-        LEGACY_VERIFIER: 'verdant_vault_verifier',
-        LEGACY_DATA: 'verdant_vault_encrypted_tasks'
+        THEME: 'pinelist_theme_v1',
+        // Canonical v1 keys requested + full backward compatibility with prior keys
+        V1_AUTH: 'verdant_vault_auth_v1',
+        V1_TASKS: 'verdant_vault_tasks_v1',
+        LEGACY_HASH: 'verdant_vault_hash',
+        LEGACY_SALT: 'verdant_vault_salt',
+        LEGACY_DATA: 'verdant_vault_data'
       };
 
+      const VALID_THEMES = ['forest', 'slate', 'amber', 'light'];
       const PBKDF2_ITERATIONS = 100000;
       const textEncoder = new TextEncoder();
       const textDecoder = new TextDecoder();
 
       const state = {
+        theme: 'forest',
         tasks: [],
         filter: 'all', // 'all' | 'active' | 'completed'
-        sortBy: 'manual', // 'manual' | 'dueDate'
-        cryptoKey: null, // Derived AES-GCM CryptoKey held only in memory while unlocked
+        tagFilter: '',
+        sortBy: 'manual', // 'manual' | 'dueAsc' | 'dueDesc'
+        cryptoKey: null,
         editingTaskId: null,
-        expandedNotes: {}, // Map of taskId -> boolean for collapsible note panels
-        isAddCardExpanded: false
+        expandedNotes: {},
+        isAddCardExpanded: false,
+        isNewNoteExpanded: false,
+        isFiltersDrawerOpen: false,
+        isHeaderMenuOpen: false
       };
 
       // =====================================================================
@@ -487,7 +696,10 @@
         resetVaultContainer: document.getElementById('reset-vault-container'),
         forgotPassBtn: document.getElementById('forgot-password-btn'),
 
-        // Header Controls
+        // Header Menu
+        headerMenuWrapper: document.getElementById('header-menu-wrapper'),
+        headerMenuBtn: document.getElementById('header-menu-btn'),
+        headerMenuDropdown: document.getElementById('header-menu-dropdown'),
         lockAppBtn: document.getElementById('lock-app-btn'),
         changePassBtn: document.getElementById('change-password-btn'),
         exportJsonBtn: document.getElementById('export-json-btn'),
@@ -504,12 +716,28 @@
         clearNewDueDateBtn: document.getElementById('clear-new-due-date-btn'),
         taskPriority: document.getElementById('task-priority'),
         taskCategory: document.getElementById('task-category'),
+        toggleNewNoteBtn: document.getElementById('toggle-new-note-btn'),
+        newNoteChevron: document.getElementById('new-note-chevron'),
+        newNoteWrapper: document.getElementById('new-note-wrapper'),
         taskNote: document.getElementById('task-note'),
 
-        // Filter, Sort & List
+        // Controls Bar, Filters & Theme Drawer
+        toggleFiltersDrawerBtn: document.getElementById('toggle-filters-drawer-btn'),
+        filtersDrawerChevron: document.getElementById('filters-drawer-chevron'),
+        activeFilterBadge: document.getElementById('active-filter-badge'),
+        filtersThemeDrawer: document.getElementById('filters-theme-drawer'),
         filterBtns: document.querySelectorAll('.filter-btn'),
+        tagFilterInput: document.getElementById('tag-filter-input'),
+        clearTagFilterBtn: document.getElementById('clear-tag-filter-btn'),
+        quickTagPills: document.getElementById('quick-tag-pills'),
+        themeChoiceBtns: document.querySelectorAll('.theme-choice-btn'),
         sortModeSelect: document.getElementById('sort-mode-select'),
+
+        // Counter & List
         activeCounter: document.getElementById('active-counter'),
+        activeTagChip: document.getElementById('active-tag-chip'),
+        activeTagChipLabel: document.getElementById('active-tag-chip-label'),
+        activeTagChipClear: document.getElementById('active-tag-chip-clear'),
         clearCompletedBtn: document.getElementById('clear-completed-btn'),
         taskList: document.getElementById('task-list'),
         emptyState: document.getElementById('empty-state'),
@@ -531,20 +759,50 @@
       };
 
       // =====================================================================
-      // 3. TOAST & CUSTOM MODAL HELPERS (NO ALERT / CONFIRM)
+      // 3. COLOR THEME MANAGEMENT
+      // =====================================================================
+      function applyTheme(themeName) {
+        const chosen = VALID_THEMES.includes(themeName) ? themeName : 'forest';
+        state.theme = chosen;
+        document.documentElement.setAttribute('data-theme', chosen);
+        localStorage.setItem(STORAGE_KEYS.THEME, chosen);
+
+        els.themeChoiceBtns.forEach((btn) => {
+          const isSelected = btn.dataset.themeChoice === chosen;
+          if (isSelected) {
+            btn.className = 'theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border-2 border-[var(--accent)] t-bg-elevated t-text-primary text-xs font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer';
+          } else {
+            btn.className = 'theme-choice-btn min-h-[40px] px-2.5 py-1.5 rounded-xl border t-border t-bg-input hover:t-bg-elevated t-text-secondary text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer';
+          }
+        });
+      }
+
+      function initTheme() {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        applyTheme(savedTheme || 'forest');
+      }
+
+      els.themeChoiceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.themeChoice);
+        });
+      });
+
+      // =====================================================================
+      // 4. TOAST & CUSTOM MODAL HELPERS (ZERO ALERT / CONFIRM)
       // =====================================================================
       function showToast(message, type = 'success') {
         const toast = document.createElement('div');
         const isError = type === 'error';
-        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 animate-fade-slide ${
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 animate-fade-slide t-bg-card ${
           isError
-            ? 'bg-forest-800 border-rose-400/60 text-rose-200'
-            : 'bg-forest-800 border-mint-400/60 text-mint-100'
+            ? 'border-rose-500/70 text-rose-400'
+            : 'border-[var(--accent)] t-text-primary'
         }`;
 
         toast.innerHTML = isError
           ? `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>${escapeHtml(message)}</span>`
-          : `<svg class="w-4 h-4 text-mint-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${escapeHtml(message)}</span>`;
+          : `<svg class="w-4 h-4 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${escapeHtml(message)}</span>`;
 
         els.toastContainer.appendChild(toast);
         setTimeout(() => {
@@ -575,7 +833,7 @@
 
         els.modalConfirmBtn.className = isDanger
           ? 'min-h-[44px] px-5 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold transition-colors cursor-pointer'
-          : 'min-h-[44px] px-5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 text-sm font-bold transition-colors cursor-pointer';
+          : 'min-h-[44px] px-5 py-2 rounded-xl t-btn-accent text-sm font-bold transition-colors cursor-pointer';
 
         activeModalConfirmHandler = async () => {
           await onConfirm();
@@ -592,7 +850,7 @@
         els.modalPassForm.classList.remove('hidden');
         els.modalPassError.classList.add('hidden');
         els.modalConfirmBtn.textContent = 'Update Password';
-        els.modalConfirmBtn.className = 'min-h-[44px] px-5 py-2 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 text-sm font-bold transition-colors cursor-pointer';
+        els.modalConfirmBtn.className = 'min-h-[44px] px-5 py-2 rounded-xl t-btn-accent text-sm font-bold transition-colors cursor-pointer';
 
         activeModalConfirmHandler = async () => {
           const currentPass = els.currentPassInput.value;
@@ -631,7 +889,6 @@
             return;
           }
 
-          // Generate fresh salt, update verifier hash, and re-encrypt tasks
           const newSalt = generateRandomBase64(16);
           const newPasswordHash = await computePasswordVerifier(newPass, newSalt);
           const newKey = await deriveEncryptionKey(newPass, newSalt);
@@ -665,7 +922,7 @@
       });
 
       // =====================================================================
-      // 4. WEB CRYPTO API UTILITIES (PBKDF2 + SHA-256 + AES-GCM)
+      // 5. WEB CRYPTO API UTILITIES (PBKDF2 + SHA-256 + AES-GCM)
       // =====================================================================
       function arrayBufferToBase64(buffer) {
         const bytes = new Uint8Array(buffer);
@@ -692,24 +949,12 @@
       }
 
       /**
-       * Reads auth metadata from localStorage, prioritizing the primary keys
-       * ('verdant_vault_hash', 'verdant_vault_salt') while supporting any prior format.
+       * Reads auth metadata from 'verdant_vault_auth_v1' with fallback to prior keys
+       * ('verdant_vault_hash' & 'verdant_vault_salt') so existing passwords keep working.
        */
       function getAuthRecord() {
-        const directSalt = localStorage.getItem(STORAGE_KEYS.SALT);
-        const directHash = localStorage.getItem(STORAGE_KEYS.HASH);
-        if (directSalt && directHash) {
-          return {
-            authSalt: directSalt,
-            passwordHash: directHash,
-            encryptionSalt: directSalt,
-            source: 'primary'
-          };
-        }
-
-        // Check v1 JSON auth record if present
         try {
-          const rawV1 = localStorage.getItem(STORAGE_KEYS.COMPAT_AUTH);
+          const rawV1 = localStorage.getItem(STORAGE_KEYS.V1_AUTH);
           if (rawV1) {
             const parsed = JSON.parse(rawV1);
             if (parsed && parsed.authSalt && parsed.passwordHash && parsed.encryptionSalt) {
@@ -717,21 +962,21 @@
                 authSalt: parsed.authSalt,
                 passwordHash: parsed.passwordHash,
                 encryptionSalt: parsed.encryptionSalt,
-                source: 'compat_v1'
+                source: 'v1'
               };
             }
           }
         } catch (err) {
-          console.error('Failed to parse compat auth record:', err);
+          console.error('Failed to parse v1 auth record:', err);
         }
 
-        // Check legacy verifier key if present
-        const legacyVerifier = localStorage.getItem(STORAGE_KEYS.LEGACY_VERIFIER);
-        if (directSalt && legacyVerifier) {
+        const legacySalt = localStorage.getItem(STORAGE_KEYS.LEGACY_SALT);
+        const legacyHash = localStorage.getItem(STORAGE_KEYS.LEGACY_HASH);
+        if (legacySalt && legacyHash) {
           return {
-            authSalt: directSalt,
-            passwordHash: legacyVerifier,
-            encryptionSalt: directSalt,
+            authSalt: legacySalt,
+            passwordHash: legacyHash,
+            encryptionSalt: legacySalt,
             source: 'legacy'
           };
         }
@@ -740,28 +985,26 @@
       }
 
       /**
-       * Stores password verifier hash and salt under the canonical localStorage keys.
+       * Saves auth record under 'verdant_vault_auth_v1' (and syncs legacy keys for safety).
        */
       function saveAuthRecord({ authSalt, passwordHash, encryptionSalt }) {
-        localStorage.setItem(STORAGE_KEYS.SALT, encryptionSalt || authSalt);
-        localStorage.setItem(STORAGE_KEYS.HASH, passwordHash);
-        // Clean up any older split/v1 keys if migrating
-        localStorage.removeItem(STORAGE_KEYS.COMPAT_AUTH);
-        localStorage.removeItem(STORAGE_KEYS.LEGACY_VERIFIER);
+        const effectiveEncSalt = encryptionSalt || authSalt;
+        const record = {
+          authSalt,
+          passwordHash,
+          encryptionSalt: effectiveEncSalt
+        };
+        localStorage.setItem(STORAGE_KEYS.V1_AUTH, JSON.stringify(record));
+        localStorage.setItem(STORAGE_KEYS.LEGACY_SALT, effectiveEncSalt);
+        localStorage.setItem(STORAGE_KEYS.LEGACY_HASH, passwordHash);
       }
 
-      /**
-       * Computes a salted SHA-256 verifier hash to validate password entry.
-       */
       async function computePasswordVerifier(password, saltBase64) {
         const data = textEncoder.encode(`${saltBase64}:${password}`);
         const hashBuffer = await crypto.subtle.digest('SHA-256', data);
         return arrayBufferToBase64(hashBuffer);
       }
 
-      /**
-       * Derives a 256-bit AES-GCM CryptoKey from the password and salt using PBKDF2.
-       */
       async function deriveEncryptionKey(password, encryptionSaltBase64) {
         const keyMaterial = await crypto.subtle.importKey(
           'raw',
@@ -785,10 +1028,6 @@
         );
       }
 
-      /**
-       * Normalizes any task object into the canonical schema:
-       * { id, text, completed, priority ('low'|'medium'|'high'), tag, dueDate ('YYYY-MM-DD' or null), note, createdAt }
-       */
       function normalizeTask(item) {
         let priority = 'medium';
         if (item.priority === 'high' || item.priority === 'low' || item.priority === 'medium') {
@@ -823,9 +1062,6 @@
         };
       }
 
-      /**
-       * Encrypts state.tasks with AES-GCM and a fresh random 12-byte IV, saving to 'verdant_vault_data'.
-       */
       async function saveEncryptedTasks() {
         if (!state.cryptoKey) return;
         try {
@@ -839,25 +1075,22 @@
             encodedTasks
           );
 
-          const payload = {
+          const serialized = JSON.stringify({
             iv: arrayBufferToBase64(iv.buffer),
             ciphertext: arrayBufferToBase64(cipherBuffer)
-          };
+          });
 
-          localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(payload));
+          localStorage.setItem(STORAGE_KEYS.V1_TASKS, serialized);
+          localStorage.setItem(STORAGE_KEYS.LEGACY_DATA, serialized);
         } catch (err) {
           console.error('Encryption error:', err);
           showToast('Failed to encrypt and save tasks.', 'error');
         }
       }
 
-      /**
-       * Decrypts tasks from 'verdant_vault_data' (with fallback to compatibility keys) using the active AES-GCM CryptoKey.
-       */
       async function loadEncryptedTasks() {
         const rawPayload =
-          localStorage.getItem(STORAGE_KEYS.DATA) ||
-          localStorage.getItem(STORAGE_KEYS.COMPAT_TASKS) ||
+          localStorage.getItem(STORAGE_KEYS.V1_TASKS) ||
           localStorage.getItem(STORAGE_KEYS.LEGACY_DATA);
 
         if (!rawPayload) {
@@ -888,7 +1121,7 @@
       }
 
       // =====================================================================
-      // 5. AUTHENTICATION, SETUP & LOCK / UNLOCK FLOW
+      // 6. AUTHENTICATION, SETUP & LOCK / UNLOCK FLOW
       // =====================================================================
       function isVaultInitialized() {
         return Boolean(getAuthRecord());
@@ -914,7 +1147,6 @@
         els.eyeClosedIcon.classList.add('hidden');
 
         if (isVaultInitialized()) {
-          // Existing vault -> Unlock mode
           els.lockTitle.textContent = 'PineList';
           els.lockSubtitle.textContent = 'Enter your password to decrypt and access your list.';
           els.confirmPassWrapper.classList.add('hidden');
@@ -922,7 +1154,6 @@
           els.authSubmitBtn.textContent = 'Unlock List';
           els.resetVaultContainer.classList.remove('hidden');
         } else {
-          // First visit -> Setup mode
           els.lockTitle.textContent = 'Create PineList Password';
           els.lockSubtitle.textContent = 'Set a password to encrypt your to-do list locally in this browser.';
           els.confirmPassWrapper.classList.remove('hidden');
@@ -935,7 +1166,6 @@
         els.lockScreen.classList.remove('hidden');
       }
 
-      // Toggle Password Visibility
       els.togglePassBtn.addEventListener('click', () => {
         const isHidden = els.passwordInput.type === 'password';
         els.passwordInput.type = isHidden ? 'text' : 'password';
@@ -944,7 +1174,6 @@
         els.eyeClosedIcon.classList.toggle('hidden', !isHidden);
       });
 
-      // Handle Setup or Unlock Form Submit
       els.authForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideAuthError();
@@ -961,7 +1190,6 @@
           const existingAuth = getAuthRecord();
 
           if (!existingAuth) {
-            // First-Time PineList Creation
             const confirmPassword = els.confirmPassInput.value;
             if (password.length < 4) {
               showAuthError('Please choose a password with at least 4 characters.');
@@ -987,13 +1215,12 @@
                 priority: 'medium',
                 tag: 'Guide',
                 dueDate: null,
-                note: 'Tip: You can attach notes and clickable links (like https://gemini.google.com) to any task!'
+                note: 'Attach notes and clickable links (like https://gemini.google.com) to any task!'
               })
             ];
             await saveEncryptedTasks();
             showToast('PineList created and encrypted!');
           } else {
-            // Unlock Existing PineList
             const enteredVerifier = await computePasswordVerifier(password, existingAuth.authSalt);
 
             if (enteredVerifier !== existingAuth.passwordHash) {
@@ -1005,23 +1232,20 @@
             state.cryptoKey = await deriveEncryptionKey(password, existingAuth.encryptionSalt);
             await loadEncryptedTasks();
 
-            // Consolidate into primary storage keys if loaded from compat/legacy keys
-            if (existingAuth.source !== 'primary' || !localStorage.getItem(STORAGE_KEYS.DATA)) {
+            if (existingAuth.source !== 'v1' || !localStorage.getItem(STORAGE_KEYS.V1_TASKS)) {
               saveAuthRecord({
                 authSalt: existingAuth.authSalt,
                 passwordHash: existingAuth.passwordHash,
                 encryptionSalt: existingAuth.encryptionSalt
               });
               await saveEncryptedTasks();
-              localStorage.removeItem(STORAGE_KEYS.COMPAT_TASKS);
-              localStorage.removeItem(STORAGE_KEYS.LEGACY_DATA);
             }
           }
 
-          // Switch to unlocked app view in collapsed '+' state
           els.passwordInput.value = '';
           els.confirmPassInput.value = '';
-          collapseAddTaskCard(false);
+          collapseAddTaskCard(true);
+          closeHeaderMenu();
           els.lockScreen.classList.add('hidden');
           els.appScreen.classList.remove('hidden');
           renderTasks();
@@ -1033,8 +1257,8 @@
         }
       });
 
-      // Lock PineList Button
       els.lockAppBtn.addEventListener('click', () => {
+        closeHeaderMenu();
         state.cryptoKey = null;
         state.tasks = [];
         state.editingTaskId = null;
@@ -1045,10 +1269,11 @@
         showToast('PineList locked.');
       });
 
-      // Change Password Button
-      els.changePassBtn.addEventListener('click', openChangePasswordModal);
+      els.changePassBtn.addEventListener('click', () => {
+        closeHeaderMenu();
+        openChangePasswordModal();
+      });
 
-      // Forgot Password / Reset Vault Button
       els.forgotPassBtn.addEventListener('click', () => {
         openConfirmModal({
           title: 'Reset PineList & Clear Data?',
@@ -1056,7 +1281,13 @@
           confirmLabel: 'Reset Vault',
           isDanger: true,
           onConfirm: () => {
-            Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
+            [
+              STORAGE_KEYS.V1_AUTH,
+              STORAGE_KEYS.V1_TASKS,
+              STORAGE_KEYS.LEGACY_HASH,
+              STORAGE_KEYS.LEGACY_SALT,
+              STORAGE_KEYS.LEGACY_DATA
+            ].forEach((key) => localStorage.removeItem(key));
             state.cryptoKey = null;
             state.tasks = [];
             state.expandedNotes = {};
@@ -1067,8 +1298,50 @@
       });
 
       // =====================================================================
-      // 6. COLLAPSIBLE FULL-WIDTH ADD TASK CARD & FORM HANDLING
+      // 7. HEADER DROPDOWN & COLLAPSIBLE DRAWERS
       // =====================================================================
+      function closeHeaderMenu() {
+        state.isHeaderMenuOpen = false;
+        els.headerMenuDropdown.classList.add('hidden');
+        els.headerMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      els.headerMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.isHeaderMenuOpen = !state.isHeaderMenuOpen;
+        els.headerMenuDropdown.classList.toggle('hidden', !state.isHeaderMenuOpen);
+        els.headerMenuBtn.setAttribute('aria-expanded', state.isHeaderMenuOpen ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (state.isHeaderMenuOpen && !els.headerMenuWrapper.contains(e.target)) {
+          closeHeaderMenu();
+        }
+      });
+
+      // Filters & Theme Drawer Toggle
+      els.toggleFiltersDrawerBtn.addEventListener('click', () => {
+        state.isFiltersDrawerOpen = !state.isFiltersDrawerOpen;
+        els.filtersThemeDrawer.classList.toggle('hidden', !state.isFiltersDrawerOpen);
+        els.toggleFiltersDrawerBtn.setAttribute('aria-expanded', state.isFiltersDrawerOpen ? 'true' : 'false');
+        els.filtersDrawerChevron.classList.toggle('rotate-180', state.isFiltersDrawerOpen);
+      });
+
+      // Collapsible Add Task Card & Optional Note inside Add Task Card
+      function setNewNoteExpanded(expanded) {
+        state.isNewNoteExpanded = expanded;
+        els.newNoteWrapper.classList.toggle('hidden', !expanded);
+        els.toggleNewNoteBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        els.newNoteChevron.classList.toggle('rotate-90', expanded);
+        if (expanded) {
+          setTimeout(() => els.taskNote.focus(), 20);
+        }
+      }
+
+      els.toggleNewNoteBtn.addEventListener('click', () => {
+        setNewNoteExpanded(!state.isNewNoteExpanded);
+      });
+
       function resetAddTaskFields() {
         els.newTaskInput.value = '';
         els.taskDueDate.value = '';
@@ -1076,6 +1349,7 @@
         els.taskPriority.value = 'medium';
         els.taskCategory.value = '';
         els.taskNote.value = '';
+        setNewNoteExpanded(false);
       }
 
       function expandAddTaskCard() {
@@ -1099,18 +1373,10 @@
       }
 
       els.expandAddTaskBtn.addEventListener('click', expandAddTaskCard);
+      els.cancelAddTaskBtn.addEventListener('click', () => collapseAddTaskCard(true));
 
-      els.cancelAddTaskBtn.addEventListener('click', () => {
-        collapseAddTaskCard(true);
-      });
-
-      // Show/Hide Clear button next to Add Task due date input
       els.taskDueDate.addEventListener('change', () => {
-        if (els.taskDueDate.value) {
-          els.clearNewDueDateBtn.classList.remove('hidden');
-        } else {
-          els.clearNewDueDateBtn.classList.add('hidden');
-        }
+        els.clearNewDueDateBtn.classList.toggle('hidden', !els.taskDueDate.value);
       });
 
       els.clearNewDueDateBtn.addEventListener('click', () => {
@@ -1118,7 +1384,6 @@
         els.clearNewDueDateBtn.classList.add('hidden');
       });
 
-      // Add Task Form Submission
       els.addTaskForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const text = els.newTaskInput.value.trim();
@@ -1147,7 +1412,7 @@
       });
 
       // =====================================================================
-      // 7. SAFE HTML ESCAPING & CLICKABLE URL LINKIFICATION FOR NOTES
+      // 8. SAFE HTML ESCAPING & CLICKABLE URL LINKIFICATION FOR NOTES
       // =====================================================================
       function escapeHtml(str) {
         const div = document.createElement('div');
@@ -1155,26 +1420,20 @@
         return div.innerHTML;
       }
 
-      /**
-       * Escapes raw note text to prevent XSS and converts any http:// or https:// URLs
-       * (such as Gemini share links) into safe, clickable external anchor elements.
-       */
       function formatNoteWithClickableLinks(rawNote) {
         const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
         const parts = rawNote.split(urlRegex);
 
         return parts
           .map((part, idx) => {
-            // Odd indices are captured URL matches from split()
             if (idx % 2 === 1) {
-              // Trim trailing punctuation like periods or closing parens if attached to a sentence
               const trailingPunctMatch = part.match(/([.,!?;:)\]]+)$/);
               const cleanUrl = trailingPunctMatch ? part.slice(0, -trailingPunctMatch[1].length) : part;
               const trailingText = trailingPunctMatch ? trailingPunctMatch[1] : '';
 
               const safeHref = escapeHtml(cleanUrl);
               const safeLabel = escapeHtml(cleanUrl);
-              return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="text-mint-400 hover:text-mint-200 underline underline-offset-2 break-all font-medium transition-colors">${safeLabel}</a>${escapeHtml(trailingText)}`;
+              return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="t-text-accent hover:opacity-80 underline underline-offset-2 break-all font-medium transition-opacity">${safeLabel}</a>${escapeHtml(trailingText)}`;
             }
             return escapeHtml(part);
           })
@@ -1182,11 +1441,8 @@
       }
 
       // =====================================================================
-      // 8. TO-DO LIST CRUD, FILTERING, DUE DATES, SORTING & RENDERING
+      // 9. FILTERING, SORTING, DUE DATES & TASK CRUD
       // =====================================================================
-      /**
-       * Parses a YYYY-MM-DD date string in local time (midnight) to avoid UTC off-by-one shifts.
-       */
       function parseLocalDate(dateStr) {
         if (!dateStr || typeof dateStr !== 'string') return null;
         const parts = dateStr.split('-').map(Number);
@@ -1194,9 +1450,6 @@
         return new Date(parts[0], parts[1] - 1, parts[2]);
       }
 
-      /**
-       * Computes human-friendly due date label and urgency status for badges & card accents.
-       */
       function getDueDateInfo(dueDateStr, isCompleted) {
         const due = parseLocalDate(dueDateStr);
         if (!due) return null;
@@ -1216,7 +1469,7 @@
           return {
             status: 'completed',
             label: `Due ${shortDate}`,
-            badgeClass: 'bg-forest-700/70 text-mint-300 border-forest-600/80'
+            badgeClass: 't-bg-elevated t-text-secondary t-border'
           };
         }
 
@@ -1224,31 +1477,84 @@
           return {
             status: 'overdue',
             label: `Overdue · ${shortDate}`,
-            badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/50'
+            badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/50'
           };
         }
         if (diffDays === 0) {
           return {
             status: 'today',
             label: 'Due Today',
-            badgeClass: 'bg-amber-400/20 text-amber-200 border-amber-400/50'
+            badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/50'
           };
         }
         if (diffDays === 1) {
           return {
             status: 'tomorrow',
             label: 'Tomorrow',
-            badgeClass: 'bg-mint-400/20 text-mint-100 border-mint-400/45'
+            badgeClass: 't-pill-soft'
           };
         }
         return {
           status: 'upcoming',
           label: shortDate,
-          badgeClass: 'bg-forest-900/90 text-mint-300 border-forest-600'
+          badgeClass: 't-bg-input t-text-secondary t-border'
         };
       }
 
-      // Toggle Task Completion
+      function setTagFilter(tagValue) {
+        state.tagFilter = tagValue;
+        els.tagFilterInput.value = tagValue;
+        els.clearTagFilterBtn.classList.toggle('hidden', !tagValue.trim());
+        renderTasks();
+      }
+
+      els.tagFilterInput.addEventListener('input', () => {
+        state.tagFilter = els.tagFilterInput.value;
+        els.clearTagFilterBtn.classList.toggle('hidden', !state.tagFilter.trim());
+        renderTasks();
+      });
+
+      els.clearTagFilterBtn.addEventListener('click', () => {
+        setTagFilter('');
+        els.tagFilterInput.focus();
+      });
+
+      els.activeTagChipClear.addEventListener('click', () => {
+        setTagFilter('');
+      });
+
+      els.filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          els.filterBtns.forEach((b) => {
+            if (b.dataset.filter === state.filter) {
+              b.className = 'filter-btn min-h-[38px] px-3 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all t-btn-accent shadow-sm cursor-pointer';
+            } else {
+              b.className = 'filter-btn min-h-[38px] px-3 py-1 rounded-lg text-xs sm:text-sm font-medium transition-all t-text-secondary hover:t-text-primary cursor-pointer';
+            }
+          });
+          renderTasks();
+        });
+      });
+
+      els.sortModeSelect.addEventListener('change', () => {
+        state.sortBy = els.sortModeSelect.value;
+        renderTasks();
+      });
+
+      els.clearCompletedBtn.addEventListener('click', async () => {
+        const completedCount = state.tasks.filter((t) => t.completed).length;
+        if (completedCount === 0) return;
+
+        state.tasks.forEach((t) => {
+          if (t.completed) delete state.expandedNotes[t.id];
+        });
+        state.tasks = state.tasks.filter((t) => !t.completed);
+        await saveEncryptedTasks();
+        renderTasks();
+        showToast(`Cleared ${completedCount} completed task${completedCount > 1 ? 's' : ''}.`);
+      });
+
       async function toggleTask(id) {
         const task = state.tasks.find((t) => t.id === id);
         if (!task) return;
@@ -1257,13 +1563,11 @@
         renderTasks();
       }
 
-      // Toggle Task Note Visibility
       function toggleTaskNote(id) {
         state.expandedNotes[id] = !state.expandedNotes[id];
         renderTasks();
       }
 
-      // Delete Task
       async function deleteTask(id) {
         state.tasks = state.tasks.filter((t) => t.id !== id);
         delete state.expandedNotes[id];
@@ -1274,7 +1578,6 @@
         renderTasks();
       }
 
-      // Move Task Up/Down
       async function moveTask(id, direction) {
         const index = state.tasks.findIndex((t) => t.id === id);
         if (index === -1) return;
@@ -1289,7 +1592,6 @@
         renderTasks();
       }
 
-      // Save Inline Edit (Title, Due Date, Priority, Tag & Note)
       async function saveTaskEdit(id, updates) {
         const trimmed = updates.text.trim();
         if (!trimmed) {
@@ -1312,53 +1614,68 @@
         renderTasks();
       }
 
-      // Filter Switching
-      els.filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.filter = btn.dataset.filter;
-          els.filterBtns.forEach((b) => {
-            if (b.dataset.filter === state.filter) {
-              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-mint-500 text-forest-950 shadow-sm cursor-pointer';
-            } else {
-              b.className = 'filter-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-mint-300 hover:text-mint-100 cursor-pointer';
-            }
-          });
-          renderTasks();
-        });
-      });
-
-      // Sort Switching
-      els.sortModeSelect.addEventListener('change', () => {
-        state.sortBy = els.sortModeSelect.value;
-        renderTasks();
-      });
-
-      // Clear Completed Tasks
-      els.clearCompletedBtn.addEventListener('click', async () => {
-        const completedCount = state.tasks.filter((t) => t.completed).length;
-        if (completedCount === 0) return;
-
-        state.tasks.forEach((t) => {
-          if (t.completed) delete state.expandedNotes[t.id];
-        });
-        state.tasks = state.tasks.filter((t) => !t.completed);
-        await saveEncryptedTasks();
-        renderTasks();
-        showToast(`Cleared ${completedCount} completed task${completedCount > 1 ? 's' : ''}.`);
-      });
-
-      // Priority Badge Helper
       function getPriorityBadge(priority) {
         if (priority === 'high') {
-          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/40">High</span>`;
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40">High</span>`;
         }
         if (priority === 'low') {
-          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-forest-700 text-mint-300 border border-forest-600">Low</span>`;
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium t-bg-elevated t-text-secondary border t-border">Low</span>`;
         }
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-400/15 text-amber-200 border border-amber-400/35">Medium</span>`;
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/35">Medium</span>`;
       }
 
-      // Main Render Loop
+      function updateFilterIndicatorsAndQuickTags() {
+        const trimmedTag = state.tagFilter.trim();
+        const activeFilterCount = (state.filter !== 'all' ? 1 : 0) + (trimmedTag ? 1 : 0);
+
+        if (activeFilterCount > 0) {
+          els.activeFilterBadge.textContent = String(activeFilterCount);
+          els.activeFilterBadge.classList.remove('hidden');
+        } else {
+          els.activeFilterBadge.classList.add('hidden');
+        }
+
+        if (trimmedTag) {
+          els.activeTagChipLabel.textContent = `#${trimmedTag}`;
+          els.activeTagChip.classList.remove('hidden');
+        } else {
+          els.activeTagChip.classList.add('hidden');
+        }
+
+        // Build unique list of existing tags for quick-tap pills inside the drawer
+        const uniqueTagsMap = new Map();
+        state.tasks.forEach((t) => {
+          if (t.tag && t.tag.trim()) {
+            const key = t.tag.trim().toLowerCase();
+            if (!uniqueTagsMap.has(key)) {
+              uniqueTagsMap.set(key, t.tag.trim());
+            }
+          }
+        });
+
+        const uniqueTags = Array.from(uniqueTagsMap.values());
+        if (uniqueTags.length === 0) {
+          els.quickTagPills.classList.add('hidden');
+          els.quickTagPills.innerHTML = '';
+        } else {
+          els.quickTagPills.classList.remove('hidden');
+          els.quickTagPills.innerHTML = '';
+          uniqueTags.forEach((tagName) => {
+            const isSelected = trimmedTag.toLowerCase() === tagName.toLowerCase();
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = isSelected
+              ? 'min-h-[30px] px-2.5 py-0.5 rounded-full text-xs font-bold t-btn-accent transition-all cursor-pointer'
+              : 'min-h-[30px] px-2.5 py-0.5 rounded-full text-xs font-medium t-bg-input hover:t-bg-elevated t-text-secondary border t-border transition-all cursor-pointer';
+            pill.textContent = `#${tagName}`;
+            pill.addEventListener('click', () => {
+              setTagFilter(isSelected ? '' : tagName);
+            });
+            els.quickTagPills.appendChild(pill);
+          });
+        }
+      }
+
       function renderTasks() {
         const activeCount = state.tasks.filter((t) => !t.completed).length;
         const completedCount = state.tasks.length - activeCount;
@@ -1366,17 +1683,26 @@
         els.activeCounter.textContent = `${activeCount} task${activeCount === 1 ? '' : 's'} left`;
         els.clearCompletedBtn.disabled = completedCount === 0;
 
+        updateFilterIndicatorsAndQuickTags();
+
+        const normalizedTagQuery = state.tagFilter.trim().toLowerCase();
+
         let visibleTasks = state.tasks.filter((task) => {
-          if (state.filter === 'active') return !task.completed;
-          if (state.filter === 'completed') return task.completed;
+          if (state.filter === 'active' && task.completed) return false;
+          if (state.filter === 'completed' && !task.completed) return false;
+          if (normalizedTagQuery) {
+            const taskTag = (task.tag || '').toLowerCase();
+            if (!taskTag.includes(normalizedTagQuery)) return false;
+          }
           return true;
         });
 
-        if (state.sortBy === 'dueDate') {
+        if (state.sortBy === 'dueAsc' || state.sortBy === 'dueDesc') {
+          const direction = state.sortBy === 'dueAsc' ? 1 : -1;
           visibleTasks = [...visibleTasks].sort((a, b) => {
             const hasA = Boolean(a.dueDate);
             const hasB = Boolean(b.dueDate);
-            if (hasA && hasB) return a.dueDate.localeCompare(b.dueDate);
+            if (hasA && hasB) return a.dueDate.localeCompare(b.dueDate) * direction;
             if (hasA) return -1;
             if (hasB) return 1;
             return 0;
@@ -1387,7 +1713,10 @@
 
         if (visibleTasks.length === 0) {
           els.emptyState.classList.remove('hidden');
-          if (state.filter === 'active' && state.tasks.length > 0) {
+          if (normalizedTagQuery) {
+            els.emptyStateTitle.textContent = `No tasks matching "#${state.tagFilter.trim()}"`;
+            els.emptyStateDesc.textContent = 'Clear the tag filter or add a task with this tag.';
+          } else if (state.filter === 'active' && state.tasks.length > 0) {
             els.emptyStateTitle.textContent = 'All caught up!';
             els.emptyStateDesc.textContent = 'You have no active tasks remaining.';
           } else if (state.filter === 'completed') {
@@ -1402,38 +1731,40 @@
 
         els.emptyState.classList.add('hidden');
 
+        const canReorderManually = state.filter === 'all' && state.sortBy === 'manual' && !normalizedTagQuery;
+
         visibleTasks.forEach((task) => {
           const li = document.createElement('li');
           const isEditing = state.editingTaskId === task.id;
           const isNoteOpen = Boolean(state.expandedNotes[task.id]);
           const dueInfo = getDueDateInfo(task.dueDate, task.completed);
 
-          let cardBorderClass = 'border-forest-600';
+          let cardBorderClass = 't-border';
           if (task.completed) {
-            cardBorderClass = 'border-forest-600/60 opacity-75';
+            cardBorderClass = 't-border-subtle opacity-75';
           } else if (dueInfo && dueInfo.status === 'overdue') {
-            cardBorderClass = 'border-rose-400/60';
+            cardBorderClass = 'border-rose-500/65';
           } else if (dueInfo && dueInfo.status === 'today') {
-            cardBorderClass = 'border-amber-400/55';
+            cardBorderClass = 'border-amber-500/60';
           }
 
-          li.className = `group bg-forest-800 hover:bg-forest-800/95 border ${cardBorderClass} rounded-2xl p-3 sm:p-3.5 shadow-sm transition-all flex items-start gap-3`;
+          li.className = `group t-bg-card border ${cardBorderClass} rounded-2xl p-3 sm:p-3.5 shadow-sm transition-all flex items-start gap-3`;
 
-          // Checkbox Button (Large 44px touch target)
+          // Checkbox Button
           const checkBtn = document.createElement('button');
           checkBtn.type = 'button';
           checkBtn.setAttribute('aria-label', task.completed ? 'Mark task active' : 'Mark task complete');
-          checkBtn.className = 'min-w-[44px] min-h-[44px] -m-1.5 flex items-center justify-center rounded-xl shrink-0 focus:outline-none focus:ring-2 focus:ring-mint-400/50 cursor-pointer';
+          checkBtn.className = 'min-w-[42px] min-h-[42px] -m-1.5 flex items-center justify-center rounded-xl shrink-0 focus:outline-none cursor-pointer';
           checkBtn.innerHTML = task.completed
-            ? `<span class="w-6 h-6 rounded-lg bg-mint-500 text-forest-950 flex items-center justify-center shadow-sm transition-transform scale-100">
+            ? `<span class="w-6 h-6 rounded-lg t-btn-accent flex items-center justify-center shadow-sm">
                  <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                </span>`
-            : `<span class="w-6 h-6 rounded-lg bg-forest-900 border-2 border-forest-500 group-hover:border-mint-400 transition-colors"></span>`;
+            : `<span class="w-6 h-6 rounded-lg t-bg-input border-2 t-border group-hover:border-[var(--accent)] transition-colors"></span>`;
           checkBtn.addEventListener('click', () => toggleTask(task.id));
 
           li.appendChild(checkBtn);
 
-          // Center Content (Text + Meta + Collapsible Note, or Inline Edit Form)
+          // Center Content
           const contentDiv = document.createElement('div');
           contentDiv.className = 'flex-1 min-w-0';
 
@@ -1446,9 +1777,8 @@
             editInput.value = task.text;
             editInput.maxLength = 240;
             editInput.required = true;
-            editInput.className = 'w-full min-h-[42px] px-3 py-1.5 rounded-xl bg-forest-900 border border-mint-400 text-mint-100 text-sm focus:outline-none';
+            editInput.className = 'w-full min-h-[42px] px-3 py-1.5 rounded-xl border t-input text-sm';
 
-            // Inline Edit Controls for Due Date, Priority & Tag
             const metaEditRow = document.createElement('div');
             metaEditRow.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
 
@@ -1459,13 +1789,12 @@
             editDueInput.type = 'date';
             editDueInput.value = task.dueDate || '';
             editDueInput.ariaLabel = 'Edit due date';
-            editDueInput.className = 'w-full min-h-[38px] px-2.5 py-1 rounded-xl bg-forest-900 border border-forest-600 text-xs text-mint-100 focus:outline-none focus:border-mint-400';
+            editDueInput.className = 'w-full min-h-[38px] px-2.5 py-1 rounded-xl border t-input text-xs';
 
             const clearDueBtn = document.createElement('button');
             clearDueBtn.type = 'button';
-            clearDueBtn.title = 'Clear due date';
             clearDueBtn.textContent = 'Clear';
-            clearDueBtn.className = 'min-h-[38px] px-2.5 py-1 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 text-xs shrink-0 cursor-pointer';
+            clearDueBtn.className = 'min-h-[38px] px-2.5 py-1 rounded-xl t-btn-secondary border text-xs shrink-0 cursor-pointer';
             clearDueBtn.addEventListener('click', () => {
               editDueInput.value = '';
             });
@@ -1475,7 +1804,7 @@
 
             const editPrioritySelect = document.createElement('select');
             editPrioritySelect.ariaLabel = 'Edit priority';
-            editPrioritySelect.className = 'w-full min-h-[38px] px-2.5 py-1 rounded-xl bg-forest-900 border border-forest-600 text-xs text-mint-100 focus:outline-none focus:border-mint-400';
+            editPrioritySelect.className = 'w-full min-h-[38px] px-2.5 py-1 rounded-xl border t-input text-xs';
             editPrioritySelect.innerHTML = `
               <option value="low" ${task.priority === 'low' ? 'selected' : ''}>Low</option>
               <option value="medium" ${task.priority === 'medium' ? 'selected' : ''}>Medium</option>
@@ -1487,20 +1816,19 @@
             editTagInput.value = task.tag || '';
             editTagInput.placeholder = 'Tag (optional)';
             editTagInput.maxLength = 24;
-            editTagInput.className = 'w-full min-h-[38px] px-2.5 py-1 rounded-xl bg-forest-900 border border-forest-600 text-xs text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400';
+            editTagInput.className = 'w-full min-h-[38px] px-2.5 py-1 rounded-xl border t-input text-xs';
 
             metaEditRow.appendChild(dueEditWrapper);
             metaEditRow.appendChild(editPrioritySelect);
             metaEditRow.appendChild(editTagInput);
 
-            // Inline Edit Note Textarea
             const editNoteInput = document.createElement('textarea');
             editNoteInput.rows = 2;
             editNoteInput.value = task.note || '';
-            editNoteInput.placeholder = 'Optional notes or Gemini share links (https://...)';
+            editNoteInput.placeholder = 'Optional note or link (https://g.co/gemini/share/...)';
             editNoteInput.maxLength = 2000;
             editNoteInput.ariaLabel = 'Edit task note';
-            editNoteInput.className = 'w-full min-h-[60px] px-3 py-1.5 rounded-xl bg-forest-900 border border-forest-600 text-xs text-mint-100 placeholder-mint-300/50 focus:outline-none focus:border-mint-400 resize-y';
+            editNoteInput.className = 'w-full min-h-[60px] px-3 py-1.5 rounded-xl border t-input text-xs resize-y';
 
             const btnGroup = document.createElement('div');
             btnGroup.className = 'flex items-center justify-end gap-2';
@@ -1508,7 +1836,7 @@
             const cancelEditBtn = document.createElement('button');
             cancelEditBtn.type = 'button';
             cancelEditBtn.textContent = 'Cancel';
-            cancelEditBtn.className = 'min-h-[38px] px-3.5 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-mint-100 font-medium text-xs cursor-pointer';
+            cancelEditBtn.className = 'min-h-[38px] px-3.5 py-1.5 rounded-xl t-btn-secondary border font-medium text-xs cursor-pointer';
             cancelEditBtn.addEventListener('click', () => {
               state.editingTaskId = null;
               renderTasks();
@@ -1517,7 +1845,7 @@
             const saveBtn = document.createElement('button');
             saveBtn.type = 'submit';
             saveBtn.textContent = 'Save Changes';
-            saveBtn.className = 'min-h-[38px] px-4 py-1.5 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 font-semibold text-xs cursor-pointer';
+            saveBtn.className = 'min-h-[38px] px-4 py-1.5 rounded-xl t-btn-accent font-semibold text-xs cursor-pointer';
 
             btnGroup.appendChild(cancelEditBtn);
             btnGroup.appendChild(saveBtn);
@@ -1543,12 +1871,11 @@
           } else {
             const textEl = document.createElement('p');
             textEl.className = `text-sm sm:text-base break-words leading-snug transition-all ${
-              task.completed ? 'line-through text-mint-300/60' : 'text-mint-100 font-medium'
+              task.completed ? 'line-through t-text-secondary opacity-65' : 't-text-primary font-medium'
             }`;
             textEl.textContent = task.text;
             contentDiv.appendChild(textEl);
 
-            // Meta tags (Due Date + Priority + Tag + Collapsible Note Toggle)
             const metaRow = document.createElement('div');
             metaRow.className = 'flex flex-wrap items-center gap-1.5 mt-1.5';
 
@@ -1567,24 +1894,29 @@
             metaRow.insertAdjacentHTML('beforeend', getPriorityBadge(task.priority));
 
             if (task.tag) {
-              const tagSpan = document.createElement('span');
-              tagSpan.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-mint-500/15 text-mint-400 border border-mint-500/35';
-              tagSpan.textContent = `#${task.tag}`;
-              metaRow.appendChild(tagSpan);
+              const tagBtn = document.createElement('button');
+              tagBtn.type = 'button';
+              tagBtn.title = `Filter by #${task.tag}`;
+              tagBtn.className = 'inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium t-pill-soft border hover:opacity-85 transition-opacity cursor-pointer';
+              tagBtn.textContent = `#${task.tag}`;
+              tagBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setTagFilter(normalizedTagQuery === task.tag.toLowerCase() ? '' : task.tag);
+              });
+              metaRow.appendChild(tagBtn);
             }
 
-            // Collapsible Note Toggle Pill (shown whenever task has a note)
             if (task.note) {
               const noteToggleBtn = document.createElement('button');
               noteToggleBtn.type = 'button';
               noteToggleBtn.setAttribute('aria-expanded', isNoteOpen ? 'true' : 'false');
               noteToggleBtn.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
                 isNoteOpen
-                  ? 'bg-mint-500/20 text-mint-100 border-mint-400/60'
-                  : 'bg-forest-900/90 hover:bg-forest-700 text-mint-300 hover:text-mint-100 border-forest-600'
+                  ? 't-pill-soft'
+                  : 't-bg-input hover:t-bg-elevated t-text-secondary hover:t-text-primary t-border'
               }`;
               noteToggleBtn.innerHTML = `
-                <svg class="w-3 h-3 text-mint-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-3 h-3 t-text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 <span>Note</span>
@@ -1601,12 +1933,10 @@
 
             contentDiv.appendChild(metaRow);
 
-            // Expanded Note Panel (with safe HTML escaping & clickable http/https links)
             if (task.note && isNoteOpen) {
               const notePanel = document.createElement('div');
-              notePanel.className = 'mt-2.5 p-3 rounded-xl bg-forest-900/90 border border-forest-600/80 text-xs sm:text-sm text-mint-200 whitespace-pre-wrap break-words leading-relaxed animate-fade-slide';
+              notePanel.className = 'mt-2.5 p-3 rounded-xl t-bg-input border t-border text-xs sm:text-sm t-text-primary whitespace-pre-wrap break-words leading-relaxed animate-fade-slide';
               notePanel.innerHTML = formatNoteWithClickableLinks(task.note);
-              // Prevent any clicks inside the note panel (such as tapping a link) from bubbling up
               notePanel.addEventListener('click', (e) => {
                 e.stopPropagation();
               });
@@ -1616,18 +1946,17 @@
 
           li.appendChild(contentDiv);
 
-          // Action Buttons (Move Up/Down, Edit, Delete)
+          // Action Buttons
           if (!isEditing) {
             const actionsDiv = document.createElement('div');
-            actionsDiv.className = 'flex items-center gap-0.5 sm:gap-1 shrink-0';
+            actionsDiv.className = 'flex items-center gap-0.5 shrink-0';
 
-            // Move Up & Down Buttons (only shown when viewing 'all' in manual order)
-            if (state.filter === 'all' && state.sortBy === 'manual') {
+            if (canReorderManually) {
               const upBtn = document.createElement('button');
               upBtn.type = 'button';
               upBtn.title = 'Move Up';
               upBtn.setAttribute('aria-label', 'Move task up');
-              upBtn.className = 'min-w-[38px] min-h-[42px] flex items-center justify-center rounded-xl text-mint-300 hover:text-mint-100 hover:bg-forest-700 transition-colors cursor-pointer';
+              upBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-primary hover:t-bg-elevated transition-colors cursor-pointer';
               upBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>`;
               upBtn.addEventListener('click', () => moveTask(task.id, -1));
               actionsDiv.appendChild(upBtn);
@@ -1636,18 +1965,17 @@
               downBtn.type = 'button';
               downBtn.title = 'Move Down';
               downBtn.setAttribute('aria-label', 'Move task down');
-              downBtn.className = 'min-w-[38px] min-h-[42px] flex items-center justify-center rounded-xl text-mint-300 hover:text-mint-100 hover:bg-forest-700 transition-colors cursor-pointer';
+              downBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-primary hover:t-bg-elevated transition-colors cursor-pointer';
               downBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
               downBtn.addEventListener('click', () => moveTask(task.id, 1));
               actionsDiv.appendChild(downBtn);
             }
 
-            // Edit Button
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
             editBtn.title = 'Edit Task';
             editBtn.setAttribute('aria-label', 'Edit task');
-            editBtn.className = 'min-w-[38px] min-h-[42px] flex items-center justify-center rounded-xl text-mint-300 hover:text-mint-400 hover:bg-forest-700 transition-colors cursor-pointer';
+            editBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:t-text-accent hover:t-bg-elevated transition-colors cursor-pointer';
             editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`;
             editBtn.addEventListener('click', () => {
               state.editingTaskId = task.id;
@@ -1655,12 +1983,11 @@
             });
             actionsDiv.appendChild(editBtn);
 
-            // Delete Button
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
             delBtn.title = 'Delete Task';
             delBtn.setAttribute('aria-label', 'Delete task');
-            delBtn.className = 'min-w-[38px] min-h-[42px] flex items-center justify-center rounded-xl text-mint-300 hover:text-rose-300 hover:bg-rose-500/15 transition-colors cursor-pointer';
+            delBtn.className = 'min-w-[36px] min-h-[40px] flex items-center justify-center rounded-xl t-text-secondary hover:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer';
             delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
             delBtn.addEventListener('click', () => deleteTask(task.id));
             actionsDiv.appendChild(delBtn);
@@ -1673,9 +2000,10 @@
       }
 
       // =====================================================================
-      // 9. JSON BACKUP EXPORT & IMPORT (BACKWARD-COMPATIBLE)
+      // 10. JSON BACKUP EXPORT & IMPORT
       // =====================================================================
       els.exportJsonBtn.addEventListener('click', () => {
+        closeHeaderMenu();
         const now = new Date();
         const yyyy = now.getFullYear();
         const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -1702,6 +2030,7 @@
       });
 
       els.importJsonInput.addEventListener('change', (e) => {
+        closeHeaderMenu();
         const file = e.target.files && e.target.files[0];
         if (!file) return;
 
@@ -1739,9 +2068,10 @@
       });
 
       // =====================================================================
-      // 10. INITIALIZE APPLICATION ON PAGE LOAD
+      // 11. INITIALIZE APPLICATION ON PAGE LOAD
       // =====================================================================
       window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
         initLockScreen();
       });
     })();
