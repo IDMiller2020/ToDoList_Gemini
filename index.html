@@ -3208,7 +3208,7 @@
           return `<span class="inline-flex items-center task-badge-pill font-semibold badge-priority-high border">High</span>`;
         }
         if (priority === 'low') {
-          return `<span class="inline-flex items-center task-badge-pill font-medium t-bg-input t-text-secondary border t-border">Low</span>`;
+          return `<span class="inline-flex items-center task-badge-pill font-medium t-pill-soft border">Low</span>`;
         }
         return `<span class="inline-flex items-center task-badge-pill font-medium badge-priority-med border">Medium</span>`;
       }
@@ -3759,12 +3759,12 @@
               metaRow.appendChild(dueSpan);
             }
 
-            // 3. Tag Pill Third
+            // 3. Tag Pill Third (Swapped to subtle neutral/input scheme)
             if (task.tag) {
               const tagBtn = document.createElement('button');
               tagBtn.type = 'button';
               tagBtn.title = `Filter by #${task.tag}`;
-              tagBtn.className = 'inline-flex items-center task-badge-pill font-medium t-pill-soft border';
+              tagBtn.className = 'inline-flex items-center task-badge-pill font-medium t-bg-input t-menu-item t-text-secondary border t-border';
               tagBtn.textContent = `#${task.tag}`;
               tagBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
