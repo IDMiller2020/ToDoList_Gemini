@@ -1987,7 +1987,17 @@
         return 1;
       }
 
+      /* Compare two tasks by the active sort option while keeping completed tasks at the bottom */
       function compareTasksForSort(a, b) {
+        const aPendingBottom = pendingMoveTimers.has(a.id);
+        const bPendingBottom = pendingMoveTimers.has(b.id);
+        const aAtBottom = Boolean(a.completed) && !aPendingBottom;
+        const bAtBottom = Boolean(b.completed) && !bPendingBottom;
+
+        if (aAtBottom !== bAtBottom) {
+          return aAtBottom ? 1 : -1;
+        }
+
         switch (sortMode) {
           case "priority-desc": {
             const diff = getPriorityWeight(b.priority) - getPriorityWeight(a.priority);
