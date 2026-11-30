@@ -90,6 +90,10 @@
       --danger-soft: rgba(244, 63, 94, 0.16);
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.18);
+      --neutral-pill-bg: rgba(148, 163, 184, 0.15);
+      --neutral-pill-border: rgba(148, 163, 184, 0.38);
+      --neutral-pill-text: #cbd5e1;
+      --neutral-pill-dot: #94a3b8;
       --shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.48);
       --overlay-bg: rgba(6, 21, 13, 0.82);
     }
@@ -117,6 +121,10 @@
       --danger-soft: rgba(244, 63, 94, 0.16);
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.18);
+      --neutral-pill-bg: rgba(148, 163, 184, 0.15);
+      --neutral-pill-border: rgba(148, 163, 184, 0.38);
+      --neutral-pill-text: #cbd5e1;
+      --neutral-pill-dot: #94a3b8;
       --shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
       --overlay-bg: rgba(7, 11, 22, 0.84);
     }
@@ -144,6 +152,10 @@
       --danger-soft: rgba(244, 63, 94, 0.16);
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.18);
+      --neutral-pill-bg: rgba(161, 161, 170, 0.16);
+      --neutral-pill-border: rgba(161, 161, 170, 0.38);
+      --neutral-pill-text: #d4d4d8;
+      --neutral-pill-dot: #a1a1aa;
       --shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
       --overlay-bg: rgba(16, 11, 8, 0.84);
     }
@@ -171,6 +183,10 @@
       --danger-soft: rgba(251, 113, 133, 0.22);
       --warning: #fbbf24;
       --warning-soft: rgba(251, 191, 36, 0.22);
+      --neutral-pill-bg: rgba(203, 213, 225, 0.18);
+      --neutral-pill-border: rgba(203, 213, 225, 0.42);
+      --neutral-pill-text: #e2e8f0;
+      --neutral-pill-dot: #cbd5e1;
       --shadow: 0 20px 35px -10px rgba(7, 28, 32, 0.48);
       --overlay-bg: rgba(12, 36, 41, 0.78);
     }
@@ -198,6 +214,10 @@
       --danger-soft: rgba(253, 164, 175, 0.22);
       --warning: #facc15;
       --warning-soft: rgba(250, 204, 21, 0.22);
+      --neutral-pill-bg: rgba(212, 212, 216, 0.18);
+      --neutral-pill-border: rgba(212, 212, 216, 0.42);
+      --neutral-pill-text: #e4e4e7;
+      --neutral-pill-dot: #d4d4d8;
       --shadow: 0 20px 35px -10px rgba(32, 12, 21, 0.48);
       --overlay-bg: rgba(46, 21, 32, 0.78);
     }
@@ -225,6 +245,10 @@
       --danger-soft: rgba(225, 29, 72, 0.12);
       --warning: #d97706;
       --warning-soft: rgba(217, 119, 6, 0.14);
+      --neutral-pill-bg: #e2e8f0;
+      --neutral-pill-border: #94a3b8;
+      --neutral-pill-text: #334155;
+      --neutral-pill-dot: #64748b;
       --shadow: 0 20px 35px -10px rgba(17, 38, 26, 0.18);
       --overlay-bg: rgba(17, 38, 26, 0.5);
     }
@@ -252,6 +276,10 @@
       --danger-soft: rgba(225, 29, 72, 0.12);
       --warning: #ca8a04;
       --warning-soft: #fef9c3;
+      --neutral-pill-bg: #e2e8f0;
+      --neutral-pill-border: #94a3b8;
+      --neutral-pill-text: #334155;
+      --neutral-pill-dot: #64748b;
       --shadow: 0 20px 35px -10px rgba(20, 83, 45, 0.16);
       --overlay-bg: rgba(20, 83, 45, 0.45);
     }
@@ -279,6 +307,10 @@
       --danger-soft: rgba(190, 18, 60, 0.12);
       --warning: #d97706;
       --warning-soft: rgba(217, 119, 6, 0.14);
+      --neutral-pill-bg: #e4e4e7;
+      --neutral-pill-border: #a1a1aa;
+      --neutral-pill-text: #3f3f46;
+      --neutral-pill-dot: #71717a;
       --shadow: 0 20px 35px -10px rgba(80, 7, 36, 0.16);
       --overlay-bg: rgba(80, 7, 36, 0.45);
     }
@@ -527,6 +559,12 @@
       color: #fde68a;
     }
 
+    .badge-completed-neutral {
+      background-color: var(--neutral-pill-bg);
+      border-color: var(--neutral-pill-border);
+      color: var(--neutral-pill-text);
+    }
+
     .border-overdue { border-color: rgba(244, 63, 94, 0.65); }
     .border-today { border-color: rgba(245, 158, 11, 0.6); }
 
@@ -651,12 +689,12 @@
       background-color: var(--bg-card);
     }
 
-    /* Sub-Header Summary Row: Centered Low -> Medium -> High + Clear Completed (N) */
+    /* Sub-Header Summary Row: Centered Low -> Medium -> High -> Completed C: (N) Pills */
     .priority-counts-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       padding: 0.25rem 0.125rem;
       flex-wrap: wrap;
     }
@@ -665,7 +703,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.375rem;
       flex-wrap: wrap;
       min-width: 0;
     }
@@ -674,7 +712,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.325rem;
-      padding: 0.25rem 0.675rem;
+      padding: 0.25rem 0.65rem;
       border-radius: 9999px;
       font-size: 0.725rem;
       font-weight: 700;
@@ -703,6 +741,10 @@
       background-color: var(--accent);
     }
 
+    .priority-count-pill.count-completed .priority-count-dot {
+      background-color: var(--neutral-pill-dot);
+    }
+
     .priority-label-full {
       display: none;
     }
@@ -711,24 +753,29 @@
       display: inline;
     }
 
-    .clear-completed-inline-btn {
+    /* Horizontal Clear Completed Bar Below Task List */
+    .clear-completed-bottom-bar {
+      margin-top: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-completed-bottom-btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.5rem 1rem;
+      border-radius: 0.875rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.325rem;
-      padding: 0.25rem 0.675rem;
-      min-height: 30px;
-      border-radius: 9999px;
-      font-size: 0.725rem;
-      font-weight: 600;
-      line-height: 1.05rem;
-      border-width: 1px;
-      border-style: solid;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      gap: 0.45rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
     }
 
-    .clear-completed-inline-btn:not(:disabled):hover {
+    .clear-completed-bottom-btn:not(:disabled):hover {
       background-color: var(--bg-hover);
       border-color: var(--accent);
     }
@@ -803,6 +850,7 @@
       padding: 0.875rem 0.825rem 0.875rem 0.925rem;
       border-radius: 1rem;
       gap: 0.75rem;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.15s ease;
     }
 
     .task-checkbox-btn {
@@ -970,7 +1018,6 @@
       .sm-flex-initial { flex: 0 1 auto; }
       .priority-counts-group { gap: 0.5rem; }
       .priority-count-pill { padding: 0.25rem 0.75rem; font-size: 0.75rem; }
-      .clear-completed-inline-btn { padding: 0.275rem 0.8rem; font-size: 0.75rem; }
       .priority-label-full { display: inline; }
       .priority-label-short { display: none; }
     }
@@ -1400,9 +1447,9 @@
           </div>
         </div>
 
-        <!-- Centered Sub-Header Row: Low -> Medium -> High Priority Counts + Clear Completed (N) -->
+        <!-- Centered Sub-Header Row: Low -> Medium -> High -> Completed C: (N) Pills -->
         <div class="priority-counts-row">
-          <div id="priority-counts-group" class="priority-counts-group" aria-label="Remaining active tasks by priority">
+          <div id="priority-counts-group" class="priority-counts-group" aria-label="Task counts by priority and completion">
             <span class="priority-count-pill count-low t-pill-soft" title="Low priority tasks remaining">
               <span class="priority-count-dot"></span>
               <span><span class="priority-label-short">L:</span><span class="priority-label-full">Low:</span> <strong id="count-low-val">0</strong></span>
@@ -1415,15 +1462,11 @@
               <span class="priority-count-dot"></span>
               <span><span class="priority-label-short">H:</span><span class="priority-label-full">High:</span> <strong id="count-high-val">0</strong></span>
             </span>
+            <span class="priority-count-pill count-completed badge-completed-neutral" title="Completed tasks count">
+              <span class="priority-count-dot"></span>
+              <span><span class="priority-label-short">C:</span><span class="priority-label-full">Completed:</span> (<strong id="completed-count-val">0</strong>)</span>
+            </span>
           </div>
-
-          <button type="button" id="clear-completed-btn" disabled
-            class="clear-completed-inline-btn t-bg-card border t-border t-text-secondary shrink-0">
-            <svg width="13" height="13" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            <span>Clear Completed (<span id="completed-count-badge">0</span>)</span>
-          </button>
 
           <span id="active-tag-chip" class="hidden inline-flex items-center gap-1 rounded-full text-11px font-semibold t-pill-soft border" style="padding: 0.15rem 0.5rem;">
             <span id="active-tag-chip-label"></span>
@@ -1446,6 +1489,19 @@
         </div>
         <h2 id="empty-state-title" class="text-sm sm-text-base font-semibold t-text-primary">No tasks here yet</h2>
         <p id="empty-state-desc" class="text-xs sm-text-sm t-text-secondary" style="margin-top: 0.25rem;">Tap the + bar above to add a task.</p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 4. HORIZONTAL CLEAR COMPLETED BAR BELOW THE TO-DO LIST              -->
+      <!-- =================================================================== -->
+      <div id="clear-completed-bottom-bar" class="clear-completed-bottom-bar">
+        <button type="button" id="clear-completed-btn" disabled
+          class="clear-completed-bottom-btn t-bg-card border t-border t-text-secondary shadow-sm">
+          <svg width="15" height="15" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span>Clear Completed (<span id="clear-completed-bottom-count">0</span>)</span>
+        </button>
       </div>
     </main>
   </div>
@@ -1586,8 +1642,10 @@
         LEGACY_PINELIST_THEME: 'pinelist_theme_v1',
         V1_SALT: 'verdant_vault_salt_v1',
         V1_HASH: 'verdant_vault_hash_v1',
+        V1_VERIFIER: 'verdant_vault_verifier_v1',
         V1_AUTH: 'verdant_vault_auth_v1',
         V1_TASKS: 'verdant_vault_tasks_v1',
+        V1_DATA: 'verdant_vault_data_v1',
         V1_THEME: 'verdant_vault_theme_v1',
         V1_ALERT_TIME: 'verdant_vault_alert_time_v1',
         V1_ENC: 'verdant_vault_enc_v1'
@@ -1633,6 +1691,7 @@
         openTaskMenuId: null,
         reminderModalTaskId: null,
         expandedNotes: {},
+        pendingMoveTimers: {}, // taskId -> timeoutId (for 2s post-confetti move to bottom)
         isAddCardExpanded: false,
         isNewNoteExpanded: false,
         isFiltersDrawerOpen: false,
@@ -1709,21 +1768,23 @@
         clearTagFilterBtn: byId('clear-tag-filter-btn'),
         quickTagPills: byId('quick-tag-pills'),
 
-        // Priority Counters (Low -> Medium -> High) + Inline Clear Completed
+        // Priority & Completed Counter Pills (Low -> Medium -> High -> Completed C: (N))
         countLowVal: byId('count-low-val'),
         countMedVal: byId('count-med-val'),
         countHighVal: byId('count-high-val'),
-        completedCountBadge: byId('completed-count-badge'),
-        clearCompletedBtn: byId('clear-completed-btn'),
+        completedCountVal: byId('completed-count-val'),
         activeTagChip: byId('active-tag-chip'),
         activeTagChipLabel: byId('active-tag-chip-label'),
         activeTagChipClear: byId('active-tag-chip-clear'),
 
-        // Task List & Empty State
+        // Task List, Empty State & Bottom Clear Completed Bar
         taskList: byId('task-list'),
         emptyState: byId('empty-state'),
         emptyStateTitle: byId('empty-state-title'),
         emptyStateDesc: byId('empty-state-desc'),
+        clearCompletedBottomBar: byId('clear-completed-bottom-bar'),
+        clearCompletedBtn: byId('clear-completed-btn'),
+        clearCompletedBottomCount: byId('clear-completed-bottom-count'),
 
         // Reminder Pop-Up Modal
         reminderModalBackdrop: byId('reminder-modal-backdrop'),
@@ -2039,6 +2100,20 @@
           ctx.clearRect(0, 0, width, height);
           canvas.classList.add('hidden');
         }, durationMs + 50);
+      }
+
+      function clearAllPendingMoveTimers() {
+        Object.keys(state.pendingMoveTimers).forEach((taskId) => {
+          clearTimeout(state.pendingMoveTimers[taskId]);
+          delete state.pendingMoveTimers[taskId];
+        });
+      }
+
+      function cancelPendingMoveForTask(taskId) {
+        if (state.pendingMoveTimers[taskId]) {
+          clearTimeout(state.pendingMoveTimers[taskId]);
+          delete state.pendingMoveTimers[taskId];
+        }
       }
 
       function showToast(message, type = 'success') {
@@ -2357,6 +2432,15 @@
           };
         }
 
+        const v1Verifier = localStorage.getItem(STORAGE_KEYS.V1_VERIFIER);
+        if (v1Salt && v1Verifier) {
+          return {
+            authSalt: v1Salt,
+            encryptionSalt: v1Salt,
+            verifier: v1Verifier
+          };
+        }
+
         try {
           const rawV1 = localStorage.getItem(STORAGE_KEYS.V1_AUTH);
           if (rawV1) {
@@ -2382,6 +2466,7 @@
         localStorage.setItem(STORAGE_KEYS.VERIFIER, verifier);
         localStorage.setItem(STORAGE_KEYS.V1_SALT, salt);
         localStorage.setItem(STORAGE_KEYS.V1_HASH, verifier);
+        localStorage.setItem(STORAGE_KEYS.V1_VERIFIER, verifier);
       }
 
       async function computeSaltedSha256Hash(password, saltBase64) {
@@ -2473,7 +2558,8 @@
           tag: rawTag.trim().slice(0, 24),
           dueDate: rawDue,
           note: rawNote,
-          createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now()
+          createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now(),
+          completedAt: typeof item.completedAt === 'number' ? item.completedAt : null
         };
       }
 
@@ -2498,6 +2584,7 @@
           localStorage.setItem(STORAGE_KEYS.TASKS, serialized);
           localStorage.setItem(STORAGE_KEYS.LEGACY_DATA, serialized);
           localStorage.setItem(STORAGE_KEYS.V1_TASKS, serialized);
+          localStorage.setItem(STORAGE_KEYS.V1_DATA, serialized);
           localStorage.setItem(STORAGE_KEYS.V1_ENC, serialized);
         } catch (err) {
           console.error('Encryption error:', err);
@@ -2510,6 +2597,7 @@
           localStorage.getItem(STORAGE_KEYS.TASKS) ||
           localStorage.getItem(STORAGE_KEYS.LEGACY_DATA) ||
           localStorage.getItem(STORAGE_KEYS.V1_TASKS) ||
+          localStorage.getItem(STORAGE_KEYS.V1_DATA) ||
           localStorage.getItem(STORAGE_KEYS.V1_ENC);
 
         if (!rawPayload) {
@@ -2705,6 +2793,7 @@
         els.lockAppBtn.addEventListener('click', () => {
           closeHeaderMenu();
           closeReminderModal();
+          clearAllPendingMoveTimers();
           state.cryptoKey = null;
           state.tasks = [];
           state.editingTaskId = null;
@@ -2739,11 +2828,14 @@
                 STORAGE_KEYS.TASKS,
                 STORAGE_KEYS.V1_SALT,
                 STORAGE_KEYS.V1_HASH,
+                STORAGE_KEYS.V1_VERIFIER,
                 STORAGE_KEYS.V1_AUTH,
                 STORAGE_KEYS.V1_TASKS,
+                STORAGE_KEYS.V1_DATA,
                 STORAGE_KEYS.V1_ENC,
                 STORAGE_KEYS.LEGACY_DATA
               ].forEach((key) => localStorage.removeItem(key));
+              clearAllPendingMoveTimers();
               state.cryptoKey = null;
               state.tasks = [];
               state.expandedNotes = {};
@@ -3144,9 +3236,10 @@
         if (els.countLowVal) els.countLowVal.textContent = String(lowCount);
         if (els.countMedVal) els.countMedVal.textContent = String(medCount);
         if (els.countHighVal) els.countHighVal.textContent = String(highCount);
+        if (els.completedCountVal) els.completedCountVal.textContent = String(completedCount);
 
-        if (els.completedCountBadge) {
-          els.completedCountBadge.textContent = String(completedCount);
+        if (els.clearCompletedBottomCount) {
+          els.clearCompletedBottomCount.textContent = String(completedCount);
         }
         if (els.clearCompletedBtn) {
           els.clearCompletedBtn.disabled = completedCount === 0;
@@ -3285,7 +3378,10 @@
           if (completedCount === 0) return;
 
           state.tasks.forEach((t) => {
-            if (t.completed) delete state.expandedNotes[t.id];
+            if (t.completed) {
+              delete state.expandedNotes[t.id];
+              cancelPendingMoveForTask(t.id);
+            }
           });
           state.tasks = state.tasks.filter((t) => !t.completed);
           state.openTaskMenuId = null;
@@ -3295,15 +3391,46 @@
         });
       }
 
+      function moveTaskToBottom(id) {
+        const idx = state.tasks.findIndex((t) => t.id === id);
+        if (idx === -1) return;
+        const task = state.tasks[idx];
+        if (!task || !task.completed) return;
+
+        // Remove from current position and push to the bottom of the list
+        state.tasks.splice(idx, 1);
+        state.tasks.push(task);
+      }
+
       async function toggleTask(id) {
         const task = state.tasks.find((t) => t.id === id);
         if (!task) return;
+
         const wasCompleted = task.completed;
         task.completed = !wasCompleted;
-        await saveEncryptedTasks();
-        render();
+
+        // Always cancel any existing delayed move timer for this task first
+        cancelPendingMoveForTask(id);
+
         if (!wasCompleted && task.completed) {
+          task.completedAt = Date.now();
+          await saveEncryptedTasks();
+          render();
           triggerConfettiCelebration();
+
+          // Automatically move completed item to the bottom of the list after the 2-second confetti finishes
+          state.pendingMoveTimers[id] = setTimeout(async () => {
+            delete state.pendingMoveTimers[id];
+            const currentTask = state.tasks.find((t) => t.id === id);
+            if (!currentTask || !currentTask.completed) return;
+            moveTaskToBottom(id);
+            await saveEncryptedTasks();
+            render();
+          }, 2000);
+        } else {
+          task.completedAt = null;
+          await saveEncryptedTasks();
+          render();
         }
       }
 
@@ -3313,6 +3440,7 @@
       }
 
       async function deleteTask(id) {
+        cancelPendingMoveForTask(id);
         state.tasks = state.tasks.filter((t) => t.id !== id);
         delete state.expandedNotes[id];
         if (state.editingTaskId === id) state.editingTaskId = null;
@@ -3358,6 +3486,38 @@
         render();
       }
 
+      function compareTasksForSort(a, b) {
+        // Keep tasks currently in their 2-second celebratory grace period in-place until moved
+        const aSettledCompleted = a.completed && !state.pendingMoveTimers[a.id];
+        const bSettledCompleted = b.completed && !state.pendingMoveTimers[b.id];
+
+        if (aSettledCompleted !== bSettledCompleted) {
+          return aSettledCompleted ? 1 : -1;
+        }
+
+        if (aSettledCompleted && bSettledCompleted) {
+          return 0; // Preserve bottom-of-list completion order
+        }
+
+        if (state.sortBy === 'dueAsc' || state.sortBy === 'dueDesc') {
+          const direction = state.sortBy === 'dueAsc' ? 1 : -1;
+          const hasA = Boolean(a.dueDate);
+          const hasB = Boolean(b.dueDate);
+          if (hasA && hasB) return a.dueDate.localeCompare(b.dueDate) * direction;
+          if (hasA) return -1;
+          if (hasB) return 1;
+          return 0;
+        }
+
+        if (state.sortBy === 'priorityDesc') {
+          const weight = { high: 3, medium: 2, low: 1 };
+          const diff = (weight[b.priority] || 2) - (weight[a.priority] || 2);
+          return diff !== 0 ? diff : (b.createdAt || 0) - (a.createdAt || 0);
+        }
+
+        return 0;
+      }
+
       function render() {
         updateCounts();
         updateFilterIndicatorsAndQuickTags();
@@ -3376,22 +3536,8 @@
           return true;
         });
 
-        if (state.sortBy === 'dueAsc' || state.sortBy === 'dueDesc') {
-          const direction = state.sortBy === 'dueAsc' ? 1 : -1;
-          visibleTasks = [...visibleTasks].sort((a, b) => {
-            const hasA = Boolean(a.dueDate);
-            const hasB = Boolean(b.dueDate);
-            if (hasA && hasB) return a.dueDate.localeCompare(b.dueDate) * direction;
-            if (hasA) return -1;
-            if (hasB) return 1;
-            return 0;
-          });
-        } else if (state.sortBy === 'priorityDesc') {
-          const weight = { high: 3, medium: 2, low: 1 };
-          visibleTasks = [...visibleTasks].sort((a, b) => {
-            const diff = (weight[b.priority] || 2) - (weight[a.priority] || 2);
-            return diff !== 0 ? diff : (b.createdAt || 0) - (a.createdAt || 0);
-          });
+        if (state.sortBy !== 'manual') {
+          visibleTasks = [...visibleTasks].sort(compareTasksForSort);
         }
 
         els.taskList.innerHTML = '';
@@ -3855,6 +4001,7 @@
                 .filter((item) => item && typeof item.text === 'string' && item.text.trim())
                 .map(normalizeTask);
 
+              clearAllPendingMoveTimers();
               state.tasks = validTasks;
               state.expandedNotes = {};
               state.openTaskMenuId = null;
