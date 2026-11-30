@@ -601,25 +601,17 @@
       max-width: 48rem;
       margin: 0 auto;
       padding: 0.55rem 0.875rem;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: space-between;
+      gap: 0.5rem;
+      position: relative;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      justify-self: start;
-      min-width: 0;
-    }
-
-    .header-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      justify-self: center;
+      position: relative;
       min-width: 0;
     }
 
@@ -627,7 +619,19 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      justify-self: end;
+      position: relative;
+    }
+
+    .header-left-dropdown {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      width: 14.5rem;
+      max-width: calc(100vw - 1.75rem);
+      border-radius: 1rem;
+      padding: 0.45rem;
+      z-index: 60;
+      background-color: var(--bg-card);
     }
 
     .brand-icon {
@@ -639,11 +643,21 @@
       justify-content: center;
     }
 
-    /* Header Active Priority Counter Pills */
+    /* Active Priority Counter Pills (Low -> Medium -> High) */
+    .priority-counts-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.15rem 0.25rem;
+      flex-wrap: wrap;
+    }
+
     .priority-counts-group {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      justify-content: center;
+      gap: 0.4rem;
       flex-wrap: nowrap;
       min-width: 0;
     }
@@ -651,20 +665,20 @@
     .priority-count-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
-      padding: 0.125rem 0.45rem;
+      gap: 0.3rem;
+      padding: 0.2rem 0.65rem;
       border-radius: 9999px;
-      font-size: 0.6875rem;
+      font-size: 0.725rem;
       font-weight: 700;
-      line-height: 1rem;
+      line-height: 1.05rem;
       border-width: 1px;
       border-style: solid;
       white-space: nowrap;
     }
 
     .priority-count-dot {
-      width: 0.375rem;
-      height: 0.375rem;
+      width: 0.4rem;
+      height: 0.4rem;
       border-radius: 9999px;
       flex-shrink: 0;
     }
@@ -692,14 +706,15 @@
     .header-dropdown {
       position: absolute;
       right: 0;
-      margin-top: 0.4rem;
+      top: calc(100% + 8px);
       width: 19.5rem;
       max-width: calc(100vw - 1.75rem);
-      max-height: calc(100vh - 4.5rem);
+      max-height: calc(100vh - 80px);
       overflow-y: auto;
       border-radius: 1rem;
       padding: 0.625rem;
-      z-index: 40;
+      z-index: 60;
+      background-color: var(--bg-card);
     }
 
     .swatch-dot {
@@ -928,8 +943,8 @@
       .sm-text-base { font-size: 0.975rem; line-height: 1.4rem; }
       .sm-text-lg { font-size: 1.125rem; line-height: 1.75rem; }
       .sm-flex-initial { flex: 0 1 auto; }
-      .priority-counts-group { gap: 0.4rem; }
-      .priority-count-pill { padding: 0.15rem 0.55rem; font-size: 0.725rem; }
+      .priority-counts-group { gap: 0.5rem; }
+      .priority-count-pill { padding: 0.225rem 0.75rem; font-size: 0.75rem; }
       .priority-label-full { display: inline; }
       .priority-label-short { display: none; }
     }
@@ -1066,53 +1081,53 @@
   <!-- SCREEN 2: MAIN UNLOCKED TO-DO LIST APPLICATION                        -->
   <!-- ===================================================================== -->
   <div id="app-screen" class="hidden min-h-screen">
-    <!-- Compact Sticky Header -->
-    <header class="sticky top-0 z-30 t-bg-header backdrop-blur-md border-b t-border">
+    <!-- Compact Sticky Header (No backdrop-filter clipping so dropdowns display 100% intact) -->
+    <header class="sticky top-0 t-bg-header border-b t-border" style="z-index: 50; overflow: visible;">
       <div class="header-inner">
-        <!-- Left: Brand Icon & Title -->
-        <div class="header-left">
-          <div class="brand-icon t-bg-card border t-border shrink-0">
-            <svg width="15" height="15" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <!-- Top-Left: Brand Dropdown Button with Clear Completed -->
+        <div class="header-left" id="header-left-menu-wrapper">
+          <button type="button" id="header-left-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="GreenList actions menu"
+            class="t-card-btn border rounded-xl text-sm sm-text-base font-bold t-text-primary flex items-center gap-2"
+            style="min-height: 38px; padding: 0.25rem 0.65rem 0.25rem 0.35rem;">
+            <span class="brand-icon t-bg-hover border t-border shrink-0" style="width: 1.65rem; height: 1.65rem;">
+              <svg width="14" height="14" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <span class="tracking-tight">GreenList</span>
+            <svg id="header-left-chevron" width="14" height="14" class="t-text-secondary transition-transform" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
-          </div>
-          <h1 class="text-base sm-text-lg font-bold t-text-primary tracking-tight shrink-0">GreenList</h1>
-        </div>
+          </button>
 
-        <!-- Center: Live Active Priority Counter Pills -->
-        <div class="header-center">
-          <div id="priority-counts-group" class="priority-counts-group" aria-label="Remaining active tasks by priority">
-            <span class="priority-count-pill count-high badge-priority-high" title="High priority tasks remaining">
-              <span class="priority-count-dot"></span>
-              <span><span class="priority-label-short">H:</span><span class="priority-label-full">High:</span> <strong id="count-high-val">0</strong></span>
-            </span>
-            <span class="priority-count-pill count-med badge-priority-med" title="Medium priority tasks remaining">
-              <span class="priority-count-dot"></span>
-              <span><span class="priority-label-short">M:</span><span class="priority-label-full">Med:</span> <strong id="count-med-val">0</strong></span>
-            </span>
-            <span class="priority-count-pill count-low t-pill-soft" title="Low priority tasks remaining">
-              <span class="priority-count-dot"></span>
-              <span><span class="priority-label-short">L:</span><span class="priority-label-full">Low:</span> <strong id="count-low-val">0</strong></span>
-            </span>
+          <div id="header-left-dropdown" role="menu"
+            class="hidden header-left-dropdown border t-border shadow-2xl animate-expand-panel">
+            <button type="button" id="clear-completed-btn" role="menuitem"
+              class="w-full rounded-xl t-menu-item text-left text-xs sm-text-sm font-semibold t-text-primary flex items-center justify-between gap-2"
+              style="min-height: 42px; padding: 0.45rem 0.75rem;">
+              <span class="flex items-center gap-2">
+                <svg width="15" height="15" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Clear Completed</span>
+              </span>
+              <span id="completed-count-badge" class="rounded-full text-11px font-bold t-bg-input t-text-secondary border t-border" style="padding: 0.1rem 0.45rem;">0</span>
+            </button>
           </div>
         </div>
 
-        <!-- Right: Compact Top-Right Header Menu Dropdown (Themes, Export, Import, Password, Lock ONLY) -->
-        <div class="relative header-right" id="header-menu-wrapper">
-          <button type="button" id="header-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="GreenList menu"
+        <!-- Top-Right: Three-Dot Header Menu Dropdown -->
+        <div class="header-right" id="header-menu-wrapper">
+          <button type="button" id="header-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="GreenList settings menu"
             class="t-card-btn border rounded-xl text-xs sm-text-sm font-semibold t-text-primary flex items-center justify-center"
-            style="min-height: 36px; min-width: 38px; padding: 0.25rem 0.625rem;">
+            style="min-height: 38px; min-width: 40px; padding: 0.25rem 0.65rem;">
             <svg width="19" height="19" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
             </svg>
           </button>
 
           <div id="header-menu-dropdown" role="menu"
-            class="hidden header-dropdown t-bg-card border t-border shadow-2xl animate-expand-panel">
-
-            <!-- Color Theme Picker Section (All 8 Themes: Dark, Mid-Tone & Light) -->
-            <div style="padding: 0.25rem 0.375rem 0.5rem 0.375rem;">
-              <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+            class="hidden header-dropdown border t-border shadow-2xl animate-expand-panel">
                 <span class="text-11px font-bold uppercase tracking-wider t-text-secondary">Color Theme</span>
                 <span id="current-theme-label" class="text-11px font-semibold t-text-accent">Forest Green</span>
               </div>
@@ -1338,6 +1353,7 @@
             <option value="manual" selected>Manual Sort</option>
             <option value="dueAsc">Due Date (Earliest First)</option>
             <option value="dueDesc">Due Date (Latest First)</option>
+            <option value="priorityDesc">Priority (High to Low)</option>
           </select>
         </div>
 
@@ -1375,20 +1391,26 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2" style="padding: 0 0.25rem;">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="active-counter" class="text-xs font-medium t-text-secondary">
-              0 tasks left
+        <!-- Centered Sub-Header Row: Low -> Medium -> High Priority Counts (replaces tasks left & Clear Completed) -->
+        <div class="priority-counts-row">
+          <div id="priority-counts-group" class="priority-counts-group" aria-label="Remaining active tasks by priority">
+            <span class="priority-count-pill count-low t-pill-soft" title="Low priority tasks remaining">
+              <span class="priority-count-dot"></span>
+              <span><span class="priority-label-short">L:</span><span class="priority-label-full">Low:</span> <strong id="count-low-val">0</strong></span>
             </span>
-            <span id="active-tag-chip" class="hidden inline-flex items-center gap-1 rounded-full text-11px font-semibold t-pill-soft border" style="padding: 0.1rem 0.45rem;">
-              <span id="active-tag-chip-label"></span>
-              <button type="button" id="active-tag-chip-clear" aria-label="Remove tag filter" class="font-bold" style="margin-left: 0.125rem;">&times;</button>
+            <span class="priority-count-pill count-med badge-priority-med" title="Medium priority tasks remaining">
+              <span class="priority-count-dot"></span>
+              <span><span class="priority-label-short">M:</span><span class="priority-label-full">Med:</span> <strong id="count-med-val">0</strong></span>
+            </span>
+            <span class="priority-count-pill count-high badge-priority-high" title="High priority tasks remaining">
+              <span class="priority-count-dot"></span>
+              <span><span class="priority-label-short">H:</span><span class="priority-label-full">High:</span> <strong id="count-high-val">0</strong></span>
             </span>
           </div>
-          <button type="button" id="clear-completed-btn"
-            class="rounded-lg text-xs font-semibold t-text-secondary t-menu-item" style="min-height: 32px; padding: 0.2rem 0.55rem;">
-            Clear Completed
-          </button>
+          <span id="active-tag-chip" class="hidden inline-flex items-center gap-1 rounded-full text-11px font-semibold t-pill-soft border" style="padding: 0.15rem 0.5rem;">
+            <span id="active-tag-chip-label"></span>
+            <button type="button" id="active-tag-chip-clear" aria-label="Remove tag filter" class="font-bold" style="margin-left: 0.125rem;">&times;</button>
+          </span>
         </div>
       </section>
 
@@ -1545,6 +1567,7 @@
         V1_TASKS: 'verdant_vault_tasks_v1',
         V1_THEME: 'verdant_vault_theme_v1',
         V1_ALERT_TIME: 'verdant_vault_alert_time_v1',
+        V1_ENC: 'verdant_vault_enc_v1',
         LEGACY_DATA: 'verdant_vault_data',
         LEGACY_GREENLIST_THEME: 'greenlist_theme_v1'
       };
@@ -1591,6 +1614,7 @@
         isAddCardExpanded: false,
         isNewNoteExpanded: false,
         isFiltersDrawerOpen: false,
+        isHeaderLeftMenuOpen: false,
         isHeaderMenuOpen: false
       };
 
@@ -1620,12 +1644,13 @@
         eyeClosedIcon: document.getElementById('eye-closed-icon'),
         confirmPassWrapper: document.getElementById('confirm-password-wrapper'),
         confirmPassInput: document.getElementById('confirm-password-input'),
-        authError: document.getElementById('auth-error'),
-        authSubmitBtn: document.getElementById('auth-submit-btn'),
-        resetVaultContainer: document.getElementById('reset-vault-container'),
-        forgotPassBtn: document.getElementById('forgot-password-btn'),
+        // Header Left Menu & Right Menu
+        headerLeftMenuWrapper: document.getElementById('header-left-menu-wrapper'),
+        headerLeftMenuBtn: document.getElementById('header-left-menu-btn'),
+        headerLeftChevron: document.getElementById('header-left-chevron'),
+        headerLeftDropdown: document.getElementById('header-left-dropdown'),
+        completedCountBadge: document.getElementById('completed-count-badge'),
 
-        // Header Menu & Theme Picker
         headerMenuWrapper: document.getElementById('header-menu-wrapper'),
         headerMenuBtn: document.getElementById('header-menu-btn'),
         headerMenuDropdown: document.getElementById('header-menu-dropdown'),
@@ -1664,7 +1689,6 @@
         sortModeSelect: document.getElementById('sort-mode-select'),
 
         // Counter & List
-        activeCounter: document.getElementById('active-counter'),
         activeTagChip: document.getElementById('active-tag-chip'),
         activeTagChipLabel: document.getElementById('active-tag-chip-label'),
         activeTagChipClear: document.getElementById('active-tag-chip-clear'),
@@ -2251,6 +2275,7 @@
 
           localStorage.setItem(STORAGE_KEYS.TASKS, serialized);
           localStorage.setItem(STORAGE_KEYS.V1_TASKS, serialized);
+          localStorage.setItem(STORAGE_KEYS.V1_ENC, serialized);
         } catch (err) {
           console.error('Encryption error:', err);
           showToast('Failed to encrypt and save tasks.', 'error');
@@ -2261,6 +2286,7 @@
         const rawPayload =
           localStorage.getItem(STORAGE_KEYS.TASKS) ||
           localStorage.getItem(STORAGE_KEYS.V1_TASKS) ||
+          localStorage.getItem(STORAGE_KEYS.V1_ENC) ||
           localStorage.getItem(STORAGE_KEYS.LEGACY_DATA);
 
         if (!rawPayload) {
@@ -2418,6 +2444,7 @@
           els.passwordInput.value = '';
           els.confirmPassInput.value = '';
           collapseAddTaskCard(true);
+          closeHeaderLeftMenu();
           closeHeaderMenu();
           closeReminderModal();
           state.openTaskMenuId = null;
@@ -2433,6 +2460,7 @@
       });
 
       els.lockAppBtn.addEventListener('click', () => {
+        closeHeaderLeftMenu();
         closeHeaderMenu();
         closeReminderModal();
         state.cryptoKey = null;
@@ -2467,6 +2495,7 @@
               STORAGE_KEYS.V1_HASH,
               STORAGE_KEYS.V1_AUTH,
               STORAGE_KEYS.V1_TASKS,
+              STORAGE_KEYS.V1_ENC,
               STORAGE_KEYS.LEGACY_DATA
             ].forEach((key) => localStorage.removeItem(key));
             state.cryptoKey = null;
@@ -2480,16 +2509,45 @@
       });
 
       // =====================================================================
-      // 9. HEADER DROPDOWN, POPOVER CLOSING & COLLAPSIBLE DRAWERS
+      // 9. HEADER DROPDOWNS, POPOVER CLOSING & COLLAPSIBLE DRAWERS
       // =====================================================================
+      function closeHeaderLeftMenu() {
+        state.isHeaderLeftMenuOpen = false;
+        els.headerLeftDropdown.classList.add('hidden');
+        els.headerLeftMenuBtn.setAttribute('aria-expanded', 'false');
+        if (els.headerLeftChevron) {
+          els.headerLeftChevron.classList.remove('rotate-180');
+        }
+      }
+
       function closeHeaderMenu() {
         state.isHeaderMenuOpen = false;
         els.headerMenuDropdown.classList.add('hidden');
         els.headerMenuBtn.setAttribute('aria-expanded', 'false');
       }
 
+      els.headerLeftMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.isHeaderMenuOpen) {
+          closeHeaderMenu();
+        }
+        if (state.openTaskMenuId) {
+          state.openTaskMenuId = null;
+          renderTasks();
+        }
+        state.isHeaderLeftMenuOpen = !state.isHeaderLeftMenuOpen;
+        els.headerLeftDropdown.classList.toggle('hidden', !state.isHeaderLeftMenuOpen);
+        els.headerLeftMenuBtn.setAttribute('aria-expanded', state.isHeaderLeftMenuOpen ? 'true' : 'false');
+        if (els.headerLeftChevron) {
+          els.headerLeftChevron.classList.toggle('rotate-180', state.isHeaderLeftMenuOpen);
+        }
+      });
+
       els.headerMenuBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (state.isHeaderLeftMenuOpen) {
+          closeHeaderLeftMenu();
+        }
         if (state.openTaskMenuId) {
           state.openTaskMenuId = null;
           renderTasks();
@@ -2500,6 +2558,9 @@
       });
 
       document.addEventListener('click', (e) => {
+        if (state.isHeaderLeftMenuOpen && !els.headerLeftMenuWrapper.contains(e.target)) {
+          closeHeaderLeftMenu();
+        }
         if (state.isHeaderMenuOpen && !els.headerMenuWrapper.contains(e.target)) {
           closeHeaderMenu();
         }
@@ -2863,6 +2924,7 @@
       });
 
       els.clearCompletedBtn.addEventListener('click', async () => {
+        closeHeaderLeftMenu();
         const completedCount = state.tasks.filter((t) => t.completed).length;
         if (completedCount === 0) return;
 
@@ -3024,11 +3086,13 @@
         const activeCount = highLeft + medLeft + lowLeft;
         const completedCount = state.tasks.length - activeCount;
 
-        if (els.countHighVal) els.countHighVal.textContent = String(highLeft);
-        if (els.countMedVal) els.countMedVal.textContent = String(medLeft);
         if (els.countLowVal) els.countLowVal.textContent = String(lowLeft);
+        if (els.countMedVal) els.countMedVal.textContent = String(medLeft);
+        if (els.countHighVal) els.countHighVal.textContent = String(highLeft);
 
-        els.activeCounter.textContent = `${activeCount} task${activeCount === 1 ? '' : 's'} left`;
+        if (els.completedCountBadge) {
+          els.completedCountBadge.textContent = String(completedCount);
+        }
         els.clearCompletedBtn.disabled = completedCount === 0;
 
         updateFilterIndicatorsAndQuickTags();
@@ -3054,6 +3118,13 @@
             if (hasA) return -1;
             if (hasB) return 1;
             return 0;
+          });
+        } else if (state.sortBy === 'priorityDesc') {
+          const rank = { high: 0, medium: 1, low: 2 };
+          visibleTasks = [...visibleTasks].sort((a, b) => {
+            const rA = rank[a.priority] ?? 1;
+            const rB = rank[b.priority] ?? 1;
+            return rA - rB;
           });
         }
 
