@@ -601,10 +601,33 @@
       max-width: 48rem;
       margin: 0 auto;
       padding: 0.55rem 0.875rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .header-left {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 0.5rem;
+      justify-self: start;
+      min-width: 0;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      min-width: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      justify-self: end;
     }
 
     .brand-icon {
@@ -1046,15 +1069,18 @@
     <!-- Compact Sticky Header -->
     <header class="sticky top-0 z-30 t-bg-header backdrop-blur-md border-b t-border">
       <div class="header-inner">
-        <div class="flex items-center gap-2 min-w-0">
+        <!-- Left: Brand Icon & Title -->
+        <div class="header-left">
           <div class="brand-icon t-bg-card border t-border shrink-0">
             <svg width="15" height="15" class="t-text-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
           <h1 class="text-base sm-text-lg font-bold t-text-primary tracking-tight shrink-0">GreenList</h1>
+        </div>
 
-          <!-- Live Active Priority Counter Pills -->
+        <!-- Center: Live Active Priority Counter Pills -->
+        <div class="header-center">
           <div id="priority-counts-group" class="priority-counts-group" aria-label="Remaining active tasks by priority">
             <span class="priority-count-pill count-high badge-priority-high" title="High priority tasks remaining">
               <span class="priority-count-dot"></span>
@@ -1071,8 +1097,8 @@
           </div>
         </div>
 
-        <!-- Compact Top-Right Header Menu Dropdown (Themes, Export, Import, Password, Lock ONLY) -->
-        <div class="relative" id="header-menu-wrapper">
+        <!-- Right: Compact Top-Right Header Menu Dropdown (Themes, Export, Import, Password, Lock ONLY) -->
+        <div class="relative header-right" id="header-menu-wrapper">
           <button type="button" id="header-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="GreenList menu"
             class="t-card-btn border rounded-xl text-xs sm-text-sm font-semibold t-text-primary flex items-center justify-center"
             style="min-height: 36px; min-width: 38px; padding: 0.25rem 0.625rem;">
